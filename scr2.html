@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eden — Vocabulary Screening Test · 生字篩選</title>
+<style>
+body{font-family:Verdana,Arial,sans-serif;background:#fdf6ec;color:#222;margin:0;padding:16px}
+.wrap{max-width:760px;margin:0 auto}
+.card{background:#fff;border:2px solid #f0c987;border-radius:14px;padding:20px;margin-bottom:16px}
+h1{font-size:24px;margin:0 0 6px} h2{font-size:19px}
+button{background:#ff9f1c;border:none;border-radius:10px;padding:12px 26px;font-size:18px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.55;cursor:default}
+.hidden{display:none}
+.good{color:#1e7d32;font-weight:bold} .bad{color:#c0392b;font-weight:bold}
+.review div{padding:6px 0;border-bottom:1px dashed #ddd;font-size:16px}
+.pack-title{font-size:24px;margin:0 0 6px}
+.pack-sub{font-size:16px;line-height:1.5}
+.pack-progress{font-size:19px;font-weight:bold}
+.day-grid{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.day-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:2px solid #f0c987;border-radius:12px;padding:12px 16px;width:100%}
+.day-card.today{border-color:#ff9f1c;background:#fff8ea}
+.day-card.done{border-color:#9ccc9c;background:#f4fbf4}
+.day-card.locked{opacity:.65}
+.dc-weekday{font-size:19px;font-weight:bold}
+.dc-date{font-size:14px;color:#666}
+.dc-status{font-size:16px}
+.level-banner{display:inline-block;background:#fff3d6;border:1.5px solid #f0c987;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:bold;margin:8px 0}
+#quizScreen{padding-bottom:84px}
+.q{background:#fff;border:1.5px solid #e5d9c5;border-radius:12px;padding:14px 16px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;column-gap:20px;row-gap:4px}
+.q p{font-size:19px;margin:0 0 10px;flex:0 0 100%}
+.opt{display:inline-flex;align-items:center;gap:5px;font-size:18px;padding:7px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.opt:hover{background:#fff3d6}
+#timerBar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #bfdbfe;box-shadow:0 -4px 16px rgba(37,99,235,.12);color:#1d4ed8;text-align:center;font-size:20px;padding:14px 10px;z-index:10;display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap}
+#timerBar .tb-label{font-weight:bold}
+#timerTime{font-variant-numeric:tabular-nums;font-weight:bold;min-width:64px}
+#timerTime.low{color:#c0392b}
+#progFraction{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;display:inline-block}
+#progFraction.pop{animation:progPop .35s ease}
+@keyframes progPop{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){#progFraction.pop{animation:none}}
+.friendly{font-size:17px;line-height:1.5}
+.ghost{background:#fff;border:2px solid #f0c987}
+
+/* ---------- Shared attendance punch card (same card on all 3 subjects) ---------- */
+.attendance{border:3px solid #222;border-radius:14px;padding:14px 12px 12px;margin:0 0 14px;text-align:center;background:#fff}
+.att-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.att-title{font-size:22px;font-weight:bold;line-height:1.2;margin:0}
+.att-count{display:inline-block;background:#27a24b;color:#fff;font-weight:900;font-size:15px;padding:5px 13px;border-radius:999px;white-space:nowrap}
+.att-sub{font-size:14px;font-weight:bold;color:#666;margin:6px 0 0;line-height:1.45}
+.punch-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.punch-day{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.day-name{font-weight:bold;font-size:15px;line-height:1.2;white-space:nowrap}
+.day-zh{display:block;font-size:11px;font-weight:bold;color:#888;line-height:1.25}
+.punch-circle{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;line-height:1;margin-top:2px}
+.punch-circle.done{background:#27a24b;border:2.5px solid #1c7a38;color:#fff;font-size:22px}
+.punch-circle.today-ring{box-shadow:0 0 0 3px #fff,0 0 0 6px #f2b705}
+.punch-circle.empty{background:#f7f2e7;border:2.5px dashed #d8c9a3;color:#888;font-size:19px}
+.punch-circle.upcoming{background:#fff;border:2.5px solid #e5d9c5;color:#888;font-size:15px}
+.day-date{font-size:12px;font-weight:bold;color:#888;line-height:1.3}
+.punch-day.today .day-name{color:#1c7a38}
+.att-message{margin:12px 0 0;font-size:16px;font-weight:bold;line-height:1.45}
+.att-message strong{color:#1c7a38}
+@media (max-width:560px){.att-title{font-size:19px}.punch-row{gap:3px}.punch-circle{width:36px;height:36px}.punch-circle.done{font-size:19px}.day-name{font-size:13px}.att-message{font-size:15px}}
+</style></head><body><div class="wrap">
+
+<!-- ================= START ================= -->
+<section id="view-start">
+  <div class="card">
+    <h1 id="start-title">📚 Vocabulary Screening Test</h1>
+    <p style="font-size:19px">Hi Eden! 🌟</p>
+      <div class="attendance">
+        <div class="att-head">
+          <h2 class="att-title">📅 My Attendance This Week</h2>
+          <span class="att-count">7 / 7 days</span>
+        </div>
+        <p class="att-sub">本周出席打卡 · Mon Nov 23 – Sun Nov 29 — finish a quiz, get a punch for that day!</p>
+        <div class="punch-row">
+          <div class="punch-day" data-date="2026-11-23">
+            <span class="day-name">Mon<span class="day-zh">周一</span></span>
+            <span class="punch-circle done" aria-hidden="true">✓</span>
+            <span class="day-date">11/23</span>
+          </div>
+          <div class="punch-day" data-date="2026-11-24">
+            <span class="day-name">Tue<span class="day-zh">周二</span></span>
+            <span class="punch-circle done" aria-hidden="true">✓</span>
+            <span class="day-date">11/24</span>
+          </div>
+          <div class="punch-day" data-date="2026-11-25">
+            <span class="day-name">Wed<span class="day-zh">周三</span></span>
+            <span class="punch-circle done" aria-hidden="true">✓</span>
+            <span class="day-date">11/25</span>
+          </div>
+          <div class="punch-day" data-date="2026-11-26">
+            <span class="day-name">Thu<span class="day-zh">周四</span></span>
+            <span class="punch-circle done" aria-hidden="true">✓</span>
+            <span class="day-date">11/26</span>
+          </div>
+          <div class="punch-day" data-date="2026-11-27">
+            <span class="day-name">Fri<span class="day-zh">周五</span></span>
+            <span class="punch-circle done" aria-hidden="true">✓</span>
+            <span class="day-date">11/27</span>
+          </div>
+          <div class="punch-day" data-date="2026-11-28">
+            <span class="day-name">Sat<span class="day-zh">周六</span></span>
+            <span class="punch-circle done" aria-hidden="true">✓</span>
+            <span class="day-date">11/28</span>
+          </div>
+          <div class="punch-day today" data-date="2026-11-29">
+            <span class="day-name">Sun<span class="day-zh">周日</span></span>
+            <span class="punch-circle done today-ring" aria-hidden="true">✓</span>
+            <span class="day-date">11/29</span>
+          </div>
+        </div>
+        <p class="att-message">🎉 Amazing, Eden! You filled the whole week — <strong>7 / 7 days</strong>!</p>
+      </div>
+
+    <span class="level-banner" role="note">⭐ Words you know: 268 / 800</span>
+    <p class="pack-progress" id="pack-progress"></p>
+    <p style="font-size:17px">100 words · 60 minutes · Read the meaning, then pick the word that matches it.<br>
+    When the timer reaches 0:00, your answers are sent in all by themselves.</p>
+    <button id="start-btn" type="button">Ready, Set, Go! ▶</button>
+    <p id="pack-state-msg" style="font-size:19px;font-weight:bold"></p>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="view-quiz" class="hidden">
+  <div id="quizScreen">
+    <div id="quiz-body"></div>
+    <button id="submit-btn" type="button">✅ Submit My Answers</button>
+  </div>
+  <div id="timerBar"><span class="tb-label">Timer:</span><span id="timerTime">60:00</span><span class="tb-label">Done:</span><span id="progFraction">0 / 100</span></div>
+</section>
+
+<!-- ================= SENDING (waiting for confirmed delivery) ================= -->
+<section id="view-sending" class="hidden">
+  <div class="card">
+    <h2>📡 Sending your answers…</h2>
+    <p class="friendly" id="sending-text">No internet yet — your answers are saved here. This page will send them when the internet comes back.</p>
+    <p class="friendly">Please keep this page open. You do not need to do anything — it keeps trying by itself. ⏳</p>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="view-results" class="hidden">
+  <div class="card">
+    <h2 id="scoreLine"></h2>
+    <p id="saveLine"></p>
+    <p id="learnedLine"></p>
+    <div class="review" id="review"></div>
+    <p><button class="ghost" id="results-days-btn" type="button">🏠 Back to Start</button></p>
+  </div>
+</section>
+
+</div>
+<script>
+"use strict";
+var PACK_DAYS = [{"paper": 1, "sat": 0, "quizId": "eden-vocab-screening-2026-11-29-p1", "questions": [{"word": "ambitious", "pool": 1300, "own": true, "definition": "wanting very much to do great things", "options": ["affiliate", "aloft", "ambitious", "advantageous", "IDK"]}, {"word": "addict", "pool": 1300, "own": true, "definition": "a person who cannot stop using something bad for them", "options": ["allure", "addict", "amiss", "ailment", "IDK"]}, {"word": "acronym", "pool": 1300, "own": true, "definition": "a short word made from the first letters of other words", "options": ["alchemy", "amass", "analogy", "acronym", "IDK"]}, {"word": "additional", "pool": 1300, "own": true, "definition": "extra; more than what is already there", "options": ["akin", "acclaim", "additional", "aluminum", "IDK"]}, {"word": "amass", "pool": 1300, "own": true, "definition": "to gather a very large amount of something", "options": ["acclimate", "amass", "allure", "allot", "IDK"]}, {"word": "advocacy", "pool": 1300, "own": true, "definition": "speaking up in public to support an idea", "options": ["alloy", "advocacy", "adhere", "amid", "IDK"]}, {"word": "affable", "pool": 1300, "own": true, "definition": "friendly and easy to talk to", "options": ["amazement", "amplify", "affable", "aimless", "IDK"]}, {"word": "adjacent", "pool": 1300, "own": true, "definition": "right next to something", "options": ["amphibian", "annoyance", "adjacent", "amusement", "IDK"]}, {"word": "analogy", "pool": 1300, "own": true, "definition": "comparing two things to help explain an idea", "options": ["align", "aerial", "analogy", "aimless", "IDK"]}, {"word": "advantageous", "pool": 1300, "own": true, "definition": "helpful; giving you a better chance", "options": ["allegory", "amendment", "advantageous", "adverse", "IDK"]}, {"word": "allude", "pool": 1300, "own": true, "definition": "to hint at something without saying it plainly", "options": ["annul", "aloft", "allude", "analogy", "IDK"]}, {"word": "anachronism", "pool": 1300, "own": true, "definition": "something that belongs to a different time, not this one", "options": ["amalgamate", "aesthetic", "alleviate", "anachronism", "IDK"]}, {"word": "agile", "pool": 1300, "own": true, "definition": "able to move fast and easily", "options": ["agile", "adequate", "animosity", "absent", "IDK"]}, {"word": "anarchy", "pool": 1300, "own": true, "definition": "a place with no one in charge and no rules, where everything is a mess", "options": ["allude", "acute", "anarchy", "allegory", "IDK"]}, {"word": "anomaly", "pool": 1300, "own": true, "definition": "something strange that does not fit the usual pattern", "options": ["acronym", "anomaly", "adjacent", "aluminum", "IDK"]}, {"word": "amazement", "pool": 1300, "own": true, "definition": "a feeling of great surprise", "options": ["anachronism", "alternative", "aerial", "amazement", "IDK"]}, {"word": "admonish", "pool": 1300, "own": true, "definition": "to tell someone gently but firmly that they did wrong", "options": ["admonish", "aloft", "academia", "amazement", "IDK"]}, {"word": "amiss", "pool": 1300, "own": true, "definition": "wrong; not the way it should be", "options": ["amphibian", "amiss", "analogy", "amiable", "IDK"]}, {"word": "affix", "pool": 1300, "own": true, "definition": "to stick or fasten one thing to another", "options": ["affix", "acute", "airborne", "adverse", "IDK"]}, {"word": "aerial", "pool": 1300, "own": true, "definition": "in the air; from the air", "options": ["aerial", "affluent", "analyst", "adjacent", "IDK"]}, {"word": "ample", "pool": 1300, "own": true, "definition": "more than enough", "options": ["alternative", "ample", "abdomen", "alchemy", "IDK"]}, {"word": "accessory", "pool": 1300, "own": true, "definition": "an extra thing you add to something else", "options": ["adverse", "accessory", "accelerate", "allot", "IDK"]}, {"word": "annihilate", "pool": 1300, "own": true, "definition": "to destroy something completely", "options": ["annihilate", "accelerate", "amendment", "accessory", "IDK"]}, {"word": "academia", "pool": 1300, "own": true, "definition": "the world of schools, study, and learning", "options": ["alchemy", "annoyance", "absent", "academia", "IDK"]}, {"word": "anthropology", "pool": 1300, "own": true, "definition": "the study of how people lived long ago and how groups of people live", "options": ["anthropology", "amiable", "alleviate", "accountable", "IDK"]}, {"word": "ambush", "pool": 1300, "own": true, "definition": "a surprise attack from a hiding place", "options": ["ambush", "accelerate", "absent", "annul", "IDK"]}, {"word": "annoyance", "pool": 1300, "own": true, "definition": "a feeling of being a little angry or bothered", "options": ["amalgamate", "annoyance", "addict", "analyst", "IDK"]}, {"word": "allegory", "pool": 1300, "own": true, "definition": "a story that stands for bigger ideas", "options": ["allegory", "anagram", "acquit", "amnesty", "IDK"]}, {"word": "acrobat", "pool": 1300, "own": true, "definition": "a person who does tricks like flips and balancing", "options": ["amalgamate", "amicable", "aggregate", "acrobat", "IDK"]}, {"word": "animate", "pool": 1300, "own": true, "definition": "to make something look alive or moving", "options": ["affable", "acute", "advantageous", "animate", "IDK"]}, {"word": "acquit", "pool": 1300, "own": true, "definition": "to say a person did not do the crime", "options": ["advocacy", "allude", "amalgamate", "acquit", "IDK"]}, {"word": "alienate", "pool": 1300, "own": true, "definition": "to make someone feel left out and alone", "options": ["adhere", "alienate", "anagram", "abdomen", "IDK"]}, {"word": "accord", "pool": 1300, "own": true, "definition": "an agreement between people or countries", "options": ["accord", "affix", "academia", "ambience", "IDK"]}, {"word": "aloft", "pool": 1300, "own": true, "definition": "up in the air", "options": ["acute", "academia", "abound", "aloft", "IDK"]}, {"word": "abstain", "pool": 1300, "own": true, "definition": "to choose not to do something you want to do", "options": ["agitate", "almanac", "abstain", "ambush", "IDK"]}, {"word": "abound", "pool": 1300, "own": true, "definition": "to be found in very large numbers", "options": ["anatomy", "accord", "abound", "adorn", "IDK"]}, {"word": "allegation", "pool": 1300, "own": true, "definition": "something people say a person did wrong, before it is proven", "options": ["amiable", "allegation", "aggregate", "airborne", "IDK"]}, {"word": "adrift", "pool": 1300, "own": true, "definition": "floating on water with nothing steering it", "options": ["alternative", "adrift", "amid", "allot", "IDK"]}, {"word": "align", "pool": 1300, "own": true, "definition": "to put things in a straight line", "options": ["accountable", "alienate", "align", "abrasive", "IDK"]}, {"word": "akin", "pool": 1300, "own": true, "definition": "like something else; similar", "options": ["anachronism", "akin", "annihilate", "ailment", "IDK"]}, {"word": "amendment", "pool": 1300, "own": true, "definition": "a change made to a law or paper", "options": ["adjacent", "amendment", "advocate", "alliance", "IDK"]}, {"word": "anatomy", "pool": 1300, "own": true, "definition": "the study of how a body is built inside", "options": ["annihilate", "adrift", "anatomy", "allot", "IDK"]}, {"word": "airborne", "pool": 1300, "own": true, "definition": "carried through the air; flying", "options": ["adrift", "afflict", "accessory", "airborne", "IDK"]}, {"word": "adequate", "pool": 1300, "own": true, "definition": "enough for what is needed", "options": ["airborne", "adequate", "alteration", "amplify", "IDK"]}, {"word": "amusement", "pool": 1300, "own": true, "definition": "the happy feeling when something is fun or funny", "options": ["abrupt", "amusement", "aluminum", "advocate", "IDK"]}, {"word": "abdomen", "pool": 1300, "own": true, "definition": "the part of the body with the stomach inside", "options": ["annotate", "affluent", "abdomen", "acclimate", "IDK"]}, {"word": "amid", "pool": 1300, "own": true, "definition": "in the middle of something", "options": ["antelope", "amid", "ample", "advocate", "IDK"]}, {"word": "alteration", "pool": 1300, "own": true, "definition": "a small change made to something", "options": ["abstain", "alteration", "antagonist", "ambience", "IDK"]}, {"word": "amalgamate", "pool": 1300, "own": true, "definition": "to join two or more groups into one", "options": ["abbreviate", "amalgamate", "amnesty", "alienate", "IDK"]}, {"word": "abridge", "pool": 1300, "own": true, "definition": "to make a book shorter but keep its meaning", "options": ["abridge", "admonish", "allegory", "agitate", "IDK"]}, {"word": "abrasive", "pool": 1300, "own": true, "definition": "rough, and able to wear things away by rubbing", "options": ["accessory", "amnesty", "abrasive", "aesthetic", "IDK"]}, {"word": "amnesty", "pool": 1300, "own": true, "definition": "when leaders say people who broke a law are forgiven", "options": ["amnesty", "afflict", "advocacy", "alliance", "IDK"]}, {"word": "anecdote", "pool": 1300, "own": true, "definition": "a short, true story about something that happened", "options": ["anecdote", "annihilate", "analogy", "allegation", "IDK"]}, {"word": "acquisition", "pool": 1300, "own": true, "definition": "something you get or buy", "options": ["acquisition", "allude", "affable", "abound", "IDK"]}, {"word": "alliance", "pool": 1300, "own": true, "definition": "an agreement between groups to help each other", "options": ["annihilate", "anguish", "amendment", "alliance", "IDK"]}, {"word": "adhere", "pool": 1300, "own": true, "definition": "to stick tight to something; to follow a rule", "options": ["adhere", "annoyance", "agitate", "ambitious", "IDK"]}, {"word": "antagonist", "pool": 1300, "own": true, "definition": "the bad person in a story who fights against the hero", "options": ["affix", "antagonist", "absent", "amazement", "IDK"]}, {"word": "agitate", "pool": 1300, "own": true, "definition": "to make someone feel upset or nervous", "options": ["analogy", "absent", "almanac", "agitate", "IDK"]}, {"word": "abbreviate", "pool": 1300, "own": true, "definition": "to make a word shorter", "options": ["abbreviate", "amnesty", "acrobat", "antelope", "IDK"]}, {"word": "alleviate", "pool": 1300, "own": true, "definition": "to make pain or a problem smaller", "options": ["alternative", "amass", "amiss", "alleviate", "IDK"]}, {"word": "ambience", "pool": 1300, "own": true, "definition": "the feeling or mood of a place", "options": ["abstain", "amiable", "amazement", "ambience", "IDK"]}, {"word": "ailment", "pool": 1300, "own": true, "definition": "a sickness that is not very serious", "options": ["aloft", "amicable", "ailment", "acclaim", "IDK"]}, {"word": "accelerate", "pool": 1300, "own": true, "definition": "to go faster and faster", "options": ["accelerate", "allot", "adjacent", "animosity", "IDK"]}, {"word": "afflict", "pool": 1300, "own": true, "definition": "to make someone suffer pain or sickness", "options": ["afflict", "aesthetic", "amber", "aluminum", "IDK"]}, {"word": "almanac", "pool": 1300, "own": true, "definition": "a book that comes out every year with facts and dates", "options": ["almanac", "airborne", "amiable", "animate", "IDK"]}, {"word": "amiable", "pool": 1300, "own": true, "definition": "friendly and kind", "options": ["amiable", "antelope", "adjoin", "ambitious", "IDK"]}, {"word": "aimless", "pool": 1300, "own": true, "definition": "with no goal or direction", "options": ["aimless", "anguish", "advocate", "abstain", "IDK"]}, {"word": "amplify", "pool": 1300, "own": true, "definition": "to make a sound louder", "options": ["adjoin", "amplify", "affiliate", "animosity", "IDK"]}, {"word": "anagram", "pool": 1300, "own": true, "definition": "a new word made by moving the letters of another word", "options": ["anagram", "alliance", "acquit", "allude", "IDK"]}, {"word": "acclaim", "pool": 1300, "own": true, "definition": "praise and good words from many people", "options": ["anthropology", "annoyance", "alleviate", "acclaim", "IDK"]}, {"word": "accountable", "pool": 1300, "own": true, "definition": "must answer for what you did; responsible", "options": ["accountable", "advocacy", "antagonist", "acrobat", "IDK"]}, {"word": "amphibian", "pool": 1300, "own": true, "definition": "an animal like a frog that lives in water and on land", "options": ["adjoin", "amphibian", "annoyance", "advocate", "IDK"]}, {"word": "amber", "pool": 1300, "own": true, "definition": "a hard, yellow-orange stone made from old tree sap", "options": ["agile", "affable", "amber", "aluminum", "IDK"]}, {"word": "annul", "pool": 1300, "own": true, "definition": "to say something never counted, like it never happened", "options": ["antelope", "advocacy", "alternative", "annul", "IDK"]}, {"word": "absent", "pool": 1300, "own": true, "definition": "not there; away", "options": ["absent", "amid", "acronym", "affiliate", "IDK"]}, {"word": "adorn", "pool": 1300, "own": true, "definition": "to make something prettier by adding things to it", "options": ["anagram", "abrupt", "adverse", "adorn", "IDK"]}, {"word": "adverse", "pool": 1300, "own": true, "definition": "bad for you; going against you", "options": ["ambush", "ailment", "aggregate", "adverse", "IDK"]}, {"word": "affluent", "pool": 1300, "own": true, "definition": "rich; having a lot of money", "options": ["aesthetic", "affluent", "addict", "afflict", "IDK"]}, {"word": "advocate", "pool": 1300, "own": true, "definition": "a person who speaks up to support an idea or person", "options": ["advocate", "adequate", "acclimate", "affix", "IDK"]}, {"word": "annotate", "pool": 1300, "own": true, "definition": "to write small notes on a page to explain it", "options": ["allude", "acclimate", "abdomen", "annotate", "IDK"]}, {"word": "anesthetic", "pool": 1300, "own": true, "definition": "a medicine that stops you from feeling pain during an operation", "options": ["amass", "anesthetic", "abstain", "acronym", "IDK"]}, {"word": "aggregate", "pool": 1300, "own": true, "definition": "a whole made by adding many parts together", "options": ["anarchy", "aggregate", "adrift", "aesthetic", "IDK"]}, {"word": "aesthetic", "pool": 1300, "own": true, "definition": "about beauty and how nice things look", "options": ["accountable", "abrupt", "amass", "aesthetic", "IDK"]}, {"word": "allure", "pool": 1300, "own": true, "definition": "a strong pull that makes you want something", "options": ["ailment", "allure", "agile", "annotate", "IDK"]}, {"word": "alternative", "pool": 1300, "own": true, "definition": "another choice you can pick instead", "options": ["anarchy", "alternative", "abbreviate", "alliance", "IDK"]}, {"word": "antelope", "pool": 1300, "own": true, "definition": "a fast animal with horns, like a deer", "options": ["aggregate", "antelope", "acrobat", "adhere", "IDK"]}, {"word": "animosity", "pool": 1300, "own": true, "definition": "a strong feeling of hate or dislike", "options": ["anemia", "airborne", "alteration", "animosity", "IDK"]}, {"word": "acute", "pool": 1300, "own": true, "definition": "very strong and sharp; serious", "options": ["allegation", "amicable", "agitate", "acute", "IDK"]}, {"word": "acclimate", "pool": 1300, "own": true, "definition": "to get used to a new place or weather", "options": ["amplify", "aesthetic", "adrift", "acclimate", "IDK"]}, {"word": "affiliate", "pool": 1300, "own": true, "definition": "to join with a bigger group", "options": ["ambitious", "afflict", "alleviate", "affiliate", "IDK"]}, {"word": "anguish", "pool": 1300, "own": true, "definition": "very great pain in the body or the heart", "options": ["anguish", "ambience", "accountable", "acclimate", "IDK"]}, {"word": "aluminum", "pool": 1300, "own": true, "definition": "a light, silver metal used to make cans and planes", "options": ["adorn", "aluminum", "afflict", "abound", "IDK"]}, {"word": "alchemy", "pool": 1300, "own": true, "definition": "an old study that tried to turn plain metal into gold", "options": ["adverse", "alchemy", "anecdote", "abrupt", "IDK"]}, {"word": "abrupt", "pool": 1300, "own": true, "definition": "sudden and quick, with no warning", "options": ["admonish", "airborne", "abrupt", "acclimate", "IDK"]}, {"word": "analyst", "pool": 1300, "own": true, "definition": "a person whose job is to study facts carefully", "options": ["antelope", "abbreviate", "analyst", "allude", "IDK"]}, {"word": "amicable", "pool": 1300, "own": true, "definition": "done in a friendly way, with no fighting", "options": ["abdomen", "amphibian", "amicable", "annul", "IDK"]}, {"word": "anemia", "pool": 1300, "own": true, "definition": "a sickness where the blood does not have enough healthy red parts", "options": ["anemia", "ambush", "adhere", "allot", "IDK"]}, {"word": "alloy", "pool": 1300, "own": true, "definition": "a metal made by mixing two or more metals together", "options": ["anachronism", "alloy", "alienate", "abrupt", "IDK"]}, {"word": "adjoin", "pool": 1300, "own": true, "definition": "to be right next to and joined with something", "options": ["amalgamate", "adorn", "adjoin", "anemia", "IDK"]}, {"word": "allot", "pool": 1300, "own": true, "definition": "to give a share of something to someone", "options": ["accelerate", "allot", "anarchy", "amazement", "IDK"]}], "title": "Vocabulary Screening Test", "dateLabel": "November 29, 2026"}];
+var RECEIVER_URL = "https://script.google.com/macros/s/AKfycby_oP6WAr2li0QavyQr3yijQhJW1GCC9XNqMPkmnoPx4oybSsoBrCnShZ2-TkmKcb46/exec";
+var TOTAL = 100, TOTAL_SECONDS = 60 * 60;
+/* Hidden TEST backdoor (?test=1): the student name becomes "TEST" in the
+   save payload and log header, so a test drive never touches Eden's real
+   registers, attempt counts or notices. The folder stays Eden's own.
+   Nothing visible changes on the page in test mode. */
+var TEST_MODE = false;
+try { if (new URLSearchParams(window.location.search).get("test") === "1") TEST_MODE = true; } catch(e) {}
+try {
+  if (window.google && google.script && google.script.url && google.script.url.getLocation) {
+    google.script.url.getLocation(function(loc){ try { if (loc && loc.parameter && loc.parameter.test === "1") TEST_MODE = true; } catch(e) {} });
+  }
+} catch(e) {}
+var STUDENT = TEST_MODE ? "TEST" : "Eden";
+/* Test hook: ?testSeconds=N (5..3600) shortens the limit so expiry can be
+   verified quickly. Normal student links carry no parameter. */
+try {
+  var _ts = parseInt(new URLSearchParams(window.location.search).get("testSeconds") || "", 10);
+  if (_ts >= 5 && _ts <= 3600) TOTAL_SECONDS = _ts;
+} catch(e) {}
+
+/* ---------------- Defensive storage (v2s-pack prefix series) ---------------- */
+var memoryStore = {};
+function storeGet(key){
+  try { var v = window.localStorage.getItem(key); if (v !== null && v !== undefined) return v; } catch(e) {}
+  return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+}
+function storeSet(key, value){
+  memoryStore[key] = value;
+  try { window.localStorage.setItem(key, value); } catch(e) {}
+}
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function fmtTime(sec){ sec = Math.max(0, Math.floor(sec)); return Math.floor(sec/60) + ":" + pad(sec % 60); }
+function show(viewId){
+  ["view-start","view-quiz","view-sending","view-results"].forEach(function(v){
+    $(v).classList.toggle("hidden", v !== viewId);
+  });
+  window.scrollTo(0,0);
+}
+
+/* ---------------- Pack state ---------------- */
+var CURRENT_DAY = null, QUIZ_ID = "";
+var answers = {};        // qn -> picked value (word or "IDK")
+var startStamp = null, timerId = null, submitted = false, autoSubmitted = false;
+var elapsedAtSubmit = 0, attemptCount = 0, lastResult = null;
+
+function pstTodayKey(){
+  try {
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    var y = "", m = "", d = "";
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].type === "year") y = parts[i].value;
+      if (parts[i].type === "month") m = parts[i].value;
+      if (parts[i].type === "day") d = parts[i].value;
+    }
+    return (y && m && d) ? (y + "-" + m + "-" + d) : null;
+  } catch(e) { return null; }
+}
+/* The pack gate's "today" (LA date). In TEST mode ?testDayOffset=N shifts
+   it by N days so the one-per-day lock can be test-driven; production
+   always uses the real LA date. Date keys compare correctly as strings. */
+function packTodayKey(){
+  var base = pstTodayKey();
+  if (!base) return null;
+  var off = 0;
+  if (TEST_MODE) {
+    try { off = parseInt(new URLSearchParams(window.location.search).get("testDayOffset") || "0", 10) || 0; } catch(e) {}
+  }
+  if (!off) return base;
+  var p = base.split("-");
+  var dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) + off * 86400000);
+  return dt.getUTCFullYear() + "-" + pad(dt.getUTCMonth() + 1) + "-" + pad(dt.getUTCDate());
+}
+/* ---- SHARED ATTENDANCE PUNCH CARD (Ellis, Nov 27, 2026): ONE card
+   per child, shared by reading + math + vocabulary. A confirmed
+   submission in ANY subject punches the LA arrival day on all three
+   pages via one localStorage record ("pack-punch-v2:<child>:<day>");
+   legacy per-subject keys are honoured and migrated. ---- */
+function punchStorageKey(dayKey){ return "pack-punch-v2:eden:" + dayKey + (TEST_MODE ? ":TEST" : ""); }
+function legacyPunchKeys(dayKey){
+  var sfx = (TEST_MODE ? ":TEST" : "");
+  return ["g2mq-punch-v1:eden:" + dayKey + sfx, "g2en-punched:" + dayKey + ":eden" + sfx];
+}
+function punchRecorded(dayKey){
+  if(storeGet(punchStorageKey(dayKey))) return true;
+  var ks = legacyPunchKeys(dayKey);
+  for(var i = 0; i < ks.length; i++){
+    if(storeGet(ks[i])){ storeSet(punchStorageKey(dayKey), "1"); return true; }
+  }
+  return false;
+}
+var PUNCH_WEEKDAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+function markPunchDay(dayKey){
+  var days = document.querySelectorAll(".punch-day");
+  for(var i = 0; i < days.length; i++){
+    if(days[i].getAttribute("data-date") === dayKey){
+      var circle = days[i].querySelector(".punch-circle");
+      if(circle && !circle.classList.contains("done")){
+        circle.classList.remove("upcoming", "empty");
+        circle.classList.add("done");
+        circle.textContent = "✓";
+        return PUNCH_WEEKDAYS[i] || null;
+      }
+      return null;
+    }
+  }
+  return null;
+}
+function refreshAttendance(punchedWeekday){
+  var doneCount = document.querySelectorAll(".punch-circle.done").length;
+  var countEl = document.querySelector(".att-count");
+  if(countEl) countEl.textContent = doneCount + " / 7 days";
+  var msgEl = document.querySelector(".att-message");
+  if(!msgEl) return;
+  if(doneCount >= 7){
+    msgEl.innerHTML = "🎉 Amazing, Eden! You filled the whole week — <strong>7 / 7 days</strong>!";
+  } else if(punchedWeekday){
+    msgEl.innerHTML = "🎉 Great job, Eden! You earned your <strong>" + esc(punchedWeekday) + " punch</strong> — " +
+      doneCount + " of 7 days this week. Let's fill the whole week!";
+  }
+}
+function applyPunch(){
+  var dayKey = pstTodayKey();
+  if(!dayKey) return;
+  storeSet(punchStorageKey(dayKey), "1");
+  var weekday = markPunchDay(dayKey);
+  refreshAttendance(weekday);
+}
+function restorePunches(){
+  var days = document.querySelectorAll(".punch-day");
+  var lastWeekday = null, changed = false;
+  var todayKey = pstTodayKey();
+  for(var i = 0; i < days.length; i++){
+    var dk = days[i].getAttribute("data-date");
+    if(dk && dk === todayKey){
+      days[i].classList.add("today");
+      var c0 = days[i].querySelector(".punch-circle");
+      if(c0) c0.classList.add("today-ring");
+    }
+    if(dk && punchRecorded(dk)){
+      var wd = markPunchDay(dk);
+      if(wd){ changed = true; lastWeekday = wd; }
+    }
+  }
+  if(changed) refreshAttendance(lastWeekday);
+}
+
+function resultKey(day){ return "v2s-pack-result-v1:eden:" + day.quizId + (TEST_MODE ? ":TEST" : ""); }
+function getDayResult(day){
+  try { var raw = storeGet(resultKey(day)); return raw ? JSON.parse(raw) : null; } catch(e) { return null; }
+}
+function storeDayResult(){
+  if (!CURRENT_DAY || !lastResult) return;
+  var rec = { score: lastResult.score, learned: lastResult.learned, answers: answers,
+              timeUsed: elapsedAtSubmit, attempt: attemptCount, auto: autoSubmitted,
+              submitDay: packTodayKey() };
+  try { storeSet(resultKey(CURRENT_DAY), JSON.stringify(rec)); } catch(e) {}
+}
+function paperStatus(i){
+  if (getDayResult(PACK_DAYS[i])) return "done";
+  if (i === 0) return "next";
+  var prev = getDayResult(PACK_DAYS[i - 1]);
+  if (!prev) return "locked";
+  if (!prev.submitDay) return "next";
+  var today = packTodayKey();
+  if (today && today > prev.submitDay) return "next";
+  return "wait";
+}
+
+/* ---------------- Attempt count (peek / commit, confirmed flow) ---------------- */
+function attemptStorageKey(){ return "v2s-pack-attempts-v1:eden:" + QUIZ_ID + (TEST_MODE ? ":TEST" : ""); }
+function peekAttemptCount(){
+  var prev = parseInt(storeGet(attemptStorageKey()) || "0", 10) || 0;
+  return prev + 1;
+}
+function commitAttemptCount(n){ storeSet(attemptStorageKey(), String(n)); }
+
+/* ---------------- In-progress draft (original start stamp kept) ---------------- */
+function draftKey(){ return "v2s-pack-draft-v1:eden:" + QUIZ_ID + (TEST_MODE ? ":TEST" : ""); }
+function saveDraft(){
+  if (!CURRENT_DAY || submitted) return;
+  var d = { quizId: QUIZ_ID, startStamp: startStamp || Date.now(), answers: answers };
+  try { storeSet(draftKey(), JSON.stringify(d)); } catch(e) {}
+}
+function loadDraft(){
+  if (!CURRENT_DAY) return null;
+  try {
+    var raw = storeGet(draftKey());
+    if (!raw) return null;
+    var d = JSON.parse(raw);
+    if (!d || d.quizId !== QUIZ_ID) return null;
+    return d;
+  } catch(e) { return null; }
+}
+function clearDraft(){
+  try { storeSet(draftKey(), ""); } catch(e) {}
+  try { window.localStorage.removeItem(draftKey()); } catch(e) {}
+  try { delete memoryStore[draftKey()]; } catch(e) {}
+}
+
+/* ---------------- Quiz build / progress / timer ---------------- */
+function buildQuiz(){
+  var html = "";
+  CURRENT_DAY.questions.forEach(function(q, idx){
+    var n = idx + 1;
+    var opts = q.options.map(function(o){
+      return '<label class="opt"><input type="radio" name="q' + n + '" value="' + esc(o) + '"> ' + esc(o) + "</label>";
+    }).join("");
+    html += '<div class="q"><p>' + n + ". Which word means: &ldquo;" + esc(q.definition) + "&rdquo;?</p>" + opts + "</div>";
+  });
+  $("quiz-body").innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz-body input[type="radio"]'), function(r){
+    r.addEventListener("change", function(){
+      var n = parseInt(r.name.slice(1), 10);
+      answers[n] = r.value;
+      updateProgression();
+      saveDraft();
+    });
+  });
+}
+var lastProg = 0;
+function answeredCount(){
+  var c = 0;
+  for (var i = 1; i <= TOTAL; i++) if (answers[i]) c++;
+  return c;
+}
+function updateProgression(){
+  var n = answeredCount();
+  var el = $("progFraction");
+  if (!el) return;
+  el.textContent = n + " / " + TOTAL;
+  if (n > lastProg) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+  lastProg = n;
+}
+function elapsedSeconds(){ if (!startStamp) return 0; return (Date.now() - startStamp) / 1000; }
+function startTimer(resumeStamp){
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  startStamp = (typeof resumeStamp === "number" && resumeStamp > 0) ? resumeStamp : Date.now();
+  submitted = false; autoSubmitted = false;
+  updateTimer();
+  timerId = setInterval(updateTimer, 250);
+}
+function stopTimer(){ if (timerId) { clearInterval(timerId); timerId = null; } }
+function updateTimer(){
+  if (submitted) return;
+  var left = TOTAL_SECONDS - elapsedSeconds();
+  var t = $("timerTime");
+  if (left > 0) {
+    t.textContent = fmtTime(Math.ceil(left));
+    t.className = left <= 300 ? "low" : "";
+  } else {
+    t.textContent = "0:00"; t.className = "low";
+    autoSubmit();
+  }
+}
+function autoSubmit(){ if (!submitted) goToResults(true); }
+
+/* ---------------- Day open / start ---------------- */
+function setDayData(i){
+  CURRENT_DAY = PACK_DAYS[i];
+  QUIZ_ID = CURRENT_DAY.quizId;
+  answers = {}; submitted = false; autoSubmitted = false;
+  startStamp = null; elapsedAtSubmit = 0; attemptCount = 0; lastResult = null;
+  document.title = CURRENT_DAY.title + " — Eden";
+  $("start-title").textContent = "📚 " + CURRENT_DAY.title;
+}
+function openDay(i){
+  if (paperStatus(i) !== "next") return;  // sequence + one-per-day gate
+  setDayData(i);
+  show("view-start");
+}
+function openReview(i){
+  setDayData(i);
+  var rec = getDayResult(CURRENT_DAY);
+  if (!rec) return;
+  answers = rec.answers || {};
+  attemptCount = rec.attempt || 1;
+  elapsedAtSubmit = rec.timeUsed || 0;
+  autoSubmitted = !!rec.auto;
+  submitted = true;  // review is read-only: no timer, no re-submit path
+  lastResult = { score: rec.score, learned: rec.learned };
+  buildResults();
+  show("view-results");
+}
+$("start-btn").addEventListener("click", function(){
+  var draft = loadDraft();
+  buildQuiz();
+  var resumeStamp = null;
+  if (draft) {
+    var restored = {};
+    Object.keys(draft.answers || {}).forEach(function(k){ restored[parseInt(k, 10)] = draft.answers[k]; });
+    answers = restored;
+    Array.prototype.forEach.call(document.querySelectorAll('#quiz-body input[type="radio"]'), function(r){
+      var n = parseInt(r.name.slice(1), 10);
+      if (answers[n] === r.value) r.checked = true;
+    });
+    if (typeof draft.startStamp === "number" && draft.startStamp > 0) resumeStamp = draft.startStamp;
+  }
+  if (draft && draft.pending && draft.pending.payload) {
+    // Already submitted in an earlier page instance, delivery never
+    // confirmed: go back to the sending view and keep delivering the
+    // SAME payload (same submissionId) — it counts once.
+    pendingSubmission = { payload: draft.pending.payload, attempt: draft.pending.attempt || peekAttemptCount() };
+    attemptCount = pendingSubmission.attempt;
+    submitted = true;
+    show("view-sending");
+    attemptDelivery();
+    return;
+  }
+  updateProgression();
+  show("view-quiz");
+  startTimer(resumeStamp);
+  if (!draft) saveDraft();
+  if (resumeStamp && elapsedSeconds() >= TOTAL_SECONDS) autoSubmit();
+});
+$("submit-btn").addEventListener("click", function(){ if (!submitted) goToResults(false); });
+$("results-days-btn").addEventListener("click", function(){ goStart(); });
+
+/* ---------------- Submit: confirmed delivery, DOUBLE VERIFY ----------------
+   Sending is not submitting. A submission counts ONLY when the receiver
+   has confirmed it TWICE: step 1 — the receiver answers the POST with
+   { ok:true, id }; step 2 — the page asks the receiver to read that
+   record id back ({ ok:true, exists:true }). Until both pass, the page
+   stays on the sending/waiting view: no results, the paper is NOT
+   consumed. The page retries by itself (timer + "online" event). Only
+   after both confirmations does the submission settle: attempt counted,
+   pack progress stored, draft cleared, results shown. */
+var pendingSubmission = null;   // { payload, attempt }
+var deliveryBusy = false;
+var deliveryRetryTimer = null;
+
+function computeScore(){
+  var score = 0, learned = 0;
+  CURRENT_DAY.questions.forEach(function(q, idx){
+    var mine = answers[idx + 1] || "";
+    if (mine === q.word) { score++; if (q.own) learned++; }
+  });
+  return { score: score, learned: learned };
+}
+function buildLogPayload(){
+  var r = computeScore();
+  var used = Math.round(elapsedAtSubmit);
+  var logLines = [];
+  CURRENT_DAY.questions.forEach(function(q, idx){
+    var n = idx + 1;
+    var mine = answers[n] || "";
+    var ok = mine === q.word;
+    logLines.push("Q" + n + " [" + (q.own ? "own pool " : "pool ") + q.pool + "] " + q.word +
+      " | picked: " + (mine || "-") + " | " + (ok ? "CORRECT" : "WRONG"));
+  });
+  var testLabel = CURRENT_DAY.title + " — " + CURRENT_DAY.dateLabel;
+  var rand = "";
+  try { rand = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
+  catch(e) { rand = String(Date.now()); }
+  return {
+    folder: "Eden", subfolder: "生字练习", student: STUDENT,
+    test: testLabel, date: CURRENT_DAY.dateLabel, attempt: attemptCount,
+    score: r.score + "/100",
+    submissionId: "eden:" + QUIZ_ID + ":a" + attemptCount + ":" + rand,
+    sentAt: new Date().toISOString(),
+    log: STUDENT + " — " + testLabel + "\nScore: " + r.score + "/100 · Own-pool learned: " +
+      r.learned + "/100 · Time used: " + used + "s" + (autoSubmitted ? " (auto-submit)" : "") +
+      "\n" + logLines.join("\n")
+  };
+}
+function goToResults(isAuto){
+  if (submitted) return;
+  // One paper, one record: a stale open copy must not file a second
+  // record for a paper that already has a CONFIRMED result. TEST drives
+  // are exempt (the QC workflow; TEST logs never reach formal records).
+  if (!TEST_MODE && CURRENT_DAY && getDayResult(CURRENT_DAY)) {
+    openReview(PACK_DAYS.indexOf(CURRENT_DAY));
+    return;
+  }
+  submitted = true;
+  autoSubmitted = !!isAuto;
+  elapsedAtSubmit = autoSubmitted ? TOTAL_SECONDS : Math.min(elapsedSeconds(), TOTAL_SECONDS);
+  stopTimer();
+  var prior = loadDraft();
+  if (prior && prior.pending && prior.pending.payload) {
+    pendingSubmission = { payload: prior.pending.payload, attempt: prior.pending.attempt || peekAttemptCount() };
+    attemptCount = pendingSubmission.attempt;
+  } else {
+    attemptCount = peekAttemptCount();
+    pendingSubmission = { payload: buildLogPayload(), attempt: attemptCount };
+    persistPendingSubmission();
+  }
+  show("view-sending");
+  attemptDelivery();
+}
+function persistPendingSubmission(){
+  if (!pendingSubmission) return;
+  try {
+    var d = loadDraft() || { quizId: QUIZ_ID, startStamp: startStamp || Date.now(), answers: answers };
+    d.pending = { payload: pendingSubmission.payload, attempt: pendingSubmission.attempt };
+    storeSet(draftKey(), JSON.stringify(d));
+  } catch(e) {}
+}
+function attemptDelivery(){
+  if (!pendingSubmission || deliveryBusy) return;
+  deliveryBusy = true;
+  deliverLogConfirmed(pendingSubmission.payload).then(function(ok){
+    deliveryBusy = false;
+    if (!pendingSubmission) return;
+    if (ok) finishSubmission();
+    else scheduleDeliveryRetry();
+  });
+}
+function scheduleDeliveryRetry(){
+  if (deliveryRetryTimer) return;
+  deliveryRetryTimer = setTimeout(function(){ deliveryRetryTimer = null; attemptDelivery(); }, 3000);
+}
+try {
+  window.addEventListener("online", function(){
+    if (!pendingSubmission) return;
+    if (deliveryRetryTimer) { clearTimeout(deliveryRetryTimer); deliveryRetryTimer = null; }
+    attemptDelivery();
+  });
+} catch(e) {}
+function finishSubmission(){
+  if (!pendingSubmission) return;
+  var attempt = pendingSubmission.attempt;
+  pendingSubmission = null;
+  if (deliveryRetryTimer) { clearTimeout(deliveryRetryTimer); deliveryRetryTimer = null; }
+  // Confirmed twice — NOW this submission counts.
+  commitAttemptCount(attempt);
+  applyPunch();
+  attemptCount = attempt;
+  lastResult = computeScore();
+  buildResults();
+  storeDayResult();
+  clearDraft();
+  show("view-results");
+}
+function buildResults(){
+  var r = lastResult || computeScore();
+  var used = Math.round(elapsedAtSubmit);
+  $("scoreLine").textContent = "You got " + r.score + " / 100 (" + r.score + "%) 🎉";
+  $("saveLine").textContent = "Answers saved ✓";
+  $("learnedLine").textContent = "⭐ Words you learned: " + r.learned + " / 100 · Time used: " +
+    fmtTime(used) + (autoSubmitted ? " · ⏰ Time was up — answers sent automatically" : "");
+  var review = "";
+  CURRENT_DAY.questions.forEach(function(q, idx){
+    var n = idx + 1;
+    var mine = answers[n] || "";
+    var ok = mine === q.word;
+    review += "<div>Q" + n + ". " + esc(q.definition) + " &rarr; <b>" + esc(q.word) + "</b> — " +
+      (ok ? '<span class="good">✔ Correct</span>'
+          : '<span class="bad">✘ Not correct yet — you picked: ' + esc(mine || "(no answer)") + "</span>") + "</div>";
+  });
+  $("review").innerHTML = review;
+}
+
+/* ---------------- Double-verify delivery ----------------
+   deliverLogConfirmed(payload) resolves true ONLY when both
+   confirmations pass. Step 1 must read the response, so the POST uses
+   fetch mode "cors" (a fire-and-forget no-cors / sendBeacon path can
+   never confirm anything). */
+function deliverLogConfirmed(payload){ return realDeliver(payload); }
+function realDeliver(payload){
+  return postToReceiver(payload).then(function(res){
+    if (!res || !res.ok || !res.id) return false;
+    return verifyWithReceiver(res.id);
+  });
+}
+function postToReceiver(payload){
+  return new Promise(function(resolve){
+    var body = "";
+    try { body = JSON.stringify(payload); } catch(e) { resolve(null); return; }
+    fetchJson(RECEIVER_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body }, resolve);
+  });
+}
+function verifyWithReceiver(id){
+  return new Promise(function(resolve){
+    var url = RECEIVER_URL + "?action=verify&id=" + encodeURIComponent(id);
+    fetchJson(url, { method: "GET" }, function(json){ resolve(!!(json && json.ok && json.exists)); });
+  });
+}
+function fetchJson(url, opts, cb){
+  var doneFlag = false;
+  var timer = setTimeout(function(){ if (!doneFlag) { doneFlag = true; cb(null); } }, 12000);
+  function finish(json){ if (doneFlag) return; doneFlag = true; clearTimeout(timer); cb(json); }
+  try {
+    if (typeof fetch !== "function") { finish(null); return; }
+    opts.mode = "cors";
+    fetch(url, opts).then(function(resp){ return resp.text(); }).then(function(text){
+      var json = null;
+      try { json = JSON.parse(text); } catch(e) {}
+      finish(json);
+    }).catch(function(){ finish(null); });
+  } catch(e) { finish(null); }
+}
+
+/* ---------------- Paper picker ---------------- */
+function goStart(){
+  renderPicker();
+  var idx = -1;
+  for (var i = 0; i < PACK_DAYS.length; i++){ if (paperStatus(i) !== "done"){ idx = i; break; } }
+  var btn = $("start-btn");
+  var msg = $("pack-state-msg");
+  if (idx < 0){
+    if (btn) btn.style.display = "none";
+    if (msg) msg.textContent = "🎉 You finished all 7 quizzes!";
+    show("view-start");
+    return;
+  }
+  setDayData(idx);
+  if (paperStatus(idx) === "wait"){
+    if (btn) btn.style.display = "none";
+    if (msg) msg.textContent = "🌙 All done for today! Come back tomorrow for the next quiz.";
+  } else {
+    if (btn) btn.style.display = "";
+    if (msg) msg.textContent = "";
+  }
+  show("view-start");
+}
+function renderPicker(){
+  var doneCount = 0;
+  PACK_DAYS.forEach(function(day){ if (getDayResult(day)) doneCount++; });
+  var pp = $("pack-progress");
+  if (pp) pp.textContent = "⭐ Finished " + doneCount + " of 1 quiz";
+}
+restorePunches();
+goStart();
+</script>
+</body></html>
