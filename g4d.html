@@ -636,7 +636,7 @@
       <div class="attendance">
         <div class="att-head">
           <h2 class="att-title">📅 My Attendance This Week</h2>
-          <span class="att-count">5 / 7 days</span>
+          <span class="att-count">6 / 7 days</span>
         </div>
         <p class="att-sub">本周出席打卡 · Mon Nov 23 – Sun Nov 29 — finish a quiz, get a punch for that day!</p>
         <div class="punch-row">
@@ -660,14 +660,14 @@
             <span class="punch-circle done" aria-hidden="true">✓</span>
             <span class="day-date">11/26</span>
           </div>
-          <div class="punch-day today" data-date="2026-11-27">
+          <div class="punch-day" data-date="2026-11-27">
             <span class="day-name">Fri<span class="day-zh">周五</span></span>
-            <span class="punch-circle done today-ring" aria-hidden="true">✓</span>
+            <span class="punch-circle done" aria-hidden="true">✓</span>
             <span class="day-date">11/27</span>
           </div>
-          <div class="punch-day" data-date="2026-11-28">
+          <div class="punch-day today" data-date="2026-11-28">
             <span class="day-name">Sat<span class="day-zh">周六</span></span>
-            <span class="punch-circle upcoming" aria-hidden="true">·</span>
+            <span class="punch-circle done today-ring" aria-hidden="true">✓</span>
             <span class="day-date">11/28</span>
           </div>
           <div class="punch-day" data-date="2026-11-29">
@@ -676,7 +676,7 @@
             <span class="day-date">11/29</span>
           </div>
         </div>
-        <p class="att-message">🎉 Great job, Amber! You showed up <strong>5 days</strong> this week — Monday, Tuesday, Wednesday, Thursday, Friday done! Let's fill the whole week!</p>
+        <p class="att-message">🎉 Great job, Amber! You showed up <strong>6 days</strong> this week — Monday, Tuesday, Wednesday, Thursday, Friday, Saturday done! Let's fill the whole week!</p>
       </div>
 
       <span class="lexile-banner" role="note">⭐ My Lexile Level: 1110L</span>
@@ -1454,7 +1454,6 @@ $("start-form").addEventListener("submit", function(e){
     var scEl = $("student-chip"); if(scEl) scEl.textContent = "👤 " + studentName;
     var draft = PACK_PRACTICE ? null : loadDraft();
     buildQuiz();
-    WL_resetAttempt();
     var resumeStamp = null;
     if(draft){
       var ra = {};
@@ -1817,9 +1816,6 @@ var GRADE_KEYS = {};
     });
     lines.push("");
     lines.push("----------------------------------------");
-    lines.push("[Words Look Up] Words the student tapped during this test (auto-recorded silently at tap time): " + wlAttempt.length);
-    lines.push("Words: " + (wlAttempt.length ? wlAttempt.join(", ") : "(none)"));
-    lines.push("WORDLOG: " + wlAttempt.join("|"));
     return lines.join("\n");
   }
   function buildPdfText(total){
@@ -2084,35 +2080,10 @@ $("again-btn").addEventListener("click", function(){
     return head + t;
   }
 
-  /* ---------- silent word collection ----------
-     A tapped word is recorded the moment it is looked up — automatic,
-     no confirmation, no notification, and the list is NEVER shown on
-     the page. The pool persists across refresh in localStorage (TEST
-     mode uses its own key so test taps never touch Amber's pool);
-     the per-attempt list rides inside the answer log on submit. */
-  var WL_POOL_KEY = "g4rq-pack-wordpool:amber:" + QUIZ_ID + (TEST_MODE ? ":TEST" : "");
-  var wlPool = null;
-  var wlAttempt = [];
-  var wlSeen = {};
-  function WL_resetAttempt(){ wlAttempt = []; wlSeen = {}; }
-  function wlLoadPool(){
-    if(wlPool) return wlPool;
-    var list = [];
-    try {
-      var raw = window.localStorage.getItem(WL_POOL_KEY);
-      if(raw){ var p = JSON.parse(raw); if(Array.isArray(p)) list = p.filter(function(x){ return typeof x === "string"; }); }
-    } catch(e) {}
-    wlPool = list;
-    return list;
-  }
-  function wlRecord(word){
-    var list = wlLoadPool();
-    if(list.indexOf(word) === -1){
-      list.push(word);
-      try { window.localStorage.setItem(WL_POOL_KEY, JSON.stringify(list)); } catch(e) {}
-    }
-    if(!wlSeen[word]){ wlSeen[word] = true; wlAttempt.push(word); }
-  }
+  /* ---------- Words Look Up: display only ----------
+     Looking a word up shows its entry in the bar — nothing is
+     recorded, stored or sent (silent word collection cancelled
+     by Ellis, Nov 28, 2026). */
 
   /* ---------- Words Look Up bar ---------- */
   function wlPaint(d){
@@ -2132,7 +2103,6 @@ $("again-btn").addEventListener("click", function(){
     var e = wlEntry(key);
     if(!e) return;
     var shown = WL_DICT[key] ? key : key;
-    wlRecord(key);
     var ws = document.querySelectorAll(".passage .wlk.selected");
     for(var i = 0; i < ws.length; i++) ws[i].classList.remove("selected");
     if(el) el.classList.add("selected");
@@ -2288,8 +2258,6 @@ $("again-btn").addEventListener("click", function(){
     SECTIONS = CURRENT_DAY.sections;
     GRADE_KEYS = CURRENT_DAY.gradeKeys;
     QUIZ_ID = CURRENT_DAY.quizId;
-    WL_POOL_KEY = "g4rq-pack-wordpool:amber:" + QUIZ_ID + (TEST_MODE ? ":TEST" : "");
-    wlPool = null;
     rebuildIndex();
     answers = {}; evidenceSel = {}; written = {}; writtenParts = {}; writtenGrades = {};
     submitted = false; autoSubmitted = false; startStamp = null;
