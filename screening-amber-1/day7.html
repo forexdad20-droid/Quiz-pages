@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary Screening Test — Amber · Pack 1 · Day 7</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; background:#f7f4ee; color:#222; margin:0; padding:24px 24px 110px; }
+  .bottombar { position: fixed; left:0; right:0; bottom:0; background:#17457a; color:#fff; padding: 10px 16px; display:flex; flex-wrap:wrap; gap: 6px 26px; justify-content:center; align-items:center; font-size: 17px; z-index: 999; box-shadow: 0 -2px 8px rgba(0,0,0,0.25); }
+  .bottombar b { font-variant-numeric: tabular-nums; }
+  .bottombar .timeup { color:#ffd76e; font-weight:bold; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  .sub { color:#555; margin-bottom: 24px; font-size: 16px; }
+  h2 { font-size: 22px; border-bottom: 2px solid #c9bfa8; padding-bottom: 6px; margin-top: 32px; }
+  .q { background:#fff; border:1px solid #ddd3c0; border-radius:10px; padding:16px 20px; margin:14px 0; }
+  .passage { font-size: 19px; line-height: 1.55; margin: 6px 0 10px; }
+  .stem { font-size: 18px; font-weight: bold; margin: 8px 0; }
+  .opt { display:block; font-size: 18px; padding: 7px 10px; margin: 4px 0; border-radius: 6px; cursor: pointer; }
+  .opt:hover { background:#f1ead9; }
+  .opt input { margin-right: 10px; transform: scale(1.2); }
+  .idk { color:#555; font-style: italic; }
+  .bigbtn { display:block; margin: 28px auto; font-size: 20px; padding: 14px 28px; background:#2e6b34; color:#fff; border:none; border-radius: 10px; cursor:pointer; }
+  .bigbtn:hover { background:#265a2c; }
+  .warn { color:#b00020; font-weight:bold; text-align:center; min-height: 22px; }
+  .hidden { display:none; }
+  #results { background:#fff; border:1px solid #ddd3c0; border-radius:10px; padding:20px 24px; margin-top:28px; }
+  #results li { font-size: 18px; margin: 3px 0; }
+  .score { font-size: 20px; }
+
+  /* ---- shared attendance punch card (mirrors g4d/m4d/v4s) ---- */
+  .attendance { --green:#1f7a3d; --green-dark:#155c2c; --sun:#f2b705; --line2:#d7e6d3; --ink-soft2:#4a5d4e;
+    background:#fff; border:2px solid #ddd3c0; border-radius:18px; padding:18px; text-align:center; margin:0 0 22px; }
+  .att-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .att-title{font-size:24px;font-weight:700;line-height:1.2;margin:0;border:none;padding:0}
+  .att-count{display:inline-block;background:var(--green);color:#fff;font-weight:900;font-size:15px;padding:5px 13px;border-radius:999px;white-space:nowrap}
+  .att-sub{font-size:15px;font-weight:700;color:var(--ink-soft2);margin:6px 0 0;line-height:1.45}
+  .punch-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+  .punch-day{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+  .day-name{font-weight:700;font-size:15.5px;line-height:1.2;white-space:nowrap}
+  .day-zh{display:block;font-size:11.5px;font-weight:800;color:var(--ink-soft2);line-height:1.25}
+  .punch-circle{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;line-height:1;margin-top:2px}
+  .punch-circle.done{background:var(--green);border:2.5px solid var(--green-dark);color:#fff;font-size:23px}
+  .punch-circle.today-ring{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sun)}
+  .punch-circle.empty{background:#f4faf2;border:2.5px dashed var(--line2);color:var(--ink-soft2);font-size:20px}
+  .punch-circle.upcoming{background:#fff;border:2.5px solid var(--line2);color:var(--ink-soft2);font-size:16px}
+  .punch-day.today .day-name{color:var(--green-dark)}
+  .att-message{margin:12px 0 0;font-size:16.5px;font-weight:800;line-height:1.45}
+  .att-message strong{color:var(--green-dark)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Vocabulary Screening Test — Pack 1 · Day 7</h1>
+  <div class="sub">For: Amber &nbsp;·&nbsp; Pack 1, Day 7 &nbsp;·&nbsp; 20 words, two sections. Each section has 15 minutes. When the time is up, that section is handed in by itself and you move to the next page. The words are the same in both sections, but every story is new.</div>
+
+    <div class="attendance">
+    <div class="att-head">
+      <h2 class="att-title">📅 My Attendance This Week</h2>
+      <span class="att-count">0 / 7 days</span>
+    </div>
+    <p class="att-sub">本周出席打卡 · Mon Nov 30 – Sun Dec 6 — finish a quiz, get a punch for that day!</p>
+    <div class="punch-row">
+          <div class="punch-day" data-date="2026-11-30">
+            <span class="day-name">Mon<span class="day-zh">周一</span></span>
+            <span class="punch-circle upcoming" aria-hidden="true">·</span>
+          </div>
+          <div class="punch-day" data-date="2026-12-01">
+            <span class="day-name">Tue<span class="day-zh">周二</span></span>
+            <span class="punch-circle upcoming" aria-hidden="true">·</span>
+          </div>
+          <div class="punch-day" data-date="2026-12-02">
+            <span class="day-name">Wed<span class="day-zh">周三</span></span>
+            <span class="punch-circle upcoming" aria-hidden="true">·</span>
+          </div>
+          <div class="punch-day" data-date="2026-12-03">
+            <span class="day-name">Thu<span class="day-zh">周四</span></span>
+            <span class="punch-circle upcoming" aria-hidden="true">·</span>
+          </div>
+          <div class="punch-day" data-date="2026-12-04">
+            <span class="day-name">Fri<span class="day-zh">周五</span></span>
+            <span class="punch-circle upcoming" aria-hidden="true">·</span>
+          </div>
+          <div class="punch-day" data-date="2026-12-05">
+            <span class="day-name">Sat<span class="day-zh">周六</span></span>
+            <span class="punch-circle upcoming" aria-hidden="true">·</span>
+          </div>
+          <div class="punch-day" data-date="2026-12-06">
+            <span class="day-name">Sun<span class="day-zh">周日</span></span>
+            <span class="punch-circle upcoming" aria-hidden="true">·</span>
+          </div>
+    </div>
+    <p class="att-message"></p>
+  </div>
+
+  <div id="startPage">
+    <h2>We are about to start</h2>
+    <p class="score">This test has two sections. Each section has 15 minutes.</p>
+    <p>You can hand in a section before the time ends, even if you did not finish every question. When the 15 minutes end, that section is handed in for you.</p>
+    <button class="bigbtn" id="startBtn" type="button">Ready, set, go!</button>
+  </div>
+
+  <div id="section1wrap" class="hidden">
+  <h2>Section 1</h2>
+  <div id="section1"></div>
+  <p class="warn" id="warn1"></p>
+  <button class="bigbtn" id="toSection2" type="button">Submit Section 1</button>
+  </div>
+
+  <div id="section2wrap" class="hidden">
+    <h2>Section 2</h2>
+    <div id="section2"></div>
+    <p class="warn" id="warn2"></p>
+    <button class="bigbtn" id="submitBtn" type="button">Submit Section 2</button>
+  </div>
+
+  <div id="section1Done" class="hidden">
+    <h2>I'm finished — Section 1 is finished ✓</h2>
+    <p class="score">Your Section 1 paper has been handed in.</p>
+    <p>Now we continue to Section 2. Section 2 has the same 20 words, with new stories, and its own 15 minutes.</p>
+    <button class="bigbtn" id="continueBtn" type="button">Ready, set, go — start Section 2</button>
+  </div>
+
+  <div id="results" class="hidden"></div>
+</div>
+
+<div class="bottombar" id="bottombar">
+  <span>⏱ Time left: <b id="timeLeft">15:00</b> <span class="timeup" id="timeUpMsg"></span></span>
+  <span><span id="progLabel">Section 1</span>: <b id="progCur">0 / 20</b></span>
+</div>
+
+<script type="application/json" id="itemData">
+[
+{
+"word": "manual",
+"sec": 1,
+"type": "blank",
+"passage": "Mia opened the box for her new bike and took out the ______: the thin book told her, step by step, how to put each part together and which tool to use for every step.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"exam",
+"manual",
+"script",
+"essay"
+],
+"key": 1,
+"clue": "the thin book told her, step by step, how to put each part together",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "phrase",
+"sec": 1,
+"type": "meaning",
+"passage": "Tom repeated the short <b>phrase</b> his teacher had written on the board: the few words together said, \"Please open the window,\" and Tom said them again and again until he knew them by heart.",
+"stem": "What does the word \"phrase\" mean here?",
+"options": [
+"one single letter of the alphabet",
+"a whole long story book",
+"a few words together that form a small part of a sentence",
+"a short tune played on a piano"
+],
+"key": 2,
+"clue": "the few words together said, \"Please open the window,\"",
+"dtypes": [
+"plausible",
+"plausible",
+"KEY",
+"other-meaning"
+]
+},
+{
+"word": "feat",
+"sec": 1,
+"type": "blank",
+"passage": "Climbing the tall, icy mountain alone was a real ______ for Leo: it was a very hard thing to do, and only a few strong, brave people had ever done it before him.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"gesture",
+"homework",
+"feat",
+"merit"
+],
+"key": 2,
+"clue": "it was a very hard thing to do, and only a few strong, brave people had ever done it before him",
+"dtypes": [
+"plausible",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "examine",
+"sec": 1,
+"type": "meaning",
+"passage": "The doctor will <b>examine</b> Ana's sore knee this afternoon: she will look at it closely, touch it gently, and check how well it can bend before she decides what help Ana needs.",
+"stem": "What does the word \"examine\" mean here?",
+"options": [
+"look at something closely to learn about it",
+"fix something right away",
+"cover something so nobody can see it",
+"carry something into another room"
+],
+"key": 0,
+"clue": "she will look at it closely, touch it gently, and check how well it can bend",
+"dtypes": [
+"KEY",
+"plausible",
+"opposite",
+"plausible"
+]
+},
+{
+"word": "audit",
+"sec": 1,
+"type": "blank",
+"passage": "The town office asked for an ______ of the school money this year: a person from outside checked every record carefully to make sure all the money was spent in the right way.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"refund",
+"audit",
+"fraction",
+"homework"
+],
+"key": 1,
+"clue": "a person from outside checked every record carefully to make sure all the money was spent in the right way",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "input",
+"sec": 1,
+"type": "meaning",
+"passage": "The teacher typed the class <b>input</b> into the computer: she put in all the names and scores, and the screen saved the information so she could use it later.",
+"stem": "What does the word \"input\" mean here?",
+"options": [
+"information that is taken out of a computer",
+"information that is put into a computer",
+"a picture printed on paper",
+"a song played on a computer"
+],
+"key": 1,
+"clue": "she put in all the names and scores, and the screen saved the information",
+"dtypes": [
+"opposite",
+"KEY",
+"plausible",
+"other-meaning"
+]
+},
+{
+"word": "recipe",
+"sec": 1,
+"type": "blank",
+"passage": "Ana found a ______ for tomato soup in the old book on the shelf: it told her which foods to use, how much of each one, and how long to cook them together.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"poetry",
+"script",
+"dialogue",
+"recipe"
+],
+"key": 3,
+"clue": "it told her which foods to use, how much of each one, and how long to cook them together",
+"dtypes": [
+"plausible",
+"plausible",
+"plausible",
+"KEY"
+]
+},
+{
+"word": "pursue",
+"sec": 1,
+"type": "meaning",
+"passage": "The little dog began to <b>pursue</b> the cat across the garden: it ran after the cat, followed it around the tree, and did not stop until the cat jumped over the fence.",
+"stem": "What does the word \"pursue\" mean here?",
+"options": [
+"run away from something",
+"sit and watch something quietly",
+"run after something to catch it",
+"feed something every day"
+],
+"key": 2,
+"clue": "it ran after the cat, followed it around the tree",
+"dtypes": [
+"opposite",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "preliminary",
+"sec": 1,
+"type": "blank",
+"passage": "Our team won the ______ race on Saturday morning: it was only the first race, held before the big final race, and the winners of it would race again on Sunday.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"preliminary",
+"mysterious",
+"realistic",
+"deadly"
+],
+"key": 0,
+"clue": "it was only the first race, held before the big final race",
+"dtypes": [
+"KEY",
+"plausible",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "grid",
+"sec": 1,
+"type": "meaning",
+"passage": "The map was covered with a <b>grid</b>: straight lines ran across it and down it, crossing each other to make many small squares, so we could find each place by its square.",
+"stem": "What does the word \"grid\" mean here?",
+"options": [
+"a thick, dark cloud",
+"a pattern of crossing lines that make squares",
+"one single straight line",
+"a round, colored picture"
+],
+"key": 1,
+"clue": "straight lines ran across it and down it, crossing each other to make many small squares",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "ballet",
+"sec": 1,
+"type": "blank",
+"passage": "Mia went to see a ______ at the big hall last night: dancers in soft shoes moved to music on the stage, turning and jumping lightly to tell a story without any words.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"sculpture",
+"drum",
+"ballet",
+"oven"
+],
+"key": 2,
+"clue": "dancers in soft shoes moved to music on the stage, turning and jumping lightly to tell a story without any words",
+"dtypes": [
+"plausible",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "verse",
+"sec": 1,
+"type": "meaning",
+"passage": "Leo learned the first <b>verse</b> of the song by heart: it was the opening group of lines, the part everyone sang before the short part that came back again and again.",
+"stem": "What does the word \"verse\" mean here?",
+"options": [
+"the loud music between the words",
+"the opening group of lines in a song or poem",
+"the last page of a book",
+"the name of the person who wrote a song"
+],
+"key": 1,
+"clue": "it was the opening group of lines, the part everyone sang before the short part that came back again and again",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "hack",
+"sec": 1,
+"type": "blank",
+"passage": "Someone tried to ______ into Dad's email account last night: the person broke in without asking, using a computer, and tried to read his private letters and change his password.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"inform",
+"publish",
+"hack",
+"observe"
+],
+"key": 2,
+"clue": "the person broke in without asking, using a computer, and tried to read his private letters",
+"dtypes": [
+"plausible",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "scenario",
+"sec": 1,
+"type": "meaning",
+"passage": "The teacher asked us to imagine a <b>scenario</b> for next winter: in this made-up picture of what could happen, heavy snow closed the school, and we had to learn at home for a week.",
+"stem": "What does the word \"scenario\" mean here?",
+"options": [
+"a true story that already happened",
+"a list of rules for a game",
+"a made-up picture of what could happen",
+"a drawing of a real place"
+],
+"key": 2,
+"clue": "in this made-up picture of what could happen, heavy snow closed the school",
+"dtypes": [
+"opposite",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "genre",
+"sec": 1,
+"type": "blank",
+"passage": "Mystery is Tom's favorite ______ of book: it is one kind of story, with a secret to solve, and he likes it more than love stories, space stories, or funny stories.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"grammar",
+"genre",
+"cinema",
+"costume"
+],
+"key": 1,
+"clue": "it is one kind of story, with a secret to solve",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "interfere",
+"sec": 1,
+"type": "meaning",
+"passage": "Please do not <b>interfere</b> while I am building this tower: if you touch the table or push my arm, you will get in the way and the whole tower may fall down.",
+"stem": "What does the word \"interfere\" mean here?",
+"options": [
+"help someone finish faster",
+"get in the way and spoil what someone is doing",
+"watch someone quietly from far away",
+"clean up after someone is done"
+],
+"key": 1,
+"clue": "if you touch the table or push my arm, you will get in the way and the whole tower may fall down",
+"dtypes": [
+"opposite",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "vertical",
+"sec": 1,
+"type": "blank",
+"passage": "The flag pole outside our school is ______: it stands straight up and down, pointing at the sky, not lying flat or leaning to one side at all.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"dense",
+"transparent",
+"oval",
+"vertical"
+],
+"key": 3,
+"clue": "it stands straight up and down, pointing at the sky, not lying flat or leaning to one side at all",
+"dtypes": [
+"plausible",
+"plausible",
+"plausible",
+"KEY"
+]
+},
+{
+"word": "aviation",
+"sec": 1,
+"type": "meaning",
+"passage": "Grandpa worked in <b>aviation</b> for many years: his job was all about planes, flying them, fixing them, and helping people travel safely through the air from city to city.",
+"stem": "What does the word \"aviation\" mean here?",
+"options": [
+"the work of building roads and bridges",
+"the world of flying and planes",
+"the study of fish and sea animals",
+"the job of driving trains"
+],
+"key": 1,
+"clue": "his job was all about planes, flying them, fixing them, and helping people travel safely through the air",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "disability",
+"sec": 1,
+"type": "blank",
+"passage": "Ana's ______ began when she was a baby: she cannot hear any sounds at all, so she reads lips and uses her hands to talk with her friends and family.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"pregnancy",
+"nonsense",
+"disability",
+"vacation"
+],
+"key": 2,
+"clue": "she cannot hear any sounds at all, so she reads lips and uses her hands to talk",
+"dtypes": [
+"plausible",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "plasma",
+"sec": 1,
+"type": "meaning",
+"passage": "The nurse explained what <b>plasma</b> is in our blood: it is the clear, yellow liquid part that carries the red and white parts of the blood around the body.",
+"stem": "What does the word \"plasma\" mean here?",
+"options": [
+"the hard part of a bone",
+"the air we breathe out",
+"a kind of red blood cell",
+"the clear, yellow liquid part of the blood"
+],
+"key": 3,
+"clue": "it is the clear, yellow liquid part that carries the red and white parts of the blood around the body",
+"dtypes": [
+"plausible",
+"plausible",
+"other-meaning",
+"KEY"
+]
+}
+]
+</script>
+
+<script type="application/json" id="itemData2">
+[
+{
+"word": "grid",
+"sec": 2,
+"type": "blank",
+"passage": "For the treasure game, Dad drew a ______ on a big sheet of paper: lines went across and down, crossing to make rows of squares, and each square had its own letter and number.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"barrier",
+"grid",
+"poster",
+"treasure"
+],
+"key": 1,
+"clue": "lines went across and down, crossing to make rows of squares",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "manual",
+"sec": 2,
+"type": "meaning",
+"passage": "Tom did the garden work in a <b>manual</b> way this weekend: he used only his own hands and simple tools, with no machines to help him at all.",
+"stem": "What does the word \"manual\" mean here?",
+"options": [
+"done by hand, not by machine",
+"done very quickly",
+"done by a machine",
+"done only at night"
+],
+"key": 0,
+"clue": "he used only his own hands and simple tools, with no machines to help him at all",
+"dtypes": [
+"KEY",
+"plausible",
+"opposite",
+"plausible"
+]
+},
+{
+"word": "interfere",
+"sec": 2,
+"type": "blank",
+"passage": "Loud music from the next room can ______ with my homework: the noise gets in the way, breaks my thinking, and makes it hard for me to finish my work well.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"facilitate",
+"educate",
+"interfere",
+"withdraw"
+],
+"key": 2,
+"clue": "the noise gets in the way, breaks my thinking, and makes it hard for me to finish my work well",
+"dtypes": [
+"opposite",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "recipe",
+"sec": 2,
+"type": "meaning",
+"passage": "Mia followed her grandmother's <b>recipe</b> for bread: the card told her to mix flour, water, and a little salt, wait one hour, and then bake the soft ball for thirty minutes.",
+"stem": "What does the word \"recipe\" mean here?",
+"options": [
+"a list of songs to sing",
+"a set of steps that tells you how to cook a food",
+"a letter from a friend",
+"a drawing of a kitchen"
+],
+"key": 1,
+"clue": "the card told her to mix flour, water, and a little salt, wait one hour, and then bake the soft ball",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "aviation",
+"sec": 2,
+"type": "blank",
+"passage": "Leo reads books about ______ every week at the library: the books are full of planes, pilots, airports, and long trips through the sky to faraway cities.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"raid",
+"aviation",
+"costume",
+"soap"
+],
+"key": 1,
+"clue": "the books are full of planes, pilots, airports, and long trips through the sky",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "feat",
+"sec": 2,
+"type": "meaning",
+"passage": "Swimming across the wide, cold lake was a great <b>feat</b> for Ana: the swim was very hard to do, and everyone clapped because few children her age could do such a thing.",
+"stem": "What does the word \"feat\" mean here?",
+"options": [
+"an easy job that anyone can do",
+"a small mistake",
+"something hard that a person does and others admire",
+"a prize made of gold"
+],
+"key": 2,
+"clue": "the swim was very hard to do, and everyone clapped because few children her age could do such a thing",
+"dtypes": [
+"opposite",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "phrase",
+"sec": 2,
+"type": "blank",
+"passage": "In our language class, we learned a new ______ today: the group of words was \"good morning, everyone,\" and we said the words together at the start of every lesson.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"dialogue",
+"script",
+"phrase",
+"spell"
+],
+"key": 2,
+"clue": "the group of words was \"good morning, everyone,\" and we said the words together",
+"dtypes": [
+"plausible",
+"plausible",
+"KEY",
+"other-meaning"
+]
+},
+{
+"word": "vertical",
+"sec": 2,
+"type": "meaning",
+"passage": "The children drew a <b>vertical</b> line on the wall chart: the line went straight up and down, from the floor toward the top, like a tall pole standing still.",
+"stem": "What does the word \"vertical\" mean here?",
+"options": [
+"going across, from side to side",
+"going round and round in a circle",
+"slanting like a hill",
+"going straight up and down"
+],
+"key": 3,
+"clue": "the line went straight up and down, from the floor toward the top",
+"dtypes": [
+"opposite",
+"plausible",
+"plausible",
+"KEY"
+]
+},
+{
+"word": "pursue",
+"sec": 2,
+"type": "blank",
+"passage": "The farmer had to ______ the runaway sheep all afternoon: he ran after it across two fields, followed it behind the barn, and only caught it near the river.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"relax",
+"pursue",
+"resist",
+"submit"
+],
+"key": 1,
+"clue": "he ran after it across two fields, followed it behind the barn, and only caught it near the river",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "audit",
+"sec": 2,
+"type": "meaning",
+"passage": "The shop had an <b>audit</b> at the end of the year: a visitor checked all the money records page by page to be sure every coin was counted and spent the right way.",
+"stem": "What does the word \"audit\" mean here?",
+"options": [
+"a careful, official check of money records",
+"a big sale for many buyers",
+"a party for the workers",
+"a new way to make money fast"
+],
+"key": 0,
+"clue": "a visitor checked all the money records page by page to be sure every coin was counted and spent the right way",
+"dtypes": [
+"KEY",
+"plausible",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "scenario",
+"sec": 2,
+"type": "blank",
+"passage": "For our class play about the future, we invented a ______ together: in our made-up story of what could happen, robots helped in every home and cars flew over the city.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"confusion",
+"testimony",
+"scenario",
+"commentary"
+],
+"key": 2,
+"clue": "in our made-up story of what could happen, robots helped in every home and cars flew over the city",
+"dtypes": [
+"plausible",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "ballet",
+"sec": 2,
+"type": "meaning",
+"passage": "Ana takes <b>ballet</b> lessons every Tuesday after school: a teacher shows her how to stand on her toes, turn slowly, and jump lightly to music in a bright room with mirrors.",
+"stem": "What does the word \"ballet\" mean here?",
+"options": [
+"a kind of dance done to music, often on the toes",
+"a team sport played outside",
+"a song sung by many people",
+"a picture painted on a wall"
+],
+"key": 0,
+"clue": "a teacher shows her how to stand on her toes, turn slowly, and jump lightly to music",
+"dtypes": [
+"KEY",
+"plausible",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "examine",
+"sec": 2,
+"type": "blank",
+"passage": "Before buying the old bike, Dad wanted to ______ it in the shop: he looked at every part closely, turned the wheels slowly, and checked the brakes again and again.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"embrace",
+"resolve",
+"examine",
+"retain"
+],
+"key": 2,
+"clue": "he looked at every part closely, turned the wheels slowly, and checked the brakes again and again",
+"dtypes": [
+"plausible",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "genre",
+"sec": 2,
+"type": "meaning",
+"passage": "Comedy is Mia's favorite <b>genre</b> of movie: this kind of film is funny from start to end, and it is different from sad films, scary films, and love stories.",
+"stem": "What does the word \"genre\" mean here?",
+"options": [
+"the place where a film is made",
+"a kind or type of book, film, or music",
+"the person who acts in a film",
+"the price of a ticket"
+],
+"key": 1,
+"clue": "this kind of film is funny from start to end, and it is different from sad films, scary films, and love stories",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "plasma",
+"sec": 2,
+"type": "blank",
+"passage": "At the hospital, Tom learned about ______ from a kind nurse: it is the clear, yellow liquid part of the blood, and it carries food and water to all parts of the body.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"salad",
+"garlic",
+"plasma",
+"poison"
+],
+"key": 2,
+"clue": "it is the clear, yellow liquid part of the blood, and it carries food and water to all parts of the body",
+"dtypes": [
+"plausible",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "preliminary",
+"sec": 2,
+"type": "meaning",
+"passage": "The class did a <b>preliminary</b> test on Monday morning: this small test came first, before the big test on Friday, so the teacher could see what we still needed to learn.",
+"stem": "What does the word \"preliminary\" mean here?",
+"options": [
+"coming last, after everything else",
+"coming first, before the main thing",
+"very hard and long",
+"only for the best students"
+],
+"key": 1,
+"clue": "this small test came first, before the big test on Friday",
+"dtypes": [
+"opposite",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "input",
+"sec": 2,
+"type": "blank",
+"passage": "The game needs your ______ before it can start: you type in your name and your age, and the computer saves the information and uses it to make your player.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"backup",
+"ratio",
+"input",
+"component"
+],
+"key": 2,
+"clue": "you type in your name and your age, and the computer saves the information and uses it",
+"dtypes": [
+"plausible",
+"plausible",
+"KEY",
+"plausible"
+]
+},
+{
+"word": "hack",
+"sec": 2,
+"type": "meaning",
+"passage": "In the story, a bad man tried to <b>hack</b> the bank's computer: he broke into the system without being allowed, hoping to steal money and read secret files.",
+"stem": "What does the word \"hack\" mean here?",
+"options": [
+"fix a computer for a friend",
+"break into a computer without being allowed",
+"buy a new computer",
+"draw a picture on a computer"
+],
+"key": 1,
+"clue": "he broke into the system without being allowed, hoping to steal money and read secret files",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"other-meaning"
+]
+},
+{
+"word": "verse",
+"sec": 2,
+"type": "blank",
+"passage": "The poem on this page has four parts, and the second ______ is my favorite: those lines tell about a small bird that sings at the window every morning in spring.",
+"stem": "Which word fits best in the blank?",
+"options": [
+"grammar",
+"verse",
+"cinema",
+"nightmare"
+],
+"key": 1,
+"clue": "those lines tell about a small bird that sings at the window every morning in spring",
+"dtypes": [
+"plausible",
+"KEY",
+"plausible",
+"plausible"
+]
+},
+{
+"word": "disability",
+"sec": 2,
+"type": "meaning",
+"passage": "Leo has a <b>disability</b> in his legs from birth: he cannot walk, so he uses a strong chair with wheels to move around school, play with friends, and go to the park.",
+"stem": "What does the word \"disability\" mean here?",
+"options": [
+"a body condition that makes some everyday things hard to do",
+"a short illness that goes away in a week",
+"a special gift for sports",
+"a kind of chair with wheels"
+],
+"key": 0,
+"clue": "he cannot walk, so he uses a strong chair with wheels to move around school",
+"dtypes": [
+"KEY",
+"opposite",
+"plausible",
+"other-meaning"
+]
+}
+]
+</script>
+
+<script>
+(function(){
+  var items = JSON.parse(document.getElementById('itemData').textContent)
+    .concat(JSON.parse(document.getElementById('itemData2').textContent));
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function render(sec, containerId){
+    var box = document.getElementById(containerId);
+    items.filter(function(it){ return it.sec === sec; }).forEach(function(it, idx){
+      var qid = 's' + sec + 'q' + idx;
+      it._qid = qid;
+      var div = document.createElement('div');
+      div.className = 'q';
+      var html = '<div class="passage">' + it.passage + '</div>';
+      html += '<div class="stem">' + it.stem + '</div>';
+      var order = shuffle(it.options.map(function(_, i){ return i; }));
+      order.forEach(function(oi){
+        html += '<label class="opt"><input type="radio" name="' + qid + '" value="' + oi + '"> ' + it.options[oi] + '</label>';
+      });
+      html += '<label class="opt idk"><input type="radio" name="' + qid + '" value="idk"> I don\'t know</label>';
+      div.innerHTML = html;
+      box.appendChild(div);
+    });
+  }
+
+  render(1, 'section1');
+  render(2, 'section2');
+
+  // ---- Fixed bottom bar: live answered counter (display only) ----
+  function updateProgress(){
+    if (typeof phase !== 'undefined' && phase !== 1 && phase !== 2) return;
+    var inS2 = (typeof phase !== 'undefined' && phase === 2);
+    document.getElementById('progLabel').textContent = inS2 ? 'Section 2' : 'Section 1';
+    document.getElementById('progCur').textContent = answeredCount(inS2 ? 2 : 1) + ' / 20';
+  }
+  document.getElementById('section1').addEventListener('change', updateProgress);
+  document.getElementById('section2').addEventListener('change', updateProgress);
+
+  // ---- Per-section 15:00 countdown with AUTO-SUBMIT per section ----
+  // Ellis, 2026-12-02 11:31 PST: Section 1 runs 15:00; at 0:00 it is
+  // handed in on its own and the paper moves to a "Section 1 handed in"
+  // page with a Continue button. Section 2 then gets its own fresh
+  // 15:00; at 0:00 it auto-submits and the final page says today's
+  // task is complete. Manual finish follows the same path.
+  var TOTAL_SECONDS = 15 * 60;
+  var phase = 0; // 0 = start page, 1 = Section 1, 1.5 = handed-in page, 2 = Section 2, 3 = done
+  var startTime = Date.now();
+  function fmt(s){
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function tick(){
+    if (phase !== 1 && phase !== 2) return;
+    var elapsed = Math.floor((Date.now() - startTime) / 1000);
+    var left = TOTAL_SECONDS - elapsed;
+    if (left < 0) left = 0;
+    document.getElementById('timeLeft').textContent = fmt(left);
+    if (left === 0){
+      document.getElementById('timeUpMsg').textContent = '\u2014 time is up';
+      if (phase === 1) handInSection1(true); else if (phase === 2) doSubmit(true);
+    }
+  }
+  setInterval(tick, 1000);
+
+  function answeredCount(sec){
+    var n = 0;
+    items.filter(function(it){ return it.sec === sec; }).forEach(function(it){
+      if (document.querySelector('input[name="' + it._qid + '"]:checked')) n++;
+    });
+    return n;
+  }
+
+  function chosen(it){
+    var el = document.querySelector('input[name="' + it._qid + '"]:checked');
+    return el ? el.value : null;
+  }
+
+  function handInSection1(auto){
+    if (phase !== 1) return;
+    phase = 1.5;
+    document.getElementById('section1wrap').classList.add('hidden');
+    document.getElementById('section1Done').classList.remove('hidden');
+    document.getElementById('progLabel').textContent = 'Section 1 handed in';
+    document.getElementById('progCur').textContent = answeredCount(1) + ' / 20';
+    document.getElementById('timeLeft').textContent = '15:00';
+    document.getElementById('timeUpMsg').textContent = auto ? '\u2014 Section 1 time is up' : '';
+    document.getElementById('section1Done').scrollIntoView({behavior:'smooth'});
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function(){
+    if (phase !== 0) return;
+    phase = 1;
+    startTime = Date.now();
+    testStartStamp = Date.now();
+    document.getElementById('startPage').classList.add('hidden');
+    document.getElementById('section1wrap').classList.remove('hidden');
+    document.getElementById('timeUpMsg').textContent = '';
+    document.getElementById('timeLeft').textContent = '15:00';
+    updateProgress();
+    tick();
+    window.scrollTo(0, 0);
+  });
+
+  document.getElementById('toSection2').addEventListener('click', function(){
+    // Manual submit is allowed even if unfinished (Ellis, 2026-12-02 11:32 PST).
+    document.getElementById('warn1').textContent = '';
+    handInSection1(false);
+  });
+
+  document.getElementById('continueBtn').addEventListener('click', function(){
+    if (phase !== 1.5) return;
+    phase = 2;
+    startTime = Date.now();
+    document.getElementById('section1Done').classList.add('hidden');
+    document.getElementById('section2wrap').classList.remove('hidden');
+    document.getElementById('timeUpMsg').textContent = '';
+    document.getElementById('timeLeft').textContent = '15:00';
+    updateProgress();
+    tick();
+    document.getElementById('section2wrap').scrollIntoView({behavior:'smooth'});
+  });
+
+  var submitted = false;
+  var pendingSubmission = null;
+  function doSubmit(auto){
+    if (submitted || phase !== 2) return;
+    submitted = true;
+    phase = 3;
+    var score = {1:0, 2:0};
+    var byWord = {};
+    var logLines = [];
+    var perSecIdx = {1:0, 2:0};
+    items.forEach(function(it){
+      var v = chosen(it);
+      var correct = (v !== null && v !== 'idk' && parseInt(v, 10) === it.key);
+      if (correct) score[it.sec]++;
+      if (!byWord[it.word]) byWord[it.word] = {};
+      byWord[it.word][it.sec] = correct;
+      perSecIdx[it.sec]++;
+      var picked = v === null ? '-' : (v === 'idk' ? 'IDK' : it.options[parseInt(v, 10)]);
+      logLines.push('S' + it.sec + ' Q' + perSecIdx[it.sec] + ' [band ' + BAND_OF[it.word] + '] ' + it.word + ' | picked: ' + picked + ' | ' + (correct ? 'CORRECT' : 'WRONG'));
+    });
+    var knows = [], needs = [];
+    Object.keys(byWord).forEach(function(w){
+      if (byWord[w][1] && byWord[w][2]) knows.push(w); else needs.push(w);
+    });
+    knows.sort(); needs.sort();
+    // Per-word routing (frozen rule): both sections CORRECT -> knows it;
+    // wrong or IDK in either section -> LEARNING; fully unanswered in
+    // BOTH sections -> stays STANDBY and does not count as LEARNING.
+    var wordState = {};
+    items.forEach(function(it){
+      var v = chosen(it);
+      var st = v === null ? 'UNANSWERED' : (v === 'idk' ? 'IDK' : ((parseInt(v, 10) === it.key) ? 'CORRECT' : 'WRONG'));
+      if (!wordState[it.word]) wordState[it.word] = {};
+      wordState[it.word][it.sec] = st;
+    });
+    var wordLines = [];
+    var learningCount = 0;
+    Object.keys(wordState).sort().forEach(function(w){
+      var s1 = wordState[w][1] || 'UNANSWERED';
+      var s2 = wordState[w][2] || 'UNANSWERED';
+      var route;
+      if (s1 === 'CORRECT' && s2 === 'CORRECT') route = 'CORRECT';
+      else if (s1 === 'UNANSWERED' && s2 === 'UNANSWERED') route = 'STANDBY (unanswered)';
+      else { route = 'LEARNING'; learningCount++; }
+      wordLines.push('WORD ' + w + ' | S1: ' + s1 + ' | S2: ' + s2 + ' | -> ' + route);
+    });
+    var total = score[1] + score[2];
+    var html = '<h2>You finished for the day ✓</h2>';
+    if (auto) html += '<p class="score">⏰ Section 2 time is up — your paper was handed in automatically.</p>';
+    html += '<p class="score">You got ' + total + ' / 40 questions right</p>';
+    html += '<p class="score">Section 1: ' + score[1] + ' / 20</p>';
+    html += '<p class="score">Section 2: ' + score[2] + ' / 20</p>';
+    html += '<h3>Knows it (' + knows.length + ')</h3><ul>';
+    knows.forEach(function(w){ html += '<li>' + w + '</li>'; });
+    html += '</ul><h3>Needs learning (' + needs.length + ')</h3><ul>';
+    needs.forEach(function(w){ html += '<li>' + w + '</li>'; });
+    html += '</ul>';
+    document.getElementById('section1wrap').classList.add('hidden');
+    document.getElementById('section2wrap').classList.add('hidden');
+    document.getElementById('progLabel').textContent = 'Sending';
+    document.getElementById('progCur').textContent = '…';
+    var r = document.getElementById('results');
+    r.innerHTML = '<h2>Sending your answers…</h2><p class="score">Please wait — your answers are being saved.</p>';
+    r.classList.remove('hidden');
+    r.scrollIntoView({behavior:'smooth'});
+    var attempt = peekAttempt();
+    var payload = buildLogPayload(score, logLines, wordLines, learningCount, auto, attempt);
+    pendingSubmission = { payload: payload, attempt: attempt, resultsHtml: html };
+    persistPendingSubmission();
+    attemptDelivery();
+  }
+
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    // Manual submit is allowed even if unfinished (Ellis, 2026-12-02 11:32 PST).
+    document.getElementById('warn2').textContent = '';
+    doSubmit(false);
+  });
+
+  // ---- Submission + SHARED ATTENDANCE PUNCH CARD — mirrored from the
+  // reading/math papers (g4d/m4d) and vocabulary papers (v4s/scr4):
+  // same Apps Script receiver, same payload fields, POST + read-back
+  // double verify, retry + pending persistence. applyPunch() runs ONLY
+  // inside finishSubmission(), reached ONLY after the Section 2 hand-in
+  // is confirmed delivered. Section 1 hand-in never touches this code.
+  // Punch semantics (Ellis, Nov 27, 2026): ONE card per child shared by
+  // reading + math + vocabulary; a confirmed submission punches the LA
+  // arrival day via localStorage "pack-punch-v2:amber:<day>"; TEST
+  // records (?test=1 -> student "TEST", keys namespaced :TEST) never count.
+  var RECEIVER_URL = "https://script.google.com/macros/s/AKfycby_oP6WAr2li0QavyQr3yijQhJW1GCC9XNqMPkmnoPx4oybSsoBrCnShZ2-TkmKcb46/exec";
+  var QUIZ_ID = "amber-vocab-screening-roots-pack1-day7";
+  var TEST_NAME = "Vocabulary Screening Test — Amber Pack 1 Day 7";
+  var BAND_OF = {"manual": "800", "phrase": "800", "feat": "1000", "examine": "900", "audit": "1000", "input": "800", "recipe": "800", "pursue": "800", "preliminary": "900", "grid": "900", "ballet": "1000", "verse": "900", "hack": "1000", "scenario": "900", "genre": "900", "interfere": "1000", "vertical": "1000", "aviation": "900", "disability": "800", "plasma": "1000"};
+  var TEST_MODE = false;
+  try { if (new URLSearchParams(window.location.search).get("test") === "1") TEST_MODE = true; } catch(e) {}
+  var STUDENT = TEST_MODE ? "TEST" : "Amber";
+  var memoryStore = {};
+  function storeGet(k){ try { var v = window.localStorage.getItem(k); if (v !== null && v !== undefined) return v; } catch(e) {} return Object.prototype.hasOwnProperty.call(memoryStore, k) ? memoryStore[k] : null; }
+  function storeSet(k, v){ memoryStore[k] = v; try { window.localStorage.setItem(k, v); } catch(e) {} }
+  function storeDel(k){ try { delete memoryStore[k]; } catch(e) {} try { window.localStorage.removeItem(k); } catch(e) {} }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function pstTodayKey(){
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Los_Angeles", year:"numeric", month:"2-digit", day:"2-digit"}).formatToParts(new Date());
+      var y = "", m = "", d = "";
+      for (var i = 0; i < parts.length; i++){ if (parts[i].type === "year") y = parts[i].value; if (parts[i].type === "month") m = parts[i].value; if (parts[i].type === "day") d = parts[i].value; }
+      return (y && m && d) ? (y + "-" + m + "-" + d) : null;
+    } catch(e) { return null; }
+  }
+  function punchStorageKey(dayKey){ return "pack-punch-v2:amber:" + dayKey + (TEST_MODE ? ":TEST" : ""); }
+  function legacyPunchKeys(dayKey){
+    var sfx = (TEST_MODE ? ":TEST" : "");
+    return ["g4rq-pack-punch-v1:amber:" + dayKey + sfx, "g4mq-punch-v1:amber:" + dayKey + sfx];
+  }
+  function punchRecorded(dayKey){
+    if (storeGet(punchStorageKey(dayKey))) return true;
+    var ks = legacyPunchKeys(dayKey);
+    for (var i = 0; i < ks.length; i++){
+      if (storeGet(ks[i])){ storeSet(punchStorageKey(dayKey), "1"); return true; }
+    }
+    return false;
+  }
+  var PUNCH_WEEKDAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  function markPunchDay(dayKey){
+    var days = document.querySelectorAll(".punch-day");
+    for (var i = 0; i < days.length; i++){
+      if (days[i].getAttribute("data-date") === dayKey){
+        var circle = days[i].querySelector(".punch-circle");
+        if (circle && !circle.classList.contains("done")){
+          circle.classList.remove("upcoming", "empty");
+          circle.classList.add("done");
+          circle.textContent = "✓";
+          return PUNCH_WEEKDAYS[i] || null;
+        }
+        return null;
+      }
+    }
+    return null;
+  }
+  function refreshAttendance(punchedWeekday){
+    var doneCount = document.querySelectorAll(".punch-circle.done").length;
+    var countEl = document.querySelector(".att-count");
+    if (countEl) countEl.textContent = doneCount + " / 7 days";
+    var msgEl = document.querySelector(".att-message");
+    if (!msgEl) return;
+    if (doneCount >= 7){
+      msgEl.innerHTML = "🎉 Amazing, Amber! You filled the whole week — <strong>7 / 7 days</strong>!";
+    } else if (punchedWeekday){
+      msgEl.innerHTML = "🎉 Great job, Amber! You earned your <strong>" + esc(punchedWeekday) + " punch</strong> — " +
+        doneCount + " of 7 days this week. Let's fill the whole week!";
+    }
+  }
+  function applyPunch(){
+    var dayKey = pstTodayKey();
+    if (!dayKey) return;
+    storeSet(punchStorageKey(dayKey), "1");
+    var weekday = markPunchDay(dayKey);
+    refreshAttendance(weekday);
+  }
+  function restorePunches(){
+    var days = document.querySelectorAll(".punch-day");
+    var lastWeekday = null, changed = false;
+    var todayKey = pstTodayKey();
+    for (var i = 0; i < days.length; i++){
+      var dk = days[i].getAttribute("data-date");
+      if (dk && dk === todayKey){
+        days[i].classList.add("today");
+        var c0 = days[i].querySelector(".punch-circle");
+        if (c0) c0.classList.add("today-ring");
+      }
+      if (dk && punchRecorded(dk)){
+        var wd = markPunchDay(dk);
+        if (wd){ changed = true; lastWeekday = wd; }
+      }
+    }
+    if (changed) refreshAttendance(lastWeekday);
+  }
+  function attemptKey(){ return "screening-roots-pack1-attempt:amber:" + QUIZ_ID + (TEST_MODE ? ":TEST" : ""); }
+  function peekAttempt(){ return (parseInt(storeGet(attemptKey()) || "0", 10) || 0) + 1; }
+  function commitAttempt(n){ storeSet(attemptKey(), String(n)); }
+  function pendingKey(){ return "screening-roots-pack1-pending:amber:" + QUIZ_ID + (TEST_MODE ? ":TEST" : ""); }
+  function persistPendingSubmission(){
+    if (!pendingSubmission) return;
+    try { storeSet(pendingKey(), JSON.stringify(pendingSubmission)); } catch(e) {}
+  }
+  var testStartStamp = null;
+  function buildLogPayload(score, logLines, wordLines, learningCount, auto, attempt){
+    var total = score[1] + score[2];
+    var used = testStartStamp ? Math.round((Date.now() - testStartStamp) / 1000) : 0;
+    var rand = "";
+    try { rand = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
+    catch(e) { rand = String(Date.now()); }
+    var log = [];
+    log.push(TEST_NAME);
+    log.push("Student: " + STUDENT);
+    log.push("Date: " + pstTodayKey());
+    log.push("Attempt: " + attempt);
+    log.push("Score: " + total + "/40");
+    log.push("Words into LEARNING: " + learningCount + "/20");
+    log.push("Section scores: Section 1: " + score[1] + "/20 · Section 2: " + score[2] + "/20");
+    log.push("Time used: " + used + "s" + (auto ? " (auto-submit)" : ""));
+    log = log.concat(logLines);
+    log.push("--- Word routing ---");
+    log = log.concat(wordLines);
+    return {
+      folder: "Amber",
+      subfolder: "生字练习",
+      student: STUDENT,
+      test: TEST_NAME,
+      date: pstTodayKey(),
+      attempt: attempt,
+      score: total + "/40",
+      quizId: QUIZ_ID,
+      submissionId: "amber:" + QUIZ_ID + ":a" + attempt + ":" + rand,
+      sentAt: new Date().toISOString(),
+      log: log.join("\n")
+    };
+  }
+  function fetchJson(url, opts, cb){
+    var done = false;
+    var timer = setTimeout(function(){ if (!done){ done = true; cb(null); } }, 12000);
+    function finish(json){ if (done) return; done = true; clearTimeout(timer); cb(json); }
+    try {
+      if (typeof fetch !== "function"){ finish(null); return; }
+      opts.mode = "cors";
+      fetch(url, opts).then(function(resp){ return resp.text(); }).then(function(text){
+        var json = null;
+        try { json = JSON.parse(text); } catch(e) {}
+        finish(json);
+      }).catch(function(){ finish(null); });
+    } catch(e) { finish(null); }
+  }
+  function postToReceiver(payload){
+    return new Promise(function(resolve){
+      var body = "";
+      try { body = JSON.stringify(payload); } catch(e) { resolve(null); return; }
+      fetchJson(RECEIVER_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body }, resolve);
+    });
+  }
+  function verifyWithReceiver(id){
+    return new Promise(function(resolve){
+      var url = RECEIVER_URL + "?action=verify&id=" + encodeURIComponent(id);
+      fetchJson(url, { method: "GET" }, function(json){
+        resolve(!!(json && json.ok && json.exists));
+      });
+    });
+  }
+  /* Double verify: delivery counts ONLY when the POST answers {ok,id}
+     AND a read-back GET confirms that exact record exists. */
+  function realDeliver(payload){
+    return postToReceiver(payload).then(function(res){
+      if (!res || !res.ok || !res.id) return false;
+      return verifyWithReceiver(res.id);
+    });
+  }
+  function deliverLogConfirmed(payload){ return realDeliver(payload); }
+  var deliveryBusy = false;
+  var deliveryRetryTimer = null;
+  function attemptDelivery(){
+    if (!pendingSubmission || deliveryBusy) return;
+    deliveryBusy = true;
+    deliverLogConfirmed(pendingSubmission.payload).then(function(ok){
+      deliveryBusy = false;
+      if (!pendingSubmission) return;
+      if (ok) finishSubmission();
+      else scheduleDeliveryRetry();
+    });
+  }
+  function scheduleDeliveryRetry(){
+    if (deliveryRetryTimer) return;
+    deliveryRetryTimer = setTimeout(function(){
+      deliveryRetryTimer = null;
+      attemptDelivery();
+    }, 3000);
+  }
+  try {
+    window.addEventListener("online", function(){
+      if (!pendingSubmission) return;
+      if (deliveryRetryTimer){ clearTimeout(deliveryRetryTimer); deliveryRetryTimer = null; }
+      attemptDelivery();
+    });
+  } catch(e) {}
+  function finishSubmission(){
+    if (!pendingSubmission) return;
+    var attempt = pendingSubmission.attempt;
+    var html = pendingSubmission.resultsHtml || "";
+    pendingSubmission = null;
+    if (deliveryRetryTimer){ clearTimeout(deliveryRetryTimer); deliveryRetryTimer = null; }
+    storeDel(pendingKey());
+    commitAttempt(attempt);
+    applyPunch();
+    document.getElementById('progLabel').textContent = 'Done';
+    document.getElementById('progCur').textContent = '20 / 20';
+    var r = document.getElementById('results');
+    r.innerHTML = html + '<p class="score">Answers saved ✓</p>';
+    r.classList.remove('hidden');
+    r.scrollIntoView({behavior:'smooth'});
+  }
+  try {
+    var savedPending = storeGet(pendingKey());
+    if (savedPending) pendingSubmission = JSON.parse(savedPending);
+  } catch(e) {}
+  restorePunches();
+  if (pendingSubmission) attemptDelivery();
+  tick();
+})();
+</script>
+
+<script>
+(function(){
+  var DAY=7;
+  var KEY='scr-amber-p1-day'+DAY;
+  function pstToday(){ try { return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}); } catch(e){ return new Date().toISOString().slice(0,10); } }
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && saved.total != null) {
+      var sp = document.getElementById('startPage');
+      if (sp) {
+        var b = document.createElement('div');
+        b.style.cssText = 'background:#e7f6e7;border:2px solid #57a657;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:17px;font-weight:600;color:#256b25;text-align:center;';
+        b.textContent = (saved.date === pstToday() ? '今天這一份已經做完了 \u2713' : '這一份已經做完了 \u2713\uFF08' + saved.date + '\uFF09') + ' \u2014 \u7E3D\u5206 ' + saved.total + ' / 40';
+        sp.insertBefore(b, sp.firstChild);
+      }
+    }
+  } catch(e){}
+  var r=document.getElementById('results'); if(!r) return;
+  function addNav(){ if(document.getElementById('packNextBtn')) return; var a=document.createElement('a'); a.id='packNextBtn'; a.href='index.html'; a.textContent='全部做完了 — 回到這一包'; a.style.cssText='display:block;margin-top:18px;background:#2f6fd0;color:#fff;text-align:center;padding:14px;border-radius:10px;font-size:18px;font-weight:600;text-decoration:none;'; r.appendChild(a); }
+  function markDone(){ var m=(r.textContent||'').match(/(?:Total:|You got)\s*(\d+)\s*\/\s*40/); if(!m) return; try { localStorage.setItem(KEY, JSON.stringify({date:pstToday(), total:parseInt(m[1],10)})); } catch(e){} }
+  function check(){ if(!r.classList.contains('hidden')){ addNav(); markDone(); } }
+  var mo=new MutationObserver(check);
+  mo.observe(r,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
+  check();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eden — Screening Pack 1</title>
+<style>
+  body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f6f8fc;color:#1c2b4a;margin:0;padding:24px;}
+  .wrap{max-width:520px;margin:0 auto;}
+  h1{font-size:22px;text-align:center;margin:8px 0 4px;}
+  p.sub{text-align:center;color:#5a6b8c;margin:0 0 20px;font-size:14px;}
+  a.day{display:block;background:#fff;border:2px solid #d7e0f0;border-radius:14px;padding:16px 18px;margin:10px 0;text-decoration:none;color:#1c2b4a;font-size:18px;font-weight:600;}
+  a.day span{display:block;font-size:13px;font-weight:400;color:#5a6b8c;margin-top:2px;}
+  a.day:active{background:#eaf1ff;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Eden — Screening Pack 1</h1>
+  <p class="sub">Vocabulary Screening · 7 days · 20 words a day</p>
+  <a class="day" href="day1.html">Day 1<span>Screening — Section 1 + Section 2</span></a>
+  <a class="day" href="day2.html">Day 2<span>Screening — Section 1 + Section 2</span></a>
+  <a class="day" href="day3.html">Day 3<span>Screening — Section 1 + Section 2</span></a>
+  <a class="day" href="day4.html">Day 4<span>Screening — Section 1 + Section 2</span></a>
+  <a class="day" href="day5.html">Day 5<span>Screening — Section 1 + Section 2</span></a>
+  <a class="day" href="day6.html">Day 6<span>Screening — Section 1 + Section 2</span></a>
+  <a class="day" href="day7.html">Day 7<span>Screening — Section 1 + Section 2</span></a>
+</div>
+
+<script>
+(function(){
+  function pstToday(){ try { return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}); } catch(e){ return new Date().toISOString().slice(0,10); } }
+  var links = document.querySelectorAll('a.day');
+  links.forEach(function(a, i){
+    var n = i + 1;
+    try {
+      var saved = JSON.parse(localStorage.getItem('scr-eden-p1-day' + n) || 'null');
+      var span = a.querySelector('span');
+      if (saved && saved.total != null && span) {
+        span.textContent = (saved.date === pstToday() ? '今天已做完 \u2713' : '已做完 \u2713\uFF08' + saved.date + '\uFF09') + ' \u2014 ' + saved.total + ' / 40';
+        a.style.borderColor = '#57a657';
+        a.style.background = '#f2faf2';
+      }
+    } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
