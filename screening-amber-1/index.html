@@ -8,24 +8,16 @@
   body { font-family: Georgia, 'Times New Roman', serif; background:#f7f4ee; color:#222; margin:0; padding:24px; }
   .wrap { max-width: 760px; margin: 0 auto; }
   h1 { font-size: 26px; margin-bottom: 4px; }
-  h2 { font-size: 22px; border-bottom: 2px solid #c9bfa8; padding-bottom: 6px; margin-top: 32px; }
   .score { font-size: 20px; }
-  .bigbtn { display:block; width:fit-content; margin: 28px auto; font-size: 20px; padding: 14px 28px; background:#2e6b34; color:#fff; border:none; border-radius: 10px; cursor:pointer; text-decoration:none; text-align:center; }
   .hidden { display:none; }
   .donebox { text-align:center; margin-top:48px; }
   .donebox .big { font-size: 26px; font-weight: bold; }
+  .fallback { text-align:center; margin-top:48px; font-size:18px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Vocabulary Screening Test</h1>
-
-  <div id="viewStart">
-    <h2>We are about to start</h2>
-    <p class="score">This test has two sections. Each section has 15 minutes.</p>
-    <p>You can hand in a section before the time ends, even if you did not finish every question. When the 15 minutes end, that section is handed in for you.</p>
-    <a class="bigbtn" id="goBtn" href="day1.html">Ready, set, go!</a>
-  </div>
 
   <div id="viewDone" class="hidden">
     <div class="donebox">
@@ -40,6 +32,10 @@
       <p class="big">這一包全部做完了 ✓</p>
       <p>You finished every paper in this pack. Great work!</p>
     </div>
+  </div>
+
+  <div id="viewGo" class="fallback">
+    <p><a id="goLink" href="day1.html">Tap here to start</a></p>
   </div>
 </div>
 
@@ -56,17 +52,18 @@
   for (var m = 1; m <= 7; m++) { if (recs[m] && recs[m].date === today) doneToday = recs[m]; }
   var next = 0;
   for (var k = 1; k <= 7; k++) { if (!recs[k]) { next = k; break; } }
-  var vStart = document.getElementById('viewStart');
   var vDone = document.getElementById('viewDone');
   var vAll = document.getElementById('viewAllDone');
+  var vGo = document.getElementById('viewGo');
   if (doneToday) {
-    vStart.classList.add('hidden');
+    vGo.classList.add('hidden');
     vDone.classList.remove('hidden');
     document.getElementById('doneScore').textContent = '總分 ' + doneToday.total + ' / 40';
   } else if (next) {
-    document.getElementById('goBtn').href = 'day' + next + '.html';
+    document.getElementById('goLink').href = 'day' + next + '.html';
+    location.replace('day' + next + '.html');
   } else {
-    vStart.classList.add('hidden');
+    vGo.classList.add('hidden');
     vAll.classList.remove('hidden');
   }
 })();
