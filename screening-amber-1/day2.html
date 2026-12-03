@@ -1067,6 +1067,7 @@
   function handInSection1(auto){
     if (phase !== 1) return;
     phase = 1.5;
+    sendSection1Record(auto);
     document.getElementById('section1wrap').classList.add('hidden');
     document.getElementById('section1Done').classList.remove('hidden');
     document.getElementById('progLabel').textContent = 'Section 1 handed in';
@@ -1192,7 +1193,7 @@
   // same Apps Script receiver, same payload fields, POST + read-back
   // double verify, retry + pending persistence. applyPunch() runs ONLY
   // inside finishSubmission(), reached ONLY after the Section 2 hand-in
-  // is confirmed delivered. Section 1 hand-in never touches this code.
+  // is confirmed delivered. Section 1 hand-in sends only its own Section-1 record (sendSection1Record, Ellis 2026-12-03) and never punches.
   // Punch semantics (Ellis, Dec 2, 2026): punch cards are PER-SUBJECT
   // only, never shared; this vocabulary card counts ONLY vocabulary
   // screening submissions, via localStorage "pack-punch-v4:amber:vocabulary:<day>"; TEST
@@ -1294,6 +1295,73 @@
     try { storeSet(pendingKey(), JSON.stringify(pendingSubmission)); } catch(e) {}
   }
   var testStartStamp = null;
+  function s1FlagKey(){ return "screening-roots-pack1-s1:amber:" + QUIZ_ID + ":" + (pstTodayKey() || "") + (TEST_MODE ? ":TEST" : ""); }
+  function buildSection1Payload(auto){
+    var s1c = 0, n = 0;
+    var logLines = [];
+    items.forEach(function(it){
+      if (it.sec !== 1) return;
+      n++;
+      var v = chosen(it);
+      var correct = (v !== null && v !== 'idk' && parseInt(v, 10) === it.key);
+      if (correct) s1c++;
+      var picked = v === null ? '-' : (v === 'idk' ? 'IDK' : it.options[parseInt(v, 10)]);
+      logLines.push('S1 Q' + n + ' [band ' + BAND_OF[it.word] + '] ' + it.word + ' | picked: ' + picked + ' | ' + (correct ? 'CORRECT' : 'WRONG'));
+    });
+    var attempt = peekAttempt();
+    var used = Math.floor((Date.now() - startTime) / 1000);
+    var rand = "";
+    try { rand = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
+    catch(e) { rand = String(Date.now()); }
+    var title1 = TEST_NAME + " \u2014 Section 1";
+    var log = [];
+    log.push(title1);
+    log.push("Student: " + STUDENT);
+    log.push("Date: " + pstTodayKey());
+    log.push("Attempt: " + attempt);
+    log.push("Score: " + s1c + "/20");
+    log.push("Section scores: Section 1: " + s1c + "/20");
+    log.push("Time used: " + used + "s" + (auto ? " (auto-submit)" : ""));
+    log = log.concat(logLines);
+    return {
+      folder: "Amber",
+      subfolder: "\u751f\u5b57\u7ec3\u4e60",
+      student: STUDENT,
+      test: title1,
+      date: pstTodayKey(),
+      attempt: attempt,
+      score: s1c + "/20",
+      quizId: QUIZ_ID,
+      submissionId: "amber:" + QUIZ_ID + ":a" + attempt + ":" + rand + ":s1",
+      sentAt: new Date().toISOString(),
+      log: log.join("\n")
+    };
+  }
+  var s1SendBusy = false;
+  function sendSection1Record(auto){
+    // Fire-and-forget: never blocks the paper, never punches. POST the
+    // Section-1 record and verify it landed; a per-attempt flag stops a
+    // page reload from sending a duplicate. If delivery ultimately
+    // fails, the final combined log still carries every Section 1 line,
+    // so no answers are lost -- only the early Kidslox notice is missed.
+    if (s1SendBusy) return;
+    if (storeGet(s1FlagKey())) return;
+    s1SendBusy = true;
+    var payload = buildSection1Payload(auto);
+    var tries = 0;
+    function tryOnce(){
+      tries++;
+      postToReceiver(payload).then(function(res){
+        if (res && res.ok && res.id) return verifyWithReceiver(res.id);
+        return false;
+      }).then(function(ok){
+        if (ok) { storeSet(s1FlagKey(), payload.submissionId); s1SendBusy = false; }
+        else if (tries < 3) setTimeout(tryOnce, 3000);
+        else s1SendBusy = false;
+      });
+    }
+    tryOnce();
+  }
   function buildLogPayload(score, logLines, wordLines, learningCount, auto, attempt){
     var total = score[1] + score[2];
     var used = testStartStamp ? Math.round((Date.now() - testStartStamp) / 1000) : 0;

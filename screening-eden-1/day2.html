@@ -1030,6 +1030,7 @@
   function handInSection1(auto){
     if (phase !== 1) return;
     window._s1Used = Math.floor((Date.now() - startTime) / 1000);
+    sendSection1Record(auto);
     phase = 1.5;
     document.getElementById('section1wrap').classList.add('hidden');
     document.getElementById('section1Done').classList.remove('hidden');
@@ -1077,9 +1078,13 @@
   // Log delivery: POST the log to the same receiver the reading (g2d) and
   // vocabulary weekly papers use, then verify the record exists; only a
   // double-confirmed delivery finishes the submission and punches the card.
-  // The ONLY entry point is doSubmit() below, called from the Section 2
-  // submit button and from the Section 2 time-up auto-submit. Section 1
-  // hand-in (handInSection1) never builds a payload and never punches.
+  // The final log's ONLY entry point is doSubmit() below, called from the
+  // Section 2 submit button and from the Section 2 time-up auto-submit.
+  // Section 1 hand-in (handInSection1) sends its own Section-1 record
+  // (buildSection1Payload + sendSection1Record below, Ellis 2026-12-03:
+  // the Kidslox screening notice is split per section) but never punches;
+  // the punch still happens only in finishSubmission() after the final
+  // log is double-confirmed.
   var QUIZ_ID = "eden-scr-pack1-day2";
   var QUIZ_TITLE = "Vocabulary Screening Test \u2014 Pack 1 Day 2";
   var TEST_MODE = false;
@@ -1178,6 +1183,56 @@
     try { rand = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
     catch(e) { rand = String(Date.now()); }
     return "eden:" + QUIZ_ID + ":a" + attemptCount + ":" + rand;
+  }
+  function s1FlagKey(){ return attemptKey() + ":s1:" + (pstTodayKey() || ""); }
+  function buildSection1Payload(auto){
+    var s1c = 0, n = 0;
+    var logLines = [];
+    items.forEach(function(it){
+      if (it.sec !== 1) return;
+      n++;
+      var oc = itemOutcome(it);
+      if (oc === "correct") s1c++;
+      var label = oc === "correct" ? "CORRECT" : oc === "wrong" ? "WRONG" : oc === "idk" ? "IDK" : "NO ANSWER";
+      logLines.push("S1 Q" + n + " [band " + (WORD_BAND[it.word] || "?") + "] " + it.word +
+        " | picked: " + pickedText(it) + " | " + label);
+    });
+    attemptCount = (parseInt(storeGet(attemptKey()) || "0", 10) || 0) + 1;
+    var title1 = QUIZ_TITLE + " \u2014 Section 1";
+    var sentAt = new Date().toISOString();
+    var log = STUDENT + " \u2014 " + title1 + "\nSent: " + sentAt +
+      "\nScore: " + s1c + "/20 \u00b7 Section 1 only \u00b7 Time used: " + (window._s1Used || 0) + "s" + (auto ? " (auto-submit)" : "") +
+      "\n" + logLines.join("\n");
+    return {
+      folder: "Eden", subfolder: "\u751f\u5b57\u7ec3\u4e60", student: STUDENT,
+      test: title1, date: pstTodayKey(), attempt: attemptCount,
+      score: s1c + "/20", submissionId: makeSubmissionId() + ":s1", sentAt: sentAt, log: log
+    };
+  }
+  var s1SendBusy = false;
+  function sendSection1Record(auto){
+    // Fire-and-forget: never blocks the paper, never punches. POST the
+    // Section-1 record and verify it landed; a per-attempt flag stops a
+    // page reload from sending a duplicate. If delivery ultimately
+    // fails, the final combined log still carries every Section 1 line,
+    // so no answers are lost -- only the early Kidslox notice is missed.
+    if (s1SendBusy) return;
+    if (storeGet(s1FlagKey())) return;
+    s1SendBusy = true;
+    var payload = buildSection1Payload(auto);
+    var tries = 0;
+    function tryOnce(){
+      tries++;
+      postToReceiver(payload).then(function(res){
+        if (res && res.ok && res.id) return verifyWithReceiver(res.id);
+        return false;
+      }).then(function(ok){
+        if (ok) { storeSet(s1FlagKey(), payload.submissionId); s1SendBusy = false; }
+        else if (tries < 3) setTimeout(tryOnce, 3000);
+        else s1SendBusy = false;
+      });
+    }
+    tryOnce();
   }
   function buildLogPayload(auto){
     var s1c = 0, s2c = 0, total = 0;
