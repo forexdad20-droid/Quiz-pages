@@ -3,46 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eden — Screening Pack 1</title>
+<title>Vocabulary Screening Test — Eden</title>
 <style>
-  body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f6f8fc;color:#1c2b4a;margin:0;padding:24px;}
-  .wrap{max-width:520px;margin:0 auto;}
-  h1{font-size:22px;text-align:center;margin:8px 0 4px;}
-  p.sub{text-align:center;color:#5a6b8c;margin:0 0 20px;font-size:14px;}
-  a.day{display:block;background:#fff;border:2px solid #d7e0f0;border-radius:14px;padding:16px 18px;margin:10px 0;text-decoration:none;color:#1c2b4a;font-size:18px;font-weight:600;}
-  a.day span{display:block;font-size:13px;font-weight:400;color:#5a6b8c;margin-top:2px;}
-  a.day:active{background:#eaf1ff;}
+  body { font-family: Georgia, 'Times New Roman', serif; background:#f7f4ee; color:#222; margin:0; padding:24px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  h2 { font-size: 22px; border-bottom: 2px solid #c9bfa8; padding-bottom: 6px; margin-top: 32px; }
+  .score { font-size: 20px; }
+  .bigbtn { display:block; width:fit-content; margin: 28px auto; font-size: 20px; padding: 14px 28px; background:#2e6b34; color:#fff; border:none; border-radius: 10px; cursor:pointer; text-decoration:none; text-align:center; }
+  .hidden { display:none; }
+  .donebox { text-align:center; margin-top:48px; }
+  .donebox .big { font-size: 26px; font-weight: bold; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Eden — Screening Pack 1</h1>
-  <p class="sub">Vocabulary Screening · 7 days · 20 words a day</p>
-  <a class="day" href="day1.html">Day 1<span>Screening — Section 1 + Section 2</span></a>
-  <a class="day" href="day2.html">Day 2<span>Screening — Section 1 + Section 2</span></a>
-  <a class="day" href="day3.html">Day 3<span>Screening — Section 1 + Section 2</span></a>
-  <a class="day" href="day4.html">Day 4<span>Screening — Section 1 + Section 2</span></a>
-  <a class="day" href="day5.html">Day 5<span>Screening — Section 1 + Section 2</span></a>
-  <a class="day" href="day6.html">Day 6<span>Screening — Section 1 + Section 2</span></a>
-  <a class="day" href="day7.html">Day 7<span>Screening — Section 1 + Section 2</span></a>
+  <h1>Vocabulary Screening Test</h1>
+
+  <div id="viewStart">
+    <h2>We are about to start</h2>
+    <p class="score">This test has two sections. Each section has 15 minutes.</p>
+    <p>You can hand in a section before the time ends, even if you did not finish every question. When the 15 minutes end, that section is handed in for you.</p>
+    <a class="bigbtn" id="goBtn" href="day1.html">Ready, set, go!</a>
+  </div>
+
+  <div id="viewDone" class="hidden">
+    <div class="donebox">
+      <p class="big">今天這一份已經做完了 ✓</p>
+      <p class="score" id="doneScore"></p>
+      <p>Come back tomorrow for the next one.</p>
+    </div>
+  </div>
+
+  <div id="viewAllDone" class="hidden">
+    <div class="donebox">
+      <p class="big">這一包全部做完了 ✓</p>
+      <p>You finished every paper in this pack. Great work!</p>
+    </div>
+  </div>
 </div>
 
 <script>
 (function(){
+  var KEYP = 'scr-eden-p1-day';
   function pstToday(){ try { return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}); } catch(e){ return new Date().toISOString().slice(0,10); } }
-  var links = document.querySelectorAll('a.day');
-  links.forEach(function(a, i){
-    var n = i + 1;
-    try {
-      var saved = JSON.parse(localStorage.getItem('scr-eden-p1-day' + n) || 'null');
-      var span = a.querySelector('span');
-      if (saved && saved.total != null && span) {
-        span.textContent = (saved.date === pstToday() ? '今天已做完 \u2713' : '已做完 \u2713\uFF08' + saved.date + '\uFF09') + ' \u2014 ' + saved.total + ' / 40';
-        a.style.borderColor = '#57a657';
-        a.style.background = '#f2faf2';
-      }
-    } catch(e){}
-  });
+  var today = pstToday();
+  var recs = {};
+  for (var n = 1; n <= 7; n++) {
+    try { var r = JSON.parse(localStorage.getItem(KEYP + n) || 'null'); if (r && r.date) recs[n] = r; } catch(e){}
+  }
+  var doneToday = null;
+  for (var m = 1; m <= 7; m++) { if (recs[m] && recs[m].date === today) doneToday = recs[m]; }
+  var next = 0;
+  for (var k = 1; k <= 7; k++) { if (!recs[k]) { next = k; break; } }
+  var vStart = document.getElementById('viewStart');
+  var vDone = document.getElementById('viewDone');
+  var vAll = document.getElementById('viewAllDone');
+  if (doneToday) {
+    vStart.classList.add('hidden');
+    vDone.classList.remove('hidden');
+    document.getElementById('doneScore').textContent = '總分 ' + doneToday.total + ' / 40';
+  } else if (next) {
+    document.getElementById('goBtn').href = 'day' + next + '.html';
+  } else {
+    vStart.classList.add('hidden');
+    vAll.classList.remove('hidden');
+  }
 })();
 </script>
 </body>
