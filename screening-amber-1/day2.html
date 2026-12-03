@@ -1067,6 +1067,7 @@
   function handInSection1(auto){
     if (phase !== 1) return;
     phase = 1.5;
+    s1UsedSec = Math.floor((Date.now() - startTime) / 1000);
     sendSection1Record(auto);
     document.getElementById('section1wrap').classList.add('hidden');
     document.getElementById('section1Done').classList.remove('hidden');
@@ -1176,6 +1177,7 @@
     r.classList.remove('hidden');
     r.scrollIntoView({behavior:'smooth'});
     var attempt = peekAttempt();
+    s2UsedSec = Math.floor((Date.now() - startTime) / 1000);
     var payload = buildLogPayload(score, logLines, wordLines, learningCount, auto, attempt);
     pendingSubmission = { payload: payload, attempt: attempt, resultsHtml: html };
     persistPendingSubmission();
@@ -1295,6 +1297,7 @@
     try { storeSet(pendingKey(), JSON.stringify(pendingSubmission)); } catch(e) {}
   }
   var testStartStamp = null;
+  var s1UsedSec = 0, s2UsedSec = 0;
   function s1FlagKey(){ return "screening-roots-pack1-s1:amber:" + QUIZ_ID + ":" + (pstTodayKey() || "") + (TEST_MODE ? ":TEST" : ""); }
   function buildSection1Payload(auto){
     var s1c = 0, n = 0;
@@ -1377,6 +1380,7 @@
     log.push("Words into LEARNING: " + learningCount + "/20");
     log.push("Section scores: Section 1: " + score[1] + "/20 · Section 2: " + score[2] + "/20");
     log.push("Time used: " + used + "s" + (auto ? " (auto-submit)" : ""));
+    log.push("Section times: S1 " + s1UsedSec + "s \u00b7 S2 " + s2UsedSec + "s");
     log = log.concat(logLines);
     log.push("--- Word routing ---");
     log = log.concat(wordLines);

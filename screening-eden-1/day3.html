@@ -1260,13 +1260,14 @@
       logLines.push("S" + it.sec + " Q" + counters[it.sec] + " [band " + (WORD_BAND[it.word] || "?") + "] " + it.word +
         " | picked: " + pickedText(it) + " | " + label);
     });
-    var used = (window._s1Used || 0) + Math.floor((Date.now() - startTime) / 1000);
+    var s2Used = Math.floor((Date.now() - startTime) / 1000);
+    var used = (window._s1Used || 0) + s2Used;
     var sentAt = new Date().toISOString();
     var log = STUDENT + " \u2014 " + QUIZ_TITLE + "\nSent: " + sentAt +
       "\nScore: " + total + "/40 \u00b7 Section 1: " + s1c + "/20 \u00b7 Section 2: " + s2c + "/20" +
       " \u00b7 Knows: " + knows + " \u00b7 LEARNING today: " + learn + " \u00b7 STANDBY (not answered): " + standby +
       " \u00b7 Time used: " + used + "s" + (auto ? " (auto-submit)" : "") +
-      "\n" + logLines.join("\n") + "\n" + wordLines.join("\n");
+      "\nSection times: S1 " + (window._s1Used || 0) + "s \u00b7 S2 " + s2Used + "s" + "\n" + logLines.join("\n") + "\n" + wordLines.join("\n");
     return {
       folder: "Eden", subfolder: "\u751f\u5b57\u7ec3\u4e60", student: STUDENT,
       test: QUIZ_TITLE, date: pstTodayKey(), attempt: attemptCount,
