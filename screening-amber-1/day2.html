@@ -1187,15 +1187,15 @@
     doSubmit(false);
   });
 
-  // ---- Submission + SHARED ATTENDANCE PUNCH CARD — mirrored from the
+  // ---- Submission + PER-SUBJECT ATTENDANCE PUNCH CARD — mirrored from the
   // reading/math papers (g4d/m4d) and vocabulary papers (v4s/scr4):
   // same Apps Script receiver, same payload fields, POST + read-back
   // double verify, retry + pending persistence. applyPunch() runs ONLY
   // inside finishSubmission(), reached ONLY after the Section 2 hand-in
   // is confirmed delivered. Section 1 hand-in never touches this code.
-  // Punch semantics (Ellis, Nov 27, 2026): ONE card per child shared by
-  // reading + math + vocabulary; a confirmed submission punches the LA
-  // arrival day via localStorage "pack-punch-v2:amber:<day>"; TEST
+  // Punch semantics (Ellis, Dec 2, 2026): punch cards are PER-SUBJECT
+  // only, never shared; this vocabulary card counts ONLY vocabulary
+  // screening submissions, via localStorage "pack-punch-v3:amber:vocabulary:<day>"; TEST
   // records (?test=1 -> student "TEST", keys namespaced :TEST) never count.
   var RECEIVER_URL = "https://script.google.com/macros/s/AKfycby_oP6WAr2li0QavyQr3yijQhJW1GCC9XNqMPkmnoPx4oybSsoBrCnShZ2-TkmKcb46/exec";
   var QUIZ_ID = "amber-vocab-screening-roots-pack1-day2";
@@ -1217,10 +1217,10 @@
       return (y && m && d) ? (y + "-" + m + "-" + d) : null;
     } catch(e) { return null; }
   }
-  function punchStorageKey(dayKey){ return "pack-punch-v2:amber:" + dayKey + (TEST_MODE ? ":TEST" : ""); }
+  function punchStorageKey(dayKey){ return "pack-punch-v3:amber:vocabulary:" + dayKey + (TEST_MODE ? ":TEST" : ""); }
   function legacyPunchKeys(dayKey){
     var sfx = (TEST_MODE ? ":TEST" : "");
-    return ["g4rq-pack-punch-v1:amber:" + dayKey + sfx, "g4mq-punch-v1:amber:" + dayKey + sfx];
+    return []; // per-subject only (Ellis, Dec 2, 2026): no reading/math punch keys are read here
   }
   function punchRecorded(dayKey){
     if (storeGet(punchStorageKey(dayKey))) return true;
