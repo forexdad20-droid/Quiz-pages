@@ -17,25 +17,27 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Vocabulary Screening Test</h1>
+  <h1>Vocabulary Screening Test 生字篩選測驗</h1>
 
   <div id="viewDone" class="hidden">
     <div class="donebox">
       <p class="big">今天這一份已經做完了 ✓</p>
+      <p class="big">You finished today's paper ✓</p>
       <p class="score" id="doneScore"></p>
-      <p>Come back tomorrow for the next one.</p>
+      <p>Come back tomorrow for the next one.<br>明天再來做下一份。</p>
     </div>
   </div>
 
   <div id="viewAllDone" class="hidden">
     <div class="donebox">
       <p class="big">這一包全部做完了 ✓</p>
-      <p>You finished every paper in this pack. Great work!</p>
+      <p class="big">You finished the whole pack ✓</p>
+      <p>You finished every paper in this pack. Great work!<br>你完成了這一包的每一份。太棒了！</p>
     </div>
   </div>
 
   <div id="viewGo" class="fallback">
-    <p><a id="goLink" href="day1.html">Tap here to start</a></p>
+    <p><a id="goLink" href="day1.html">Tap here to start 點這裡開始</a></p>
   </div>
 </div>
 
@@ -58,7 +60,7 @@
   if (doneToday) {
     vGo.classList.add('hidden');
     vDone.classList.remove('hidden');
-    document.getElementById('doneScore').textContent = '總分 ' + doneToday.total + ' / 40';
+    document.getElementById('doneScore').textContent = 'Total 總分: ' + doneToday.total + ' / 40';
   } else if (next) {
     document.getElementById('goLink').href = 'day' + next + '.html';
     location.replace('day' + next + '.html');

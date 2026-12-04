@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vocabulary Screening Test — Amber · Pack 1 · Day 6</title>
+<title>Vocabulary Screening Test 生字篩選測驗 — Amber · Pack 1 · Day 6</title>
 <style>
   body { font-family: Georgia, 'Times New Roman', serif; background:#f7f4ee; color:#222; margin:0; padding:24px 24px 110px; }
   .bottombar { position: fixed; left:0; right:0; bottom:0; background:#17457a; color:#fff; padding: 10px 16px; display:flex; flex-wrap:wrap; gap: 6px 26px; justify-content:center; align-items:center; font-size: 17px; z-index: 999; box-shadow: 0 -2px 8px rgba(0,0,0,0.25); }
@@ -64,7 +64,7 @@
     if (!locked) return;
     document.addEventListener('DOMContentLoaded', function(){
       var w = document.querySelector('.wrap');
-      if (w) w.innerHTML = '<div style="text-align:center;margin-top:48px;"><p style="font-size:26px;font-weight:bold;">今天的任務已經完成了 ✓</p><p style="font-size:20px;">下一份明天 0:00 解鎖</p></div>';
+      if (w) w.innerHTML = '<div style="text-align:center;margin-top:48px;"><p style="font-size:26px;font-weight:bold;">今天的任務已經完成了 ✓</p><p style="font-size:22px;font-weight:bold;">You finished today's task ✓</p><p style="font-size:20px;">下一份明天 0:00 解鎖</p><p style="font-size:20px;">The next one unlocks tomorrow at 0:00</p></div>';
       var bb = document.querySelector('.bottombar');
       if (bb) bb.style.display = 'none';
     });
@@ -73,13 +73,13 @@
 </script>
 
 <div class="wrap">
-  <h1>Vocabulary Screening Test — Pack 1 · Day 6</h1>
-  <div class="sub">For: Amber &nbsp;·&nbsp; Pack 1, Day 6 &nbsp;·&nbsp; 20 words, two sections. Each section has 15 minutes. When the time is up, that section is handed in by itself and you move to the next page. The words are the same in both sections, but every story is new.</div>
+  <h1>Vocabulary Screening Test 生字篩選測驗 — Pack 1 · Day 6</h1>
+  <div class="sub">Student 學生: Amber &nbsp;·&nbsp; Pack 1, Day 6 &nbsp;·&nbsp; 20 words, two sections. Each section has 15 minutes. When the time is up, that section is handed in by itself and you move to the next page. The words are the same in both sections, but every story is new.<br>20 個生字，兩個部分。每個部分 15 分鐘。時間到了，那個部分會自動交卷，你會到下一頁。兩個部分的生字相同，但每個故事都是新的。</div>
 
     <div class="attendance">
     <div class="att-head">
-      <h2 class="att-title">📅 My Attendance This Week</h2>
-      <span class="att-count">0 / 7 days</span>
+      <h2 class="att-title">📅 My Attendance This Week 本週出席打卡</h2>
+      <span class="att-count">0 / 7 days 天</span>
     </div>
     <p class="att-sub">本周出席打卡 · Mon Nov 30 – Sun Dec 6 — finish a quiz, get a punch for that day!</p>
     <div class="punch-row">
@@ -116,39 +116,39 @@
   </div>
 
   <div id="startPage">
-    <h2>We are about to start</h2>
-    <p class="score">This test has two sections. Each section has 15 minutes.</p>
-    <p>You can hand in a section before the time ends, even if you did not finish every question. When the 15 minutes end, that section is handed in for you.</p>
-    <button class="bigbtn" id="startBtn" type="button">Ready, set, go!</button>
+    <h2>We are about to start 我們要開始了</h2>
+    <p class="score">This test has two sections. Each section has 15 minutes.<br>這個測驗有兩個部分。每個部分 15 分鐘。</p>
+    <p>You can hand in a section before the time ends, even if you did not finish every question. When the 15 minutes end, that section is handed in for you.<br>你可以提早交卷，就算沒有全部寫完也可以。15 分鐘到了，那個部分會自動交卷。</p>
+    <button class="bigbtn" id="startBtn" type="button">Ready, set, go! 預備，開始！</button>
   </div>
 
   <div id="section1wrap" class="hidden">
-  <h2>Section 1</h2>
+  <h2>Section 1 第一部分</h2>
   <div id="section1"></div>
   <p class="warn" id="warn1"></p>
-  <button class="bigbtn" id="toSection2" type="button">Submit Section 1</button>
+  <button class="bigbtn" id="toSection2" type="button">Submit Section 1 交卷：第一部分</button>
   </div>
 
   <div id="section2wrap" class="hidden">
-    <h2>Section 2</h2>
+    <h2>Section 2 第二部分</h2>
     <div id="section2"></div>
     <p class="warn" id="warn2"></p>
-    <button class="bigbtn" id="submitBtn" type="button">Submit Section 2</button>
+    <button class="bigbtn" id="submitBtn" type="button">Submit Section 2 交卷：第二部分</button>
   </div>
 
   <div id="section1Done" class="hidden">
-    <h2>I'm finished — Section 1 is finished ✓</h2>
-    <p class="score">Your Section 1 paper has been handed in.</p>
-    <p>Now we continue to Section 2. Section 2 has the same 20 words, with new stories, and its own 15 minutes.</p>
-    <button class="bigbtn" id="continueBtn" type="button">Ready, set, go — start Section 2</button>
+    <h2>I'm finished — Section 1 is finished ✓<br>我完成了 — 第一部分交卷了 ✓</h2>
+    <p class="score">Your Section 1 paper has been handed in.<br>你的第一部分已經交卷了。</p>
+    <p>Now we continue to Section 2. Section 2 has the same 20 words, with new stories, and its own 15 minutes.<br>現在繼續第二部分。第二部分是同樣的 20 個生字、新故事，一樣有 15 分鐘。</p>
+    <button class="bigbtn" id="continueBtn" type="button">Ready, set, go — start Section 2<br>預備，開始 — 開始第二部分</button>
   </div>
 
   <div id="results" class="hidden"></div>
 </div>
 
 <div class="bottombar" id="bottombar">
-  <span>⏱ Time left: <b id="timeLeft">15:00</b> <span class="timeup" id="timeUpMsg"></span></span>
-  <span><span id="progLabel">Section 1</span>: <b id="progCur">0 / 20</b></span>
+  <span>⏱ Time left 剩餘時間: <b id="timeLeft">15:00</b> <span class="timeup" id="timeUpMsg"></span></span>
+  <span><span id="progLabel">Section 1 第一部分</span>: <b id="progCur">0 / 20</b></span>
 </div>
 
 <script type="application/json" id="itemData">
@@ -1028,7 +1028,7 @@
       order.forEach(function(oi){
         html += '<label class="opt"><input type="radio" name="' + qid + '" value="' + oi + '"> ' + it.options[oi] + '</label>';
       });
-      html += '<label class="opt idk"><input type="radio" name="' + qid + '" value="idk"> I don\'t know</label>';
+      html += '<label class="opt idk"><input type="radio" name="' + qid + '" value="idk"> I don\'t know 我不知道</label>';
       div.innerHTML = html;
       box.appendChild(div);
     });
@@ -1041,7 +1041,7 @@
   function updateProgress(){
     if (typeof phase !== 'undefined' && phase !== 1 && phase !== 2) return;
     var inS2 = (typeof phase !== 'undefined' && phase === 2);
-    document.getElementById('progLabel').textContent = inS2 ? 'Section 2' : 'Section 1';
+    document.getElementById('progLabel').textContent = inS2 ? 'Section 2 第二部分' : 'Section 1 第一部分';
     document.getElementById('progCur').textContent = answeredCount(inS2 ? 2 : 1) + ' / 20';
   }
   document.getElementById('section1').addEventListener('change', updateProgress);
@@ -1067,7 +1067,7 @@
     if (left < 0) left = 0;
     document.getElementById('timeLeft').textContent = fmt(left);
     if (left === 0){
-      document.getElementById('timeUpMsg').textContent = '\u2014 time is up';
+      document.getElementById('timeUpMsg').textContent = '\u2014 time is up 時間到了';
       if (phase === 1) handInSection1(true); else if (phase === 2) doSubmit(true);
     }
   }
@@ -1094,10 +1094,10 @@
     saveS1State();
     document.getElementById('section1wrap').classList.add('hidden');
     document.getElementById('section1Done').classList.remove('hidden');
-    document.getElementById('progLabel').textContent = 'Section 1 handed in';
+    document.getElementById('progLabel').textContent = 'Section 1 handed in 第一部分已交卷';
     document.getElementById('progCur').textContent = answeredCount(1) + ' / 20';
     document.getElementById('timeLeft').textContent = '15:00';
-    document.getElementById('timeUpMsg').textContent = auto ? '\u2014 Section 1 time is up' : '';
+    document.getElementById('timeUpMsg').textContent = auto ? '\u2014 Section 1 time is up 第一部分時間到了' : '';
     document.getElementById('section1Done').scrollIntoView({behavior:'smooth'});
   }
 
@@ -1182,22 +1182,22 @@
       wordLines.push('WORD ' + w + ' | S1: ' + s1 + ' | S2: ' + s2 + ' | -> ' + route);
     });
     var total = score[1] + score[2];
-    var html = '<h2>You finished for the day ✓</h2>';
-    if (auto) html += '<p class="score">⏰ Section 2 time is up — your paper was handed in automatically.</p>';
-    html += '<p class="score">You got ' + total + ' / 40 questions right</p>';
-    html += '<p class="score">Section 1: ' + score[1] + ' / 20</p>';
-    html += '<p class="score">Section 2: ' + score[2] + ' / 20</p>';
-    html += '<h3>Knows it (' + knows.length + ')</h3><ul>';
+    var html = '<h2>You finished for the day ✓<br>今天的任務完成了 ✓</h2>';
+    if (auto) html += '<p class="score">⏰ Section 2 time is up — your paper was handed in automatically.<br>第二部分時間到了 — 你的卷子已經自動交卷。</p>';
+    html += '<p class="score">You got ' + total + ' / 40 questions right · 總分：' + total + ' / 40</p>';
+    html += '<p class="score">Section 1 第一部分: ' + score[1] + ' / 20</p>';
+    html += '<p class="score">Section 2 第二部分: ' + score[2] + ' / 20</p>';
+    html += '<h3>Knows it 已經會了 (' + knows.length + ')</h3><ul>';
     knows.forEach(function(w){ html += '<li>' + w + '</li>'; });
-    html += '</ul><h3>Needs learning (' + needs.length + ')</h3><ul>';
+    html += '</ul><h3>Needs learning 需要學習 (' + needs.length + ')</h3><ul>';
     needs.forEach(function(w){ html += '<li>' + w + '</li>'; });
     html += '</ul>';
     document.getElementById('section1wrap').classList.add('hidden');
     document.getElementById('section2wrap').classList.add('hidden');
-    document.getElementById('progLabel').textContent = 'Sending';
+    document.getElementById('progLabel').textContent = 'Sending 傳送中';
     document.getElementById('progCur').textContent = '…';
     var r = document.getElementById('results');
-    r.innerHTML = '<h2>Sending your answers…</h2><p class="score">Please wait — your answers are being saved.</p>';
+    r.innerHTML = '<h2>Sending your answers… 正在傳送你的答案…</h2><p class="score">Please wait — your answers are being saved.<br>請稍等 — 你的答案正在儲存。</p>';
     r.classList.remove('hidden');
     r.scrollIntoView({behavior:'smooth'});
     var attempt = peekAttempt();
@@ -1277,14 +1277,14 @@
   function refreshAttendance(punchedWeekday){
     var doneCount = document.querySelectorAll(".punch-circle.done").length;
     var countEl = document.querySelector(".att-count");
-    if (countEl) countEl.textContent = doneCount + " / 7 days";
+    if (countEl) countEl.textContent = doneCount + " / 7 days 天";
     var msgEl = document.querySelector(".att-message");
     if (!msgEl) return;
     if (doneCount >= 7){
-      msgEl.innerHTML = "🎉 Amazing, Amber! You filled the whole week — <strong>7 / 7 days</strong>!";
+      msgEl.innerHTML = "🎉 Amazing, Amber! You filled the whole week — <strong>7 / 7 days</strong>! 太棒了！你完成了整整一週！";
     } else if (punchedWeekday){
       msgEl.innerHTML = "🎉 Great job, Amber! You earned your <strong>" + esc(punchedWeekday) + " punch</strong> — " +
-        doneCount + " of 7 days this week. Let's fill the whole week!";
+        doneCount + " of 7 days this week. Let's fill the whole week! 做得好，繼續加油，把這一週填滿！";
     }
   }
   function applyPunch(){
@@ -1403,7 +1403,7 @@
     document.getElementById('startPage').classList.add('hidden');
     document.getElementById('section1wrap').classList.add('hidden');
     document.getElementById('section1Done').classList.remove('hidden');
-    document.getElementById('progLabel').textContent = 'Section 1 handed in';
+    document.getElementById('progLabel').textContent = 'Section 1 handed in 第一部分已交卷';
     document.getElementById('progCur').textContent = answeredCount(1) + ' / 20';
     document.getElementById('timeLeft').textContent = '15:00';
   }
@@ -1580,7 +1580,7 @@
     clearS1State();
     commitAttempt(attempt);
     applyPunch();
-    document.getElementById('progLabel').textContent = 'Done';
+    document.getElementById('progLabel').textContent = 'Done 完成';
     document.getElementById('progCur').textContent = '20 / 20';
     var r = document.getElementById('results');
     r.innerHTML = html + '<p class="score">Answers saved ✓</p>';
@@ -1610,13 +1610,13 @@
       if (sp) {
         var b = document.createElement('div');
         b.style.cssText = 'background:#e7f6e7;border:2px solid #57a657;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:17px;font-weight:600;color:#256b25;text-align:center;';
-        b.textContent = (saved.date === pstToday() ? '今天這一份已經做完了 \u2713' : '這一份已經做完了 \u2713\uFF08' + saved.date + '\uFF09') + ' \u2014 \u7E3D\u5206 ' + saved.total + ' / 40';
+        b.textContent = (saved.date === pstToday() ? '今天這一份已經做完了 \u2713 You finished this one today \u2713' : '這一份已經做完了 \u2713 You finished this one \u2713\uFF08' + saved.date + '\uFF09') + ' \u2014 Total: ' + saved.total + ' / 40 \u00b7 \u7E3D\u5206 ' + saved.total + ' / 40';
         sp.insertBefore(b, sp.firstChild);
       }
     }
   } catch(e){}
   var r=document.getElementById('results'); if(!r) return;
-    function addNote(){ if(document.getElementById('packTomorrowNote')) return; var p=document.createElement('p'); p.id='packTomorrowNote'; p.textContent='Come back tomorrow for the next one.'; p.style.cssText='margin-top:18px;text-align:center;font-size:18px;color:#555;'; r.appendChild(p); }
+    function addNote(){ if(document.getElementById('packTomorrowNote')) return; var p=document.createElement('p'); p.id='packTomorrowNote'; p.textContent='Come back tomorrow for the next one. 明天再來做下一份。'; p.style.cssText='margin-top:18px;text-align:center;font-size:18px;color:#555;'; r.appendChild(p); }
   function markDone(){ var m=(r.textContent||'').match(/(?:Total:|You got)\s*(\d+)\s*\/\s*40/); if(!m) return; try { localStorage.setItem(KEY, JSON.stringify({date:pstToday(), total:parseInt(m[1],10)})); } catch(e){} }
   function check(){ if(!r.classList.contains('hidden')){ addNote(); markDone(); } }
   var mo=new MutationObserver(check);
