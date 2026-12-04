@@ -1084,6 +1084,7 @@
     phase = 1;
     startTime = Date.now();
     testStartStamp = Date.now();
+    saveS1Prog();
     document.getElementById('startPage').classList.add('hidden');
     document.getElementById('section1wrap').classList.remove('hidden');
     document.getElementById('timeUpMsg').textContent = '';
@@ -1312,9 +1313,55 @@
       var ans = {};
       items.forEach(function(it){ if (it.sec === 1) ans[it._qid] = chosen(it); });
       storeSet(s1StateKey(), JSON.stringify({ used: s1UsedSec || 0, t0: testStartStamp || 0, ans: ans }));
+      clearS1Prog();
     } catch(e) {}
   }
-  function clearS1State(){ storeDel(s1StateKey()); }
+  function clearS1State(){ storeDel(s1StateKey()); clearS1Prog(); }
+  // ---- Section 1 in-progress autosave (2026-12-04) ----
+  // While Section 1 is being answered, every answer change (and the
+  // moment Section 1 starts) saves the current answers plus the
+  // Section 1 start timestamp and the test start stamp. A refresh at
+  // ANY point before hand-in restores them and resumes Section 1 with
+  // the countdown continuing from the saved start; if the saved start
+  // is already past the limit, the normal time-up path hands
+  // Section 1 in on its own. Hand-in supersedes this autosave, and
+  // the confirmed final submit clears both kinds of Section 1 state.
+  function s1ProgKey(){ return "screening-roots-pack1-s1prog:amber:" + QUIZ_ID + ":" + (pstTodayKey() || "") + (TEST_MODE ? ":TEST" : ""); }
+  function saveS1Prog(){
+    if (phase !== 1) return;
+    try {
+      var ans = {};
+      items.forEach(function(it){ if (it.sec === 1) ans[it._qid] = chosen(it); });
+      storeSet(s1ProgKey(), JSON.stringify({ start: startTime, t0: testStartStamp || 0, ans: ans }));
+    } catch(e) {}
+  }
+  function clearS1Prog(){ storeDel(s1ProgKey()); }
+  function restoreS1Prog(){
+    if (phase !== 0) return;
+    if (storeGet(s1StateKey())) return;
+    if (storeGet(s1FlagKey())) { clearS1Prog(); return; }
+    var raw = storeGet(s1ProgKey());
+    if (!raw) return;
+    var st = null;
+    try { st = JSON.parse(raw); } catch(e) { return; }
+    if (!st || !st.ans || !st.start) return;
+    items.forEach(function(it){
+      if (it.sec !== 1) return;
+      var v = st.ans[it._qid];
+      if (v === null || typeof v === "undefined") return;
+      var el = document.querySelector('input[name="' + it._qid + '"][value="' + v + '"]');
+      if (el) el.checked = true;
+    });
+    phase = 1;
+    startTime = st.start;
+    if (st.t0) testStartStamp = st.t0;
+    document.getElementById('startPage').classList.add('hidden');
+    document.getElementById('section1wrap').classList.remove('hidden');
+    document.getElementById('timeUpMsg').textContent = '';
+    updateProgress();
+    tick();
+  }
+  document.getElementById('section1').addEventListener('change', saveS1Prog);
   function restoreS1State(){
     var raw = storeGet(s1StateKey());
     if (!raw) return;
@@ -1522,7 +1569,7 @@
     var savedPending = storeGet(pendingKey());
     if (savedPending) pendingSubmission = JSON.parse(savedPending);
   } catch(e) {}
-  if (!pendingSubmission) restoreS1State();
+  if (!pendingSubmission) { restoreS1State(); restoreS1Prog(); }
   restorePunches();
   if (pendingSubmission) attemptDelivery();
   tick();
