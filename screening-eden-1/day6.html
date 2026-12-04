@@ -1031,6 +1031,7 @@
     if (phase !== 1) return;
     window._s1Used = Math.floor((Date.now() - startTime) / 1000);
     sendSection1Record(auto);
+    saveS1State();
     phase = 1.5;
     document.getElementById('section1wrap').classList.add('hidden');
     document.getElementById('section1Done').classList.remove('hidden');
@@ -1185,6 +1186,42 @@
     return "eden:" + QUIZ_ID + ":a" + attemptCount + ":" + rand;
   }
   function s1FlagKey(){ return attemptKey() + ":s1:" + (pstTodayKey() || ""); }
+  // ---- Section 1 refresh persistence (2026-12-04) ----
+  // When Section 1 is handed in, its answers and elapsed seconds are saved
+  // in localStorage. On load, saved state restores the answers and lands on
+  // the "Section 1 handed in" page instead of restarting Section 1. The
+  // state is cleared once the final combined log is confirmed delivered.
+  function s1StateKey(){ return attemptKey() + ":s1state:" + (pstTodayKey() || ""); }
+  function saveS1State(){
+    try {
+      var ans = {};
+      items.forEach(function(it){ if (it.sec === 1) ans[it._qid] = chosen(it); });
+      storeSet(s1StateKey(), JSON.stringify({ used: window._s1Used || 0, ans: ans }));
+    } catch(e) {}
+  }
+  function clearS1State(){ try { window.localStorage.removeItem(s1StateKey()); } catch(e) {} }
+  function restoreS1State(){
+    var raw = storeGet(s1StateKey());
+    if (!raw) return;
+    var st = null;
+    try { st = JSON.parse(raw); } catch(e) { return; }
+    if (!st || !st.ans) return;
+    items.forEach(function(it){
+      if (it.sec !== 1) return;
+      var v = st.ans[it._qid];
+      if (v === null || typeof v === "undefined") return;
+      var el = document.querySelector('input[name="' + it._qid + '"][value="' + v + '"]');
+      if (el) el.checked = true;
+    });
+    window._s1Used = st.used || 0;
+    phase = 1.5;
+    document.getElementById('startPage').classList.add('hidden');
+    document.getElementById('section1wrap').classList.add('hidden');
+    document.getElementById('section1Done').classList.remove('hidden');
+    document.getElementById('progLabel').textContent = 'Section 1 handed in';
+    document.getElementById('progCur').textContent = answeredCount(1) + ' / 20';
+    document.getElementById('timeLeft').textContent = '15:00';
+  }
   function buildSection1Payload(auto){
     var s1c = 0, n = 0;
     var logLines = [];
@@ -1345,6 +1382,7 @@
     pendingSubmission = null;
     if (deliveryRetryTimer) { clearTimeout(deliveryRetryTimer); deliveryRetryTimer = null; }
     storeSet(attemptKey(), String(attemptCount));
+    clearS1State();
     var punchedDay = applyPunch();
     var byWord = {};
     items.forEach(function(it){
@@ -1394,6 +1432,7 @@
     doSubmit(false);
   });
   renderPunch(null);
+  restoreS1State();
 
   tick();
 })();

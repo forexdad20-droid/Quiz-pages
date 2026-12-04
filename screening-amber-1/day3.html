@@ -1069,6 +1069,7 @@
     phase = 1.5;
     s1UsedSec = Math.floor((Date.now() - startTime) / 1000);
     sendSection1Record(auto);
+    saveS1State();
     document.getElementById('section1wrap').classList.add('hidden');
     document.getElementById('section1Done').classList.remove('hidden');
     document.getElementById('progLabel').textContent = 'Section 1 handed in';
@@ -1299,6 +1300,44 @@
   var testStartStamp = null;
   var s1UsedSec = 0, s2UsedSec = 0;
   function s1FlagKey(){ return "screening-roots-pack1-s1:amber:" + QUIZ_ID + ":" + (pstTodayKey() || "") + (TEST_MODE ? ":TEST" : ""); }
+  // ---- Section 1 refresh persistence (2026-12-04) ----
+  // When Section 1 is handed in, its answers, its elapsed seconds and the
+  // test start stamp are saved in localStorage. On load, saved state
+  // restores them and lands on the "Section 1 handed in" page instead of
+  // restarting Section 1. The state is cleared once the final combined log
+  // is confirmed delivered.
+  function s1StateKey(){ return "screening-roots-pack1-s1state:amber:" + QUIZ_ID + ":" + (pstTodayKey() || "") + (TEST_MODE ? ":TEST" : ""); }
+  function saveS1State(){
+    try {
+      var ans = {};
+      items.forEach(function(it){ if (it.sec === 1) ans[it._qid] = chosen(it); });
+      storeSet(s1StateKey(), JSON.stringify({ used: s1UsedSec || 0, t0: testStartStamp || 0, ans: ans }));
+    } catch(e) {}
+  }
+  function clearS1State(){ storeDel(s1StateKey()); }
+  function restoreS1State(){
+    var raw = storeGet(s1StateKey());
+    if (!raw) return;
+    var st = null;
+    try { st = JSON.parse(raw); } catch(e) { return; }
+    if (!st || !st.ans) return;
+    items.forEach(function(it){
+      if (it.sec !== 1) return;
+      var v = st.ans[it._qid];
+      if (v === null || typeof v === "undefined") return;
+      var el = document.querySelector('input[name="' + it._qid + '"][value="' + v + '"]');
+      if (el) el.checked = true;
+    });
+    s1UsedSec = st.used || 0;
+    if (st.t0) testStartStamp = st.t0;
+    phase = 1.5;
+    document.getElementById('startPage').classList.add('hidden');
+    document.getElementById('section1wrap').classList.add('hidden');
+    document.getElementById('section1Done').classList.remove('hidden');
+    document.getElementById('progLabel').textContent = 'Section 1 handed in';
+    document.getElementById('progCur').textContent = answeredCount(1) + ' / 20';
+    document.getElementById('timeLeft').textContent = '15:00';
+  }
   function buildSection1Payload(auto){
     var s1c = 0, n = 0;
     var logLines = [];
@@ -1469,6 +1508,7 @@
     pendingSubmission = null;
     if (deliveryRetryTimer){ clearTimeout(deliveryRetryTimer); deliveryRetryTimer = null; }
     storeDel(pendingKey());
+    clearS1State();
     commitAttempt(attempt);
     applyPunch();
     document.getElementById('progLabel').textContent = 'Done';
@@ -1482,6 +1522,7 @@
     var savedPending = storeGet(pendingKey());
     if (savedPending) pendingSubmission = JSON.parse(savedPending);
   } catch(e) {}
+  if (!pendingSubmission) restoreS1State();
   restorePunches();
   if (pendingSubmission) attemptDelivery();
   tick();
