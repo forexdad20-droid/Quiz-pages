@@ -46,6 +46,28 @@
 </style>
 </head>
 <body>
+<script id="packDayGuard">
+(function(){
+  try {
+    if (new URLSearchParams(window.location.search).get('test') === '1') return;
+    function pstToday(){ try { return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}); } catch(e){ return new Date().toISOString().slice(0,10); } }
+    var today = pstToday(), locked = false;
+    for (var n = 1; n < 5; n++) {
+      var rec = null;
+      try { rec = JSON.parse(localStorage.getItem('scr-eden-p1-day' + n) || 'null'); } catch(e){}
+      if (rec && rec.date === today) { locked = true; break; }
+    }
+    if (!locked) return;
+    document.addEventListener('DOMContentLoaded', function(){
+      var w = document.querySelector('.wrap');
+      if (w) w.innerHTML = '<div style="text-align:center;margin-top:48px;"><p style="font-size:26px;font-weight:bold;">今天的任務已經完成了 ✓</p><p style="font-size:20px;">下一份明天 0:00 解鎖</p></div>';
+      var bb = document.querySelector('.bottombar');
+      if (bb) bb.style.display = 'none';
+    });
+  } catch(e){}
+})();
+</script>
+
 <div class="wrap">
   <h1>Vocabulary Screening Test — Pack 1 · Day 5</h1>
   <div class="sub">For: Eden &nbsp;·&nbsp; Pack 1, Day 5 &nbsp;·&nbsp; 20 words, two sections. Each section has 15 minutes. When the time is up, that section is handed in by itself and you move to the next page. The words are the same in both sections, but every story is new.</div>
@@ -1505,9 +1527,9 @@
     }
   } catch(e){}
   var r=document.getElementById('results'); if(!r) return;
-  function addNav(){ if(document.getElementById('packNextBtn')) return; var a=document.createElement('a'); a.id='packNextBtn'; a.href='day6.html'; a.textContent='下一份：Day 6 →'; a.style.cssText='display:block;margin-top:18px;background:#2f6fd0;color:#fff;text-align:center;padding:14px;border-radius:10px;font-size:18px;font-weight:600;text-decoration:none;'; r.appendChild(a); }
+    function addNote(){ if(document.getElementById('packTomorrowNote')) return; var p=document.createElement('p'); p.id='packTomorrowNote'; p.textContent='Come back tomorrow for the next one.'; p.style.cssText='margin-top:18px;text-align:center;font-size:18px;color:#555;'; r.appendChild(p); }
   function markDone(){ var m=(r.textContent||'').match(/Total:\s*(\d+)\s*\/\s*40/); if(!m) return; try { localStorage.setItem(KEY, JSON.stringify({date:pstToday(), total:parseInt(m[1],10)})); } catch(e){} }
-  function check(){ if(!r.classList.contains('hidden')){ addNav(); markDone(); } }
+  function check(){ if(!r.classList.contains('hidden')){ addNote(); markDone(); } }
   var mo=new MutationObserver(check);
   mo.observe(r,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
   check();

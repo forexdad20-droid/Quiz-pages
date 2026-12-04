@@ -1594,9 +1594,9 @@
     }
   } catch(e){}
   var r=document.getElementById('results'); if(!r) return;
-  function addNav(){ if(document.getElementById('packNextBtn')) return; var a=document.createElement('a'); a.id='packNextBtn'; a.href='day2.html'; a.textContent='下一份：Day 2 →'; a.style.cssText='display:block;margin-top:18px;background:#2f6fd0;color:#fff;text-align:center;padding:14px;border-radius:10px;font-size:18px;font-weight:600;text-decoration:none;'; r.appendChild(a); }
+    function addNote(){ if(document.getElementById('packTomorrowNote')) return; var p=document.createElement('p'); p.id='packTomorrowNote'; p.textContent='Come back tomorrow for the next one.'; p.style.cssText='margin-top:18px;text-align:center;font-size:18px;color:#555;'; r.appendChild(p); }
   function markDone(){ var m=(r.textContent||'').match(/(?:Total:|You got)\s*(\d+)\s*\/\s*40/); if(!m) return; try { localStorage.setItem(KEY, JSON.stringify({date:pstToday(), total:parseInt(m[1],10)})); } catch(e){} }
-  function check(){ if(!r.classList.contains('hidden')){ addNav(); markDone(); } }
+  function check(){ if(!r.classList.contains('hidden')){ addNote(); markDone(); } }
   var mo=new MutationObserver(check);
   mo.observe(r,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
   check();
