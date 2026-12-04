@@ -100,6 +100,13 @@
     font-size:26px;line-height:1.25;color:var(--ink);letter-spacing:.01em;
   }
   @media (max-width:560px){ .lexile-banner{font-size:23px} }
+  .paper-date{
+    display:block;margin:12px auto 0;max-width:520px;text-align:center;
+    background:var(--surface);border:2.5px solid var(--ink);border-radius:16px;
+    padding:10px 20px;font-family:"Fredoka","Nunito",sans-serif;font-weight:700;
+    font-size:22px;line-height:1.25;color:var(--ink);letter-spacing:.01em;
+  }
+  .paper-date-quiz{margin:0 auto 14px}
 
    
   .top-dash{
@@ -633,6 +640,7 @@
     <div class="top-dash">
 
       <span class="lexile-banner" role="note">⭐ My Lexile Level: 710L</span>
+      <span class="paper-date" role="note">📅 Paper date: December 3, 2026</span>
       <form id="start-form">
         <div class="go-zone">
           <div class="go-checker" aria-hidden="true"></div>
@@ -658,6 +666,7 @@
   </section>
 
 <section id="view-quiz" class="hidden">
+    <span class="paper-date paper-date-quiz" role="note">📅 Paper date: December 3, 2026</span>
     <div id="quiz-body"></div>
 
     <div class="submit-zone">
