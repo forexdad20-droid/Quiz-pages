@@ -1440,7 +1440,7 @@ function renderGrowthCharts(){
     var n = GROWTH.length;
     var slotW = (PLOT_R - PLOT_L) / n;
     var barW = Math.min(134, slotW * 0.7);
-    var fills = { base:"#5b8db8", up:"#27a24b", down:"#d64541", best:"#f2b705", same:"#7f97a8" };
+    var fills = { base:"#7b2cbf", up:"#d6336c", down:"#d64541", best:"#f76707", same:"#a08bb5" };
     var out = ['<svg viewBox="0 -6 560 328" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">',
       '<g font-family="Nunito, system-ui, sans-serif">'];
     [1000, 750, 500, 250].forEach(function(v){
@@ -1455,13 +1455,13 @@ function renderGrowthCharts(){
       var x = cx - barW / 2;
       var h = (d.lexile / MAXL) * (BASE - TOP);
       var y = BASE - h;
-      var stroke = d.kind === "best" ? ' stroke="#d9a400" stroke-width="2.5"' : '';
+      var stroke = d.kind === "best" ? ' stroke="#a4133c" stroke-width="2.5"' : '';
       out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="10" fill="' + fills[d.kind] + '"' + stroke + '/>');
       out.push('<text x="' + cx.toFixed(1) + '" y="' + (y - 13).toFixed(1) + '" text-anchor="middle" font-size="21" font-weight="900" fill="var(--ink)" font-family="Fredoka, Nunito, sans-serif">' + d.lexile + 'L</text>');
       if(d.delta){
         var arrow = d.same ? "→ " : (d.kind === "down" ? "▼ " : "▲ ");
         var deltaText = d.same ? "same" : d.delta;
-        var dcol = d.kind === "best" ? "#4a3500" : (d.kind === "down" ? "#ffffff" : "#ffffff");
+        var dcol = d.kind === "best" ? "#3a1c34" : (d.kind === "down" ? "#ffffff" : "#ffffff");
         out.push('<text x="' + cx.toFixed(1) + '" y="' + (y + 29).toFixed(1) + '" text-anchor="middle" font-size="17" font-weight="900" fill="' + dcol + '">' + arrow + deltaText + '</text>');
       }
       if(d.kind === "best"){
