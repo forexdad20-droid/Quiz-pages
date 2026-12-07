@@ -1182,6 +1182,106 @@ var PACK_DAYS = [{"cycleDay":13,"date":"2026-12-07","dateLabel":"Mon Dec 7","gra
     if(changed) refreshAttendance(lastWeekday);
   })();
 
+  // PUNCH TRUTH FROM SERVER (Dec 7, 2026): on load, ask the receiver which
+  // days of the current Mon-Sun week this child really submitted THIS
+  // subject (the child's Drive folder is the truth), then re-draw the card
+  // from the RETURNED week — so a confirmed submission punches the card on
+  // every screen, and the card rolls to the new week by itself on Monday.
+  // The union with this device's own recorded punches is shown. The baked
+  // card stays as the fallback: any fetch failure, timeout or bad answer
+  // leaves the card exactly as already drawn. TEST mode never fetches.
+  var PUNCH_SERVER_STUDENT = "Amber";
+  var PUNCH_SERVER_SUBJECT = "reading";
+  function punchWeekDays_(mondayStr){
+    var base = Date.parse(mondayStr + "T12:00:00Z");
+    if(isNaN(base)) return null;
+    var out = [];
+    for(var i = 0; i < 7; i++){
+      var d = new Date(base + i * 86400000);
+      var mm = String(d.getUTCMonth() + 1); if(mm.length < 2) mm = "0" + mm;
+      var dd = String(d.getUTCDate()); if(dd.length < 2) dd = "0" + dd;
+      out.push(d.getUTCFullYear() + "-" + mm + "-" + dd);
+    }
+    return out;
+  }
+  function redrawPunchCard_(week, serverDates){
+    var days = punchWeekDays_(week);
+    if(!days) return;
+    var cells = document.querySelectorAll(".punch-day");
+    if(cells.length !== 7) return;
+    var done = {};
+    (serverDates || []).forEach(function(d){ done[d] = true; });
+    var todayKey = null;
+    try{ todayKey = pstTodayKey(); }catch(e){}
+    days.forEach(function(dk){ try{ if(punchRecorded(dk)) done[dk] = true; }catch(e){} });
+    var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    function fmt(ds){ var p = ds.split("-"); return MON[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10); }
+    function md(ds){ var p = ds.split("-"); return parseInt(p[1], 10) + "/" + parseInt(p[2], 10); }
+    var n = 0;
+    for(var i = 0; i < 7; i++){
+      var dk = days[i], cell = cells[i];
+      var circle = cell.querySelector(".punch-circle");
+      cell.setAttribute("data-date", dk);
+      var dl = cell.querySelector(".day-date");
+      if(dl) dl.textContent = md(dk);
+      var isToday = (dk === todayKey);
+      cell.classList.toggle("today", isToday);
+      if(!circle) continue;
+      if(done[dk]){
+        n++;
+        circle.className = "punch-circle done" + (isToday ? " today-ring" : "");
+        circle.textContent = "\u2713";
+      } else if(isToday){
+        circle.className = "punch-circle empty today-ring";
+        circle.textContent = "\u00B7";
+      } else if(todayKey && dk < todayKey){
+        circle.className = "punch-circle empty";
+        circle.textContent = "\u00B7";
+      } else {
+        circle.className = "punch-circle upcoming";
+        circle.textContent = "\u00B7";
+      }
+    }
+    var sub = document.querySelector(".att-sub");
+    if(sub) sub.textContent = "\u672C\u5468\u51FA\u5E2D\u6253\u5361 \u00B7 Mon " + fmt(days[0]) + " \u2013 Sun " + fmt(days[6]) + " \u2014 finish a quiz, get a punch for that day!";
+    var countEl = document.querySelector(".att-count");
+    if(countEl) countEl.textContent = n + " / 7 days";
+    var msgEl = document.querySelector(".att-message");
+    if(msgEl){
+      if(n === 0){
+        msgEl.textContent = "🌟 Hi Amber! Finish a reading quiz to get your first punch of the week!";
+      } else {
+        msgEl.innerHTML = "\uD83C\uDF89 You showed up <strong>" + n + (n === 1 ? " time" : " times") + "</strong> this week \u2014 great job, Amber!";
+      }
+    }
+  }
+  function initPunchServerCard_(){
+    if(TEST_MODE) return;
+    if(typeof fetch !== "function") return;
+    var url = RECEIVER_URL + "?mode=punches&student=" + PUNCH_SERVER_STUDENT + "&subject=" + PUNCH_SERVER_SUBJECT;
+    var ctrl = null, timer = null;
+    try{
+      if(window.AbortController){
+        ctrl = new AbortController();
+        timer = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 4000);
+      }
+    }catch(e){}
+    var opts = { mode: "cors" };
+    if(ctrl) opts.signal = ctrl.signal;
+    fetch(url, opts).then(function(r){ return r.json(); }).then(function(data){
+      if(timer) clearTimeout(timer);
+      if(!data || data.ok !== true || typeof data.week !== "string" || !Array.isArray(data.dates)) return;
+      redrawPunchCard_(data.week, data.dates);
+    }).catch(function(){ if(timer) clearTimeout(timer); });
+  }
+  // RECEIVER_URL is declared further down this same script, so the fetch
+  // is scheduled only after the whole script has run and the var is set.
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", initPunchServerCard_);
+  } else {
+    setTimeout(initPunchServerCard_, 0);
+  }
+
    
   function buildChart(chart){
     var max = 0;
