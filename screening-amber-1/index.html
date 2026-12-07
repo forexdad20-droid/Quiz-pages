@@ -45,29 +45,55 @@
 (function(){
   var KEYP = 'scr-amber-p1-day';
   function pstToday(){ try { return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}); } catch(e){ return new Date().toISOString().slice(0,10); } }
-  var today = pstToday();
-  var recs = {};
-  for (var n = 1; n <= 7; n++) {
-    try { var r = JSON.parse(localStorage.getItem(KEYP + n) || 'null'); if (r && r.date) recs[n] = r; } catch(e){}
+  function localRecs(){
+    var recs = {};
+    for (var n = 1; n <= 7; n++) {
+      try { var r = JSON.parse(localStorage.getItem(KEYP + n) || 'null'); if (r && r.date) recs[n] = r; } catch(e){}
+    }
+    return recs;
   }
-  var doneToday = null;
-  for (var m = 1; m <= 7; m++) { if (recs[m] && recs[m].date === today) doneToday = recs[m]; }
-  var next = 0;
-  for (var k = 1; k <= 7; k++) { if (!recs[k]) { next = k; break; } }
-  var vDone = document.getElementById('viewDone');
-  var vAll = document.getElementById('viewAllDone');
-  var vGo = document.getElementById('viewGo');
-  if (doneToday) {
-    vGo.classList.add('hidden');
-    vDone.classList.remove('hidden');
-    document.getElementById('doneScore').textContent = 'Total 總分: ' + doneToday.total + ' / 40';
-  } else if (next) {
-    document.getElementById('goLink').href = 'day' + next + '.html';
-    location.replace('day' + next + '.html');
-  } else {
-    vGo.classList.add('hidden');
-    vAll.classList.remove('hidden');
+  function apply(recs){
+    var today = pstToday();
+    var doneToday = null;
+    for (var m = 1; m <= 7; m++) { if (recs[m] && recs[m].date === today) doneToday = recs[m]; }
+    var next = 0;
+    for (var k = 1; k <= 7; k++) { if (!recs[k]) { next = k; break; } }
+    var vDone = document.getElementById('viewDone');
+    var vAll = document.getElementById('viewAllDone');
+    var vGo = document.getElementById('viewGo');
+    var vStart = document.getElementById('viewStart');
+    function hide(el){ if (el) el.classList.add('hidden'); }
+    function show(el){ if (el) el.classList.remove('hidden'); }
+    if (doneToday) {
+      hide(vGo); hide(vStart); show(vDone);
+      var ds = document.getElementById('doneScore');
+      if (ds) ds.textContent = 'Total \u7E3D\u5206: ' + doneToday.total + ' / 40';
+    } else if (next) {
+      var link = document.getElementById('goLink') || document.getElementById('goBtn');
+      if (link) link.href = 'day' + next + '.html';
+      if (document.getElementById('goLink')) location.replace('day' + next + '.html');
+      else show(vStart);
+    } else {
+      hide(vGo); hide(vStart); show(vAll);
+    }
   }
+  var local = localRecs();
+  var localToday = null;
+  for (var m2 = 1; m2 <= 7; m2++) { if (local[m2] && local[m2].date === pstToday()) localToday = local[m2]; }
+  if (localToday) apply(local);
+  var settled = false;
+  function fallback(){ if (!settled) { settled = true; apply(localRecs()); } }
+  if (typeof fetch === 'function') {
+    var timer = setTimeout(fallback, 4000);
+    fetch('progress.json?t=' + Date.now()).then(function(r){ return r && r.ok ? r.json() : null; }).then(function(data){
+      clearTimeout(timer);
+      if (!data || !data.completed) { fallback(); return; }
+      var recs = localRecs();
+      Object.keys(data.completed).forEach(function(k){ var r = data.completed[k]; if (r && r.date) recs[k] = r; });
+      settled = true;
+      apply(recs);
+    }).catch(function(){ clearTimeout(timer); fallback(); });
+  } else { fallback(); }
 })();
 </script>
 </body>

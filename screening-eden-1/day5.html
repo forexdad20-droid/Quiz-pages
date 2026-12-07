@@ -46,24 +46,100 @@
 </style>
 </head>
 <body>
+<script id="packDoneGuard">
+(function(){
+  try {
+    if (new URLSearchParams(window.location.search).get('test') === '1') return;
+    var DAY = 5, KEYP = 'scr-eden-p1-day';
+    function pstToday(){ try { return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}); } catch(e){ return new Date().toISOString().slice(0,10); } }
+    function swap(html){
+      var doSwap = function(){
+        var w = document.querySelector('.wrap');
+        if (w) w.innerHTML = html;
+        var bb = document.querySelector('.bottombar');
+        if (bb) bb.style.display = 'none';
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', doSwap);
+      else doSwap();
+      document.addEventListener('DOMContentLoaded', doSwap);
+    }
+    function showDone(rec){
+      window.__packBlocked = 'done';
+      var extra = '';
+      if (rec) {
+        if (rec.date) extra += '<p style="font-size:18px;">' + rec.date + '</p>';
+        if (rec.total != null) extra += '<p style="font-size:18px;">Total \u7E3D\u5206: ' + rec.total + ' / 40</p>';
+      }
+      var tail = (rec && rec.date === pstToday())
+        ? '<p style="font-size:20px;">\u4E0B\u4E00\u4EFD\u660E\u5929 0:00 \u89E3\u9396</p><p style="font-size:18px;">The next one unlocks tomorrow at 0:00</p>'
+        : '<p style="font-size:18px;">\u4E0B\u4E00\u4EFD\u8ACB\u5F9E\u9019\u4E00\u5305\u7684\u5165\u53E3\u958B\u59CB\u3002</p><p style="font-size:18px;">Please start the next unfinished paper from the pack entrance.</p>';
+      swap('<div id="packDoneScreen" style="text-align:center;margin-top:48px;"><p style="font-size:26px;font-weight:bold;">\u9019\u4E00\u4EFD\u5DF2\u7D93\u505A\u5B8C\u4E86 \u2713</p><p style="font-size:22px;font-weight:bold;">You finished this one \u2713</p>' + extra + tail + '</div>');
+    }
+    function showLock(){
+      if (window.__packBlocked === 'done') return;
+      window.__packBlocked = 'lock';
+      swap('<div id="packTodayLockScreen" style="text-align:center;margin-top:48px;"><p style="font-size:26px;font-weight:bold;">\u4ECA\u5929\u7684\u4EFB\u52D9\u5DF2\u7D93\u5B8C\u6210\u4E86 \u2713</p><p style="font-size:22px;font-weight:bold;">You finished today\u2019s task \u2713</p><p style="font-size:20px;">\u4E0B\u4E00\u4EFD\u660E\u5929 0:00 \u89E3\u9396</p><p style="font-size:20px;">The next one unlocks tomorrow at 0:00</p></div>');
+    }
+    var own = null;
+    try { own = JSON.parse(localStorage.getItem(KEYP + DAY) || 'null'); } catch(e){}
+    if (own && own.total != null) { showDone(own); }
+    else {
+      var today = pstToday();
+      for (var n = 1; n < DAY; n++) {
+        var r0 = null;
+        try { r0 = JSON.parse(localStorage.getItem(KEYP + n) || 'null'); } catch(e){}
+        if (r0 && r0.date === today) { showLock(); break; }
+      }
+    }
+    if (typeof fetch === 'function') {
+      fetch('progress.json?t=' + Date.now()).then(function(resp){ return resp && resp.ok ? resp.json() : null; }).then(function(data){
+        if (!data || !data.completed) return;
+        var rec = data.completed[String(DAY)];
+        if (rec && (rec.total != null || rec.date)) { showDone(rec); return; }
+        var t2 = pstToday();
+        for (var m = 1; m < DAY; m++) {
+          var rr = data.completed[String(m)];
+          if (rr && rr.date === t2) { showLock(); break; }
+        }
+      }).catch(function(){});
+    }
+  } catch(e){}
+})();
+</script>
 <script id="packDayGuard">
 (function(){
   try {
     if (new URLSearchParams(window.location.search).get('test') === '1') return;
     function pstToday(){ try { return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}); } catch(e){ return new Date().toISOString().slice(0,10); } }
+    var DAY = 5;
+    function showLock(){
+      var doSwap = function(){
+        var w = document.querySelector('.wrap');
+        if (w) w.innerHTML = '<div style="text-align:center;margin-top:48px;"><p style="font-size:26px;font-weight:bold;">\u4ECA\u5929\u7684\u4EFB\u52D9\u5DF2\u7D93\u5B8C\u6210\u4E86 \u2713</p><p style="font-size:22px;font-weight:bold;">You finished today\u2019s task \u2713</p><p style="font-size:20px;">\u4E0B\u4E00\u4EFD\u660E\u5929 0:00 \u89E3\u9396</p><p style="font-size:20px;">The next one unlocks tomorrow at 0:00</p></div>';
+        var bb = document.querySelector('.bottombar');
+        if (bb) bb.style.display = 'none';
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', doSwap);
+      else doSwap();
+      document.addEventListener('DOMContentLoaded', doSwap);
+    }
     var today = pstToday(), locked = false;
-    for (var n = 1; n < 5; n++) {
+    for (var n = 1; n < DAY; n++) {
       var rec = null;
       try { rec = JSON.parse(localStorage.getItem('scr-eden-p1-day' + n) || 'null'); } catch(e){}
       if (rec && rec.date === today) { locked = true; break; }
     }
-    if (!locked) return;
-    document.addEventListener('DOMContentLoaded', function(){
-      var w = document.querySelector('.wrap');
-      if (w) w.innerHTML = '<div style="text-align:center;margin-top:48px;"><p style="font-size:26px;font-weight:bold;">今天的任務已經完成了 ✓</p><p style="font-size:22px;font-weight:bold;">You finished today’s task ✓</p><p style="font-size:20px;">下一份明天 0:00 解鎖</p><p style="font-size:20px;">The next one unlocks tomorrow at 0:00</p></div>';
-      var bb = document.querySelector('.bottombar');
-      if (bb) bb.style.display = 'none';
-    });
+    if (locked) { showLock(); return; }
+    if (typeof fetch === 'function') {
+      fetch('progress.json?t=' + Date.now()).then(function(resp){ return resp && resp.ok ? resp.json() : null; }).then(function(data){
+        if (!data || !data.completed) return;
+        var t2 = pstToday();
+        for (var m = 1; m < DAY; m++) {
+          var rr = data.completed[String(m)];
+          if (rr && rr.date === t2) { showLock(); break; }
+        }
+      }).catch(function(){});
+    }
   } catch(e){}
 })();
 </script>
