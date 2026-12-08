@@ -1,6 +1,11 @@
 {
  "child": "eden",
+ "completed": {
+  "1": {
+   "date": "2026-12-08",
+   "total": 36
+  }
+ },
  "format": "beta02",
- "week": 1,
- "completed": {}
+ "week": 1
 }
