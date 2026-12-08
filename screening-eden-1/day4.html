@@ -48,8 +48,17 @@
 <body>
 <script id="packDoneGuard">
 (function(){
+  var BUILD = '20261207.2';
   try {
-    if (new URLSearchParams(window.location.search).get('test') === '1') return;
+    var qs = new URLSearchParams(window.location.search);
+    if (typeof fetch === 'function' && qs.get('v') !== BUILD) {
+      fetch('version.json?t=' + Date.now()).then(function(r){ return r && r.ok ? r.json() : null; }).then(function(d){
+        if (d && d.build && d.build !== BUILD) {
+          try { var u = new URL(window.location.href); u.searchParams.set('v', d.build); window.location.replace(u.toString()); } catch(e){}
+        }
+      }).catch(function(){});
+    }
+    if (qs.get('test') === '1') return;
     var DAY = 4, KEYP = 'scr-eden-p1-day';
     function pstToday(){ try { return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}); } catch(e){ return new Date().toISOString().slice(0,10); } }
     function swap(html){
@@ -80,29 +89,81 @@
       window.__packBlocked = 'lock';
       swap('<div id="packTodayLockScreen" style="text-align:center;margin-top:48px;"><p style="font-size:26px;font-weight:bold;">\u4ECA\u5929\u7684\u4EFB\u52D9\u5DF2\u7D93\u5B8C\u6210\u4E86 \u2713</p><p style="font-size:22px;font-weight:bold;">You finished today\u2019s task \u2713</p><p style="font-size:20px;">\u4E0B\u4E00\u4EFD\u660E\u5929 0:00 \u89E3\u9396</p><p style="font-size:20px;">The next one unlocks tomorrow at 0:00</p></div>');
     }
-    var own = null;
-    try { own = JSON.parse(localStorage.getItem(KEYP + DAY) || 'null'); } catch(e){}
-    if (own && own.total != null) { showDone(own); }
-    else {
-      var today = pstToday();
-      for (var n = 1; n < DAY; n++) {
-        var r0 = null;
-        try { r0 = JSON.parse(localStorage.getItem(KEYP + n) || 'null'); } catch(e){}
-        if (r0 && r0.date === today) { showLock(); break; }
-      }
+        function localRec(n){ try { return JSON.parse(localStorage.getItem(KEYP + n) || 'null'); } catch(e){ return null; } }
+    function localCheck(){
+      var ownL = localRec(DAY);
+      if (ownL && ownL.total != null) return { kind: 'done', rec: ownL };
+      var tL = pstToday();
+      for (var nL = 1; nL < DAY; nL++) { var rL = localRec(nL); if (rL && rL.date === tL) return { kind: 'lock' }; }
+      return null;
     }
+    function serverCheck(data){
+      if (!data || !data.completed) return null;
+      var recS = data.completed[String(DAY)];
+      if (recS && (recS.total != null || recS.date)) return { kind: 'done', rec: recS };
+      var H = 0;
+      for (var kS in data.completed) { var knS = parseInt(kS, 10); if (knS > H) H = knS; }
+      if (H > DAY) return { kind: 'done', rec: null };
+      var tS = pstToday();
+      for (var mS = 1; mS < DAY; mS++) { var rrS = data.completed[String(mS)]; if (rrS && rrS.date === tS) return { kind: 'lock' }; }
+      return null;
+    }
+    function applyRes(res){ if (!res) return false; if (res.kind === 'done') showDone(res.rec); else showLock(); return true; }
+    function fetchProgress(){
+      return fetch('progress.json?t=' + Date.now()).then(function(resp){ return resp && resp.ok ? resp.json() : null; });
+    }
+    applyRes(localCheck());
     if (typeof fetch === 'function') {
-      fetch('progress.json?t=' + Date.now()).then(function(resp){ return resp && resp.ok ? resp.json() : null; }).then(function(data){
-        if (!data || !data.completed) return;
-        var rec = data.completed[String(DAY)];
-        if (rec && (rec.total != null || rec.date)) { showDone(rec); return; }
-        var t2 = pstToday();
-        for (var m = 1; m < DAY; m++) {
-          var rr = data.completed[String(m)];
-          if (rr && rr.date === t2) { showLock(); break; }
-        }
-      }).catch(function(){});
+      fetchProgress().then(function(data){ applyRes(serverCheck(data)); }).catch(function(){});
     }
+    // Start-press re-verification (2026-12-07 hardening): completion state is
+    // re-checked, with a FRESH cache-busted progress.json fetch, at the moment
+    // Start is pressed -- so even a page instance loaded before a state change
+    // (or one whose load-time fetch failed) cannot start a finished paper.
+    window.__verifyStart = function(cb){
+      if (window.__packBlocked) { cb(false); return; }
+      var lV = localCheck();
+      if (lV) { applyRes(lV); cb(false); return; }
+      if (typeof fetch !== 'function') { cb(true); return; }
+      var settled = false;
+      function failPath(){
+        // Fetch failed or timed out: fail CLOSED whenever any local record
+        // exists as evidence (this day or any later day completed, or an
+        // earlier day completed today). With no evidence at all, allow the
+        // start so a network hiccup can never block a genuine first attempt.
+        for (var nF = DAY; nF <= 7; nF++) { var rF = localRec(nF); if (rF && rF.total != null) { applyRes({ kind: 'done', rec: (nF === DAY ? rF : null) }); cb(false); return; } }
+        var tF = pstToday();
+        for (var mF = 1; mF < DAY; mF++) { var qF = localRec(mF); if (qF && qF.date === tF) { applyRes({ kind: 'lock' }); cb(false); return; } }
+        cb(true);
+      }
+      var timer = setTimeout(function(){ if (!settled) { settled = true; failPath(); } }, 4000);
+      fetchProgress().then(function(data){
+        if (settled) return; settled = true; clearTimeout(timer);
+        var sV = serverCheck(data);
+        if (sV) { applyRes(sV); cb(false); } else { cb(true); }
+      }).catch(function(){ if (!settled) { settled = true; clearTimeout(timer); failPath(); } });
+    };
+    var __verifying = false, __verifiedAt = 0;
+    document.addEventListener('click', function(ev){
+      var tg = ev.target;
+      if (!tg || !tg.id) return;
+      if (tg.id === 'toSection2' || tg.id === 'continueBtn' || tg.id === 'submitBtn') {
+        if (window.__packBlocked) { ev.preventDefault(); ev.stopPropagation(); }
+        return;
+      }
+      if (tg.id !== 'startBtn') return;
+      if (window.__packBlocked) { ev.preventDefault(); ev.stopPropagation(); return; }
+      if (__verifiedAt && (Date.now() - __verifiedAt) < 10000) return;
+      ev.preventDefault(); ev.stopPropagation();
+      if (__verifying) return;
+      __verifying = true;
+      try { tg.disabled = true; } catch(e){}
+      window.__verifyStart(function(ok){
+        __verifying = false;
+        try { tg.disabled = false; } catch(e){}
+        if (ok) { __verifiedAt = Date.now(); tg.click(); }
+      });
+    }, true);
   } catch(e){}
 })();
 </script>
@@ -1127,6 +1188,7 @@
 
   function handInSection1(auto){
     if (phase !== 1) return;
+    if (window.__packBlocked) return;
     window._s1Used = Math.floor((Date.now() - startTime) / 1000);
     sendSection1Record(auto);
     saveS1State();
@@ -1321,6 +1383,7 @@
   function clearS1Prog(){ try { window.localStorage.removeItem(s1ProgKey()); } catch(e) {} }
   function restoreS1Prog(){
     if (phase !== 0) return;
+    if (window.__packBlocked) return;
     if (storeGet(s1StateKey())) return;
     if (storeGet(s1FlagKey())) { clearS1Prog(); return; }
     var raw = storeGet(s1ProgKey());
@@ -1345,6 +1408,7 @@
   }
   document.getElementById('section1').addEventListener('change', saveS1Prog);
   function restoreS1State(){
+    if (window.__packBlocked) return;
     var raw = storeGet(s1StateKey());
     if (!raw) return;
     var st = null;
