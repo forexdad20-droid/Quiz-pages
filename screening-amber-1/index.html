@@ -28,11 +28,19 @@
     </div>
   </div>
 
+  <div id="viewSunday" class="hidden">
+    <div class="donebox">
+      <p class="big">今天是週日——總結日</p>
+      <p class="big">Today is Sunday — summary day</p>
+      <p>No new paper today.<br>今天沒有新的卷子。</p>
+    </div>
+  </div>
+
   <div id="viewAllDone" class="hidden">
     <div class="donebox">
-      <p class="big">這一包全部做完了 ✓</p>
-      <p class="big">You finished the whole pack ✓</p>
-      <p>You finished every paper in this pack. Great work!<br>你完成了這一包的每一份。太棒了！</p>
+      <p class="big">這一週的卷子全部做完了 ✓</p>
+      <p class="big">You finished all of this week's papers ✓</p>
+      <p>Great work!<br>太棒了！</p>
     </div>
   </div>
 
@@ -43,43 +51,53 @@
 
 <script>
 (function(){
-  var KEYP = 'scr-amber-p1-day';
+  var KEYP = 'scr-amber-b2w1-day';
   function pstToday(){ try { return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}); } catch(e){ return new Date().toISOString().slice(0,10); } }
+  function laDow(){ try { var s = new Date().toLocaleDateString('en-US',{timeZone:'America/Los_Angeles',weekday:'short'}); var m = {Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:7}; return m[s] || 0; } catch(e){ return 0; } }
   function localRecs(){
     var recs = {};
-    for (var n = 1; n <= 7; n++) {
+    for (var n = 1; n <= 6; n++) {
       try { var r = JSON.parse(localStorage.getItem(KEYP + n) || 'null'); if (r && r.date) recs[n] = r; } catch(e){}
     }
     return recs;
   }
   function apply(recs){
     var today = pstToday();
+    var dow = laDow();
     var doneToday = null;
-    for (var m = 1; m <= 7; m++) { if (recs[m] && recs[m].date === today) doneToday = recs[m]; }
-    var next = 0;
-    for (var k = 1; k <= 7; k++) { if (!recs[k]) { next = k; break; } }
+    for (var m = 1; m <= 6; m++) { if (recs[m] && recs[m].date === today) doneToday = recs[m]; }
     var vDone = document.getElementById('viewDone');
+    var vSun = document.getElementById('viewSunday');
     var vAll = document.getElementById('viewAllDone');
     var vGo = document.getElementById('viewGo');
-    var vStart = document.getElementById('viewStart');
     function hide(el){ if (el) el.classList.add('hidden'); }
     function show(el){ if (el) el.classList.remove('hidden'); }
+    var allDone = true;
+    for (var k = 1; k <= 6; k++) { if (!recs[k]) allDone = false; }
     if (doneToday) {
-      hide(vGo); hide(vStart); show(vDone);
+      hide(vGo); show(vDone);
       var ds = document.getElementById('doneScore');
-      if (ds) ds.textContent = 'Total \u7E3D\u5206: ' + doneToday.total + ' / 40';
-    } else if (next) {
-      var link = document.getElementById('goLink') || document.getElementById('goBtn');
-      if (link) link.href = 'day' + next + '.html';
-      if (document.getElementById('goLink')) location.replace('day' + next + '.html');
-      else show(vStart);
+      if (ds) ds.textContent = 'Total \u7E3D\u5206: ' + doneToday.total + ' / 50';
+    } else if (dow === 7) {
+      hide(vGo); show(vSun);
+    } else if (dow >= 1 && dow <= 6 && !recs[dow]) {
+      var link = document.getElementById('goLink');
+      if (link) link.href = 'day' + dow + '.html';
+      location.replace('day' + dow + '.html');
+    } else if (allDone) {
+      hide(vGo); show(vAll);
     } else {
-      hide(vGo); hide(vStart); show(vAll);
+      // today's paper is done on an earlier day (edge) or missed papers remain:
+      // send her to the earliest unfinished paper whose day has come.
+      var target = 0;
+      for (var j = 1; j <= 6; j++) { if (!recs[j] && j <= dow) { target = j; break; } }
+      if (target) { location.replace('day' + target + '.html'); }
+      else { hide(vGo); show(vAll); }
     }
   }
   var local = localRecs();
   var localToday = null;
-  for (var m2 = 1; m2 <= 7; m2++) { if (local[m2] && local[m2].date === pstToday()) localToday = local[m2]; }
+  for (var m2 = 1; m2 <= 6; m2++) { if (local[m2] && local[m2].date === pstToday()) localToday = local[m2]; }
   if (localToday) apply(local);
   var settled = false;
   function fallback(){ if (!settled) { settled = true; apply(localRecs()); } }
