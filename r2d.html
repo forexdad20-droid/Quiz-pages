@@ -515,6 +515,10 @@
   .bd-dots i.on{background:var(--green)}
   .review-title{font-size:25px;margin:32px 0 4px}
   .review-sub{color:var(--ink-soft);font-weight:700;margin:0 0 6px}
+  .r-passage{margin-top:14px;border-left:6px solid var(--sun)}
+  .r-passage .r-passage-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+  .r-passage .section-tag{margin-bottom:0}
+  .r-passage h4{font-size:21px;margin:0}
   .rev-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:12px;box-shadow:var(--shadow)}
   .rev-card.correct{border-color:var(--green)}
   .rev-card.wrong{border-color:var(--orange)}
@@ -715,6 +719,10 @@
     </div>
 
     <div class="breakdown" id="r-breakdown"></div>
+
+    <h3 class="review-title">📖 The Passages — Read Again</h3>
+    <p class="review-sub">Both passages from this review paper, so you can read them again while you check each answer below.</p>
+    <div id="r-passages"></div>
 
     <h3 class="review-title">Review: Choice Questions</h3>
     <p class="review-sub">See what you got right and learn from any mistakes.</p>
@@ -1474,6 +1482,24 @@ function buildResults(){
     wr += '</div>';
   });
   $("r-wr-review").innerHTML = wr;
+
+  /* passages on the results page (Ellis, Dec 11, 2026): full text of
+     both sections, labeled, so the paper can be re-reviewed against
+     the passage after submitting. Display only. */
+  var ps = "";
+  SECTIONS.forEach(function(sec){
+    ps += '<div class="passage r-passage">' +
+      '<div class="r-passage-head"><span class="section-tag ' + sec.tagClass + '">' + esc(sec.tag) + '</span>' +
+      '<h4>' + esc(sec.title) + '</h4></div>';
+    (sec.texts || []).forEach(function(t){
+      ps += '<div class="passage-label">' + esc(t.label) + ' — ' + esc(t.title) + '</div>';
+      (t.paragraphs || []).forEach(function(p){ ps += '<p>' + esc(p) + '</p>'; });
+      if(t.body) ps += '<p>' + esc(t.body) + '</p>';
+    });
+    (sec.paragraphs || []).forEach(function(p){ ps += '<p>' + esc(p) + '</p>'; });
+    ps += '</div>';
+  });
+  $("r-passages").innerHTML = ps;
   updateProgress();
 }
 
