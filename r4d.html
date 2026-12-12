@@ -527,6 +527,14 @@
   .rev-line b{font-weight:900}
   .rev-why{background:var(--surface-2);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:16px;line-height:1.55}
   .rev-why b{color:var(--teal)}
+  .passage-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:12px;box-shadow:var(--shadow)}
+  .passage-card.sec-1{border-color:var(--green)}
+  .passage-card.sec-2{border-color:var(--teal)}
+  .passage-head{font-size:19px;font-weight:900;line-height:1.4;margin-bottom:10px}
+  .passage-card.sec-1 .passage-head{color:var(--green-dark)}
+  .passage-card.sec-2 .passage-head{color:var(--teal)}
+  .passage-para{font-size:17px;line-height:1.65;margin:0 0 12px}
+  .passage-para:last-child{margin-bottom:0}
   .results-actions{display:grid;gap:12px;margin-top:28px}
   .results-actions>*{min-width:0;max-width:100%}
   .results-actions .history,.results-actions .growth-chart{width:100%;justify-self:center}
@@ -727,6 +735,10 @@
     <h3 class="review-title">Review: Your Written Answers</h3>
     <p class="review-sub">Checked automatically for the key ideas. Your answers are shown next to the sample answers.</p>
     <div id="r-wr-review"></div>
+
+    <h3 class="review-title">Review: The Passages 文章回顧</h3>
+    <p class="review-sub">Read the passages again and check your answers against the text.</p>
+    <div id="r-passages"></div>
 
     <div class="results-actions">
       <div class="merged-tests">
@@ -1471,6 +1483,20 @@ function buildResults(){
     wr += '</div>';
   });
   $("r-wr-review").innerHTML = wr;
+
+  /* full passages on the results page for re-review (Ellis, 2026-12-11) */
+  var ps = "";
+  SECTIONS.forEach(function(sec, si){
+    sec.texts.forEach(function(t){
+      ps += '<div class="passage-card sec-' + (si + 1) + '">' +
+        '<div class="passage-head">' + esc(sec.tag) + ' — ' + esc(t.title) + '</div>';
+      t.paragraphs.forEach(function(p){
+        ps += '<p class="passage-para">' + esc(p) + '</p>';
+      });
+      ps += '</div>';
+    });
+  });
+  $("r-passages").innerHTML = ps;
   updateProgress();
 }
 
