@@ -649,7 +649,7 @@ function getRecs(){
 function portionStatus(n, recs, todayStr, dow){
   if (TEST_MODE) return { open: true };
   if (recs[n]) return { open: false, reason: 'done', rec: recs[n] };
-  if (dow === 7) return { open: false, reason: 'sunday' };
+  if (dow === 7) { var dc7 = 0; for (var j7 = 1; j7 <= 6; j7++) { if (recs[j7]) dc7++; } if (dc7 < 5) return { open: false, reason: 'sunday' }; }
   for (var m = 1; m < n; m++) { if (!recs[m]) return { open: false, reason: 'seq', need: m }; }
   if (dow < n) return { open: false, reason: 'early', day: n };
   for (var k = 1; k <= 6; k++) { if (k !== n && recs[k] && recs[k].date === todayStr) return { open: false, reason: 'today' }; }
@@ -709,7 +709,7 @@ function renderStartScreen(){
   if (doneCount === 6) {
     note.textContent = '\u9019\u4E00\u9031\u7684\u5377\u5B50\u5168\u90E8\u505A\u5B8C\u4E86 \u2713 You finished all of this week\u2019s papers \u2713';
     btn.classList.add('hidden');
-  } else if (dow === 7) {
+  } else if (dow === 7 && doneCount < 5) {
     note.textContent = '\u4ECA\u5929\u662F\u9031\u65E5\u2014\u2014\u7E3D\u7D50\u65E5 Today is Sunday \u2014 summary day. No new paper today.';
     btn.classList.add('hidden');
   } else if (next) {
