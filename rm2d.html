@@ -11,43 +11,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#eef6ee;
+    --bg:#edf3fc;
     --surface:#ffffff;
-    --surface-2:#f4faf2;
-    --ink:#1d2b1f;
-    --ink-soft:#4a5d4e;
-    --line:#d7e6d3;
-    --green:#1f7a3d;
-    --green-dark:#155c2c;
-    --green-soft:#e2f2df;
-    --teal:#0e7c7b;
-    --teal-soft:#dff3f2;
+    --surface-2:#f0f5fd;
+    --ink:#10151d;
+    --ink-soft:#48566e;
+    --line:#ccdaf0;
+    --green:#2563eb;
+    --green-dark:#1e40af;
+    --green-soft:#e0ebfd;
+    --teal:#0284c7;
+    --teal-soft:#e0f2fe;
     --sun:#f2b705;
     --sun-soft:#fff3cf;
-    --orange:#d96c06;
-    --orange-soft:#ffedda;
+    --orange:#c9930a;
+    --orange-soft:#fdf0d3;
     --red:#c0392b;
     --red-soft:#fdecea;
     --radius:18px;
-    --shadow:0 4px 18px rgba(29,60,30,.08);
+    --shadow:0 4px 18px rgba(16,42,90,.10);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#131a14;
-      --surface:#1e2a20;
-      --surface-2:#243128;
-      --ink:#eef5ee;
-      --ink-soft:#b7c8b8;
-      --line:#37493a;
-      --green:#4cc26e;
-      --green-dark:#7ad992;
-      --green-soft:#233d29;
-      --teal:#3ec2c0;
-      --teal-soft:#1d3838;
+      --bg:#070b14;
+      --surface:#101827;
+      --surface-2:#16223a;
+      --ink:#eef3fb;
+      --ink-soft:#aebbd2;
+      --line:#2c3d5d;
+      --green:#5b9dff;
+      --green-dark:#93c2ff;
+      --green-soft:#16294d;
+      --teal:#38bdf8;
+      --teal-soft:#0f2c44;
       --sun:#f2b705;
       --sun-soft:#3a3317;
-      --orange:#f39a4a;
-      --orange-soft:#3d2c1b;
+      --orange:#f5c542;
+      --orange-soft:#3a2f10;
       --red:#ff8a7a;
       --red-soft:#402625;
       --shadow:0 4px 18px rgba(0,0,0,.35);
@@ -78,7 +78,7 @@
   @media (max-width:560px){ .start-stack{gap:16px} }
    
    
-  .merged-tests{background:#fff;color:#1d2b1f;--ink:#1d2b1f;--ink-soft:#4a5d4e;--sun-soft:#fff3cf;border:2.5px solid #111;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;width:100%;max-width:560px;margin:0 auto;text-align:center}
+  .merged-tests{background:#fff;color:#10151d;--ink:#10151d;--ink-soft:#48566e;--sun-soft:#fff3cf;border:2.5px solid #111;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;width:100%;max-width:560px;margin:0 auto;text-align:center}
   .start-stack .merged-tests{max-width:none;width:100%;margin:0}
   .results-actions .merged-tests{width:100%;justify-self:center}
   .merged-tests .growth-chart,.merged-tests .history{background:transparent;border:none;border-radius:0;box-shadow:none;margin:0;max-width:none;width:100%}
@@ -100,6 +100,14 @@
     font-size:26px;line-height:1.25;color:var(--ink);letter-spacing:.01em;
   }
   @media (max-width:560px){ .lexile-banner{font-size:23px} }
+  .paper-date{
+    display:block;margin:12px auto 0;max-width:520px;text-align:center;
+    background:var(--sun-soft);border:2.5px solid var(--sun);border-radius:16px;
+    padding:10px 20px;font-family:"Fredoka","Nunito",sans-serif;font-weight:700;
+    font-size:22px;line-height:1.25;color:var(--ink);letter-spacing:.01em;
+  }
+  .paper-date-quiz{margin:0 auto 14px}
+
 
    
   .top-dash{
@@ -155,7 +163,7 @@
   .color-legend .legend-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
   .color-legend .swatch{width:14px;height:14px;border-radius:4px;display:inline-block;flex:0 0 auto;border:1.5px solid rgba(0,0,0,.22)}
   @media (max-width:560px){ .color-legend{gap:4px 9px;font-size:13px} .color-legend .legend-item{gap:4px} .color-legend .swatch{width:12px;height:12px} }
-  .color-legend .swatch.green{background:#27a24b}
+  .color-legend .swatch.green{background:#2563eb}
   .color-legend .swatch.red{background:#d64541}
   .color-legend .swatch.gold{background:#f2b705;border-color:#d9a400}
   .color-legend .swatch.same{background:#7f97a8}
@@ -199,7 +207,7 @@
   .hg-row.best .lex.up{color:#000}
   .hg-row.best .lex .delta{color:#000}
    
-  .hg-row.improved>*{background:#27a24b;color:#000}
+  .hg-row.improved>*{background:#2563eb;color:#000}
   .hg-row.improved .lex.up{color:#000}
   .hg-row.improved .lex .delta{color:#000}
   @media (max-width:560px){
@@ -317,7 +325,7 @@
   .progress-label{font-size:15px;font-weight:800;color:var(--ink-soft);margin-top:6px}
 
   /* Bottom row on every paper: Timer: + Done: — centred, blue, live */
-  :root{ --timer-blue:#1d4ed8; }
+  :root{ --timer-blue:#2563eb; }
   @media (prefers-color-scheme: dark){ :root{ --timer-blue:#8ab6ff; } }
   .bottom-timer-bar{
     position:sticky;bottom:10px;z-index:25;
@@ -375,7 +383,7 @@
   .ev-label{font-weight:800;font-size:15.5px;color:var(--ink-soft);margin-bottom:8px}
   .ev-row{display:flex;gap:8px;flex-wrap:wrap}
   .ev-btn{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink-soft);background:var(--card,#fff);color:var(--ink);font-family:"Fredoka",sans-serif;font-size:19px;font-weight:700;cursor:pointer;padding:0}
-  .ev-btn.sel{background:#27a24b;border-color:#27a24b;color:#fff}
+  .ev-btn.sel{background:#2563eb;border-color:#2563eb;color:#fff}
   .passage-label{font-weight:900;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);margin:18px 0 4px}
   .passage-label:first-of-type{margin-top:0}
 
@@ -388,7 +396,7 @@
   .bar-row .blabel{font-weight:800;font-size:15.5px;line-height:1.3}
   .bar-track{height:26px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
   .bar-fill{height:100%;border-radius:6px}
-  .bar-fill.sunny{background:#e67e22}
+  .bar-fill.sunny{background:#d9a400}
   .bar-fill.canopy{background:var(--teal)}
   .bar-fill.tree{background:var(--green)}
   .bar-row .bval{font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
@@ -535,8 +543,8 @@
 
    
   .outcome{text-align:center;padding:52px 24px 44px;border-radius:24px;margin-top:26px}
-  .outcome-pass{background:#eafaf0;border:3px solid var(--green)}
-  .outcome-redo{background:#fff3e2;border:3px solid #e8590c}
+  .outcome-pass{background:#e3edfd;border:3px solid var(--green)}
+  .outcome-redo{background:#fdf3d7;border:3px solid #c9930a}
   .outcome-emoji{font-size:66px;line-height:1}
   .outcome-title{font-size:42px;line-height:1.25;margin:20px 0 12px}
   .outcome-lexile{font-size:24px;font-weight:700;margin:10px 0}
@@ -576,7 +584,7 @@
   .lookupbar .vocab-say svg{width:11px;height:11px;display:block}
   .lookupbar .vocab-say:active{transform:scale(.94)}
   .lookupbar .vocab-say:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-  @media (prefers-color-scheme: dark){ .lookupbar .vocab-say{color:#10201f} }
+  @media (prefers-color-scheme: dark){ .lookupbar .vocab-say{color:#0b1220} }
   @media (max-width:560px){ .lookupbar{padding:8px 12px;gap:6px 10px} }
   @media print{ .quiz-bottom-stack{display:none !important} }
 
@@ -602,7 +610,7 @@
   }
   .listen-btn .listen-icon{display:inline-flex;align-items:center;justify-content:center}
   .listen-btn .listen-icon svg{width:25px;height:25px;display:block}
-  @media (prefers-color-scheme: dark){ .listen-btn{color:#10201f} }
+  @media (prefers-color-scheme: dark){ .listen-btn{color:#0b1220} }
   .listen-btn:hover{filter:brightness(1.06)}
   .listen-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   .listen-btn.playing{background:var(--ink);color:var(--surface)}
@@ -620,7 +628,7 @@
   .day-card .dc-date{display:block;color:var(--ink-soft);font-weight:800;font-size:13px;margin:3px 0 7px}
   .day-card .dc-status{display:block;font-weight:900;font-size:14px}
   .day-card.today{border-color:#f2b705;background:#fff8e1}
-  .day-card.done{border-color:#27a24b;background:#eafaf0}
+  .day-card.done{border-color:#2563eb;background:#e3edfd}
   .day-card:disabled{cursor:default;opacity:.6}
   .pack-day-head{font-size:17px;font-weight:800;text-align:center;margin:0 0 10px}
 </style>
@@ -632,7 +640,8 @@
     <div class="start-stack">
     <div class="top-dash">
 
-      <span class="lexile-banner" role="note">⭐ My Quantile Level: 350Q</span>
+      <span class="lexile-banner" role="note">⭐ My Quantile Level: 370Q</span>
+      <span class="paper-date" role="note">📅 Paper date: December 14, 2026</span>
       <form id="start-form">
         <div class="go-zone">
           <div class="go-checker" aria-hidden="true"></div>
@@ -658,6 +667,7 @@
   </section>
 
 <section id="view-quiz" class="hidden">
+    <span class="paper-date paper-date-quiz" role="note">📅 Paper date: December 14, 2026</span>
     <div id="quiz-body"></div>
 
     <div class="submit-zone">
@@ -686,7 +696,7 @@
     <div class="results-head">
       <span class="badge">Your Result</span>
       <h2 style="margin-top:12px">Great work, <span id="r-name">Eden</span>!</h2>
-      <span class="lexile-banner" role="note">⭐ My Quantile Level: 350Q</span>
+      <span class="lexile-banner" role="note">⭐ My Quantile Level: 370Q</span>
       <div class="stars" id="r-stars"></div>
       <div class="score-big"><span id="r-score">0</span><small> / 20</small></div>
       <div class="score-pct" id="r-pct">0%</div>
@@ -716,9 +726,9 @@
 
     <div class="results-actions">
       <div class="merged-tests">
-      <div class="growth-chart" role="img" aria-label="Bar chart showing Quantile growth, last 6 tests: 11/21/26 Daily Quiz 340Q (up 10Q), 11/22/26 Daily Quiz 340Q (stayed the same), 11/23/26 Daily Quiz 340Q (stayed the same), 11/24/26 Daily Quiz 340Q (stayed the same), 11/25/26 Daily Quiz 340Q (stayed the same), 11/27/26 Daily Quiz 350Q (up 10Q, gold bar with a crown — your best ever)">
+      <div class="growth-chart" role="img" aria-label="Bar chart showing Quantile growth, last 6 tests: 12/09/26 Daily Quiz 370Q (stayed the same), 12/10/26 Daily Quiz 370Q (stayed the same), 12/11/26 Daily Quiz 370Q (stayed the same), 12/12/26 Daily Quiz 370Q (stayed the same), 12/13/26 Daily Quiz 370Q (stayed the same), 12/14/26 Daily Quiz 370Q (stayed the same)">
         <h3 class="growth-title"><span class="gt-line">📈 My Math Growth</span><span class="gt-line gt-line-2">My Last 6 Tests</span></h3>
-        <div class="growth-celebration"><p class="celebration-label">🎉 Great job — look how far you've come!</p><p class="growth-note">You grew from <strong>290Q to 350Q</strong> — that's <strong>+60Q</strong>! Keep going!</p></div>
+        <div class="growth-celebration"><p class="celebration-label">🎉 Great job — look how far you've come!</p><p class="growth-note">You grew from <strong>290Q to 370Q</strong> — that's <strong>+80Q</strong>! Keep going!</p></div>
         <p class="growth-sub">Each bar is one test you finished.</p>
         <div data-growth-chart></div>
       </div>
@@ -728,17 +738,17 @@
         <div class="history-table-wrap">
         <div class="history-grid" role="table" aria-label="My last 12 tests, newest first">
           <div class="hg-row hg-head" role="row"><span role="columnheader">Date</span><span role="columnheader">Type</span><span role="columnheader" class="c">Score</span><span role="columnheader" class="c">Quantile</span></div>
-          <div class="hg-row best" role="row"><span class="date" role="cell">11/27/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">9/12</span><span class="c lex up" role="cell"><span class="lex-line"><span class="crown" aria-hidden="true">👑</span>350Q</span><span class="delta">▲ +10Q</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/25/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">8/12</span><span class="c lex" role="cell">340Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/24/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">8/12</span><span class="c lex" role="cell">340Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/23/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">340Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/22/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">340Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/21/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">9/12</span><span class="c lex" role="cell">340Q<span class="delta">▲ +10Q</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/20/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">9/12</span><span class="c lex" role="cell">330Q<span class="delta">▲ +10Q</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/19/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">9/12</span><span class="c lex" role="cell">320Q<span class="delta">▲ +10Q</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/18/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">8/12</span><span class="c lex" role="cell">310Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/18/26</span><span role="cell">Level Test</span><span class="c score" role="cell">27/38</span><span class="c lex" role="cell">310Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/17/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">10/12</span><span class="c lex" role="cell">310Q<span class="delta">▲ +20Q</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/14/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">8/12</span><span class="c lex" role="cell">370Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/13/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">370Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/12/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">370Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/11/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">370Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/10/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">8/12</span><span class="c lex" role="cell">370Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/09/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">6/12</span><span class="c lex" role="cell">370Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/08/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">8/12</span><span class="c lex" role="cell">370Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/07/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">370Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/06/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">8/12</span><span class="c lex" role="cell">370Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/05/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">370Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row best" role="row"><span class="date" role="cell">12/04/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">9/12</span><span class="c lex up" role="cell"><span class="lex-line"><span class="crown" aria-hidden="true">👑</span>370Q</span><span class="delta">▲ +10Q</span></span></div>
           
         </div>
         </div>
@@ -766,30 +776,25 @@
 <script>
 
 "use strict";
-/* PRODUCTION math review paper #1 (built 2026-11-28, staged -- not yet
-   launched): Eden Grade 2 math review, 20 questions, 40 minutes.
-   Composition (parent-set from the cleaned standards rotation ledger):
-   weakest 5 points x2 (2.MD.9, 2.NBT.3, 2.G.3, 2.MD.8, 2.OA.1) + fill
-   2.MD.2 x4, 2.MD.6 x3, 2.NBT.9 x3; written questions exactly Q17-Q20,
-   all inside the weakest 5 (Q17 2.NBT.3, Q18 2.OA.1, Q19 2.MD.9,
-   Q20 2.G.3; each of those points also has 1 MC question, 2.MD.8 has
-   2 MC). Same shell as rm4d (start page = Quantile banner + Ready Set
-   Go only; quiz view; bottom Timer/Done bar; results page). Written
-   answers are graded by GRADE_KEYS -- both key points required --
-   exactly as the math daily papers.
-   Transport: the SAME confirmed-send mechanism as rm4d (POST {ok,id}
-   + verify read-back; unconfirmed -> waiting page, retry every 3s and
-   on 'online'; the pending payload is stored in the draft at send
-   time and resumed after a reopen).
-   Scoring rule (Ellis, 2026-11-27, carried from the reading reviews):
-   the review IS scored and the score shows on the results page, but
-   the result does NOT enter the knowledge records, does NOT feed the
-   "last 5" mastery sequence, does NOT change the Quantile level and
-   does NOT punch -- only regular papers do those. The submission log
-   carries the REVIEW marker (quiz identity "review-eden-math-1" + a
-   "Review: yes" line) and is filed to Eden's math folder; the
-   watcher reports the score only. */
-var QUIZ_ID = "review-eden-math-1";
+/* PRODUCTION math review paper #2 (built 2026-12-14): Eden Grade 2
+   math review, 20 questions, 40 minutes. Composition (Gate A derived
+   from grade-2-math-standards-rotation.md through 2026-12-14):
+   weakest 5 points x2 (2.NBT.3 2/29, 2.MD.9 3/23, 2.G.3 6/29,
+   2.OA.1 6/18, 2.MD.2 5/9) + fill 2.MD.5 x4, 2.NBT.4 x3, 2.MD.6 x3
+   (Nov 28 proportions); written questions exactly Q17-Q20, all inside
+   the weakest 5 (Q17 2.NBT.3, Q18 2.OA.1, Q19 2.MD.9, Q20 2.G.3;
+   each also has 1 MC, 2.MD.2 has 2 MC). Blue-black-gold theme
+   (Eden palette, matching r2d.html); paper date December 14, 2026
+   printed on start + quiz views; written answers graded by the
+   loosened engine (word-level stemmed matching + spelling tolerance,
+   ported from r2d.html) -- both key points required.
+   Transport: confirmed-send mechanism (POST {ok,id} + verify read-back;
+   unconfirmed -> waiting page, retry; pending payload resumed).
+   Scoring rule (Ellis, 2026-11-27): scored, score shown, but does NOT
+   enter knowledge records / last-5 mastery / Quantile / punches. Log
+   carries identity "review-eden-math-2" + "Review: yes", filed to
+   Eden's math folder; watcher reports the score only. */
+var QUIZ_ID = "review-eden-math-2";
 var STUDENT = "Eden";
 var TOTAL_Q = 20;
 
@@ -797,8 +802,8 @@ var qs = new URLSearchParams(location.search);
 var TEST_MODE = qs.get("test") === "1";
 var TOTAL = qs.get("testSeconds") ? parseInt(qs.get("testSeconds"), 10) : 2400; // 40 minutes
 
-var SECTIONS = [{"id": 1, "tag": "Review", "tagClass": "tag-1", "title": "20 Math Questions", "subtitle": "Grade 2 Math Review · 20 questions · solve each problem and check your work", "texts": [], "questions": [{"n": 1, "std": "2.MD.2", "type": "mc", "section": 1, "text": "A book is 20 cm long. A pen is 12 cm long. How much longer is the book than the pen?", "options": ["8 cm", "6 cm", "9 cm", "7 cm"], "correct": 0, "why": "20 − 12 = 8, so the book is 8 cm longer."}, {"n": 2, "std": "2.NBT.9", "type": "mc", "section": 1, "text": "Mia adds 35 + 24. First she adds the tens: 30 + 20 = 50. Then she adds the ones: 5 + 4 = 9. What is 35 + 24?", "options": ["69", "59", "58", "68"], "correct": 1, "why": "50 + 9 = 59, so 35 + 24 = 59."}, {"n": 3, "std": "2.MD.8", "type": "mc", "section": 1, "text": "Nia has 2 dimes and 1 nickel. How much money does Nia have?", "options": ["20 cents", "30 cents", "25 cents", "15 cents"], "correct": 2, "why": "2 dimes = 20 cents, and 1 nickel = 5 cents. 20 + 5 = 25 cents."}, {"n": 4, "std": "2.MD.6", "type": "mc", "section": 1, "text": "A number line goes 40, 45, 50, __, 60. What number is missing?", "options": ["52", "58", "65", "55"], "correct": 3, "why": "The numbers go up by 5 each time: 40, 45, 50, 55, 60."}, {"n": 5, "std": "2.NBT.3", "type": "mc", "section": 1, "text": "How do you write 517 in expanded form?", "options": ["500 + 10 + 7", "500 + 70 + 1", "500 + 100 + 7", "50 + 17 + 0"], "correct": 0, "why": "517 has 5 hundreds, 1 ten, and 7 ones: 500 + 10 + 7."}, {"n": 6, "std": "2.MD.2", "type": "mc", "section": 1, "text": "Lena measures her shoe. It is 18 cm long. Then she measures the same shoe in inches. The number of inches will be:", "options": ["more than 18 in.", "less than 18 in.", "just 18 inches", "about 36 inches"], "correct": 1, "why": "An inch is longer than a cm, so the same shoe needs fewer inches. The number will be less than 18."}, {"n": 7, "std": "2.G.3", "type": "mc", "section": 1, "text": "A pie is cut into 3 equal parts. Mia eats 1 part. How much of the pie did Mia eat?", "options": ["1 out of 2 parts", "2 out of 3 parts", "1 out of 3 parts", "3 out of 3 parts"], "correct": 2, "why": "The pie has 3 equal parts and Mia ate 1 of them: 1 out of 3 parts."}, {"n": 8, "std": "2.MD.6", "type": "mc", "section": 1, "text": "On a number line, you start at 28 and jump back 10. Where do you land?", "options": ["20", "16", "38", "18"], "correct": 3, "why": "28 − 10 = 18, so you land on 18."}, {"n": 9, "std": "2.OA.1", "type": "mc", "section": 1, "text": "Ben has 38 cards. He gives 17 cards to Ana. How many cards does Ben have now?", "options": ["21 cards", "19 cards", "23 cards", "55 cards"], "correct": 0, "why": "38 − 17 = 21, so Ben has 21 cards now."}, {"n": 10, "std": "2.MD.9", "type": "mc", "section": 1, "text": "A chart shows leaf lengths. 4 leaves are 5 cm long, 3 leaves are 6 cm long, 5 leaves are 7 cm long, and 2 leaves are 8 cm long. How many leaves are 7 cm or longer?", "options": ["5 leaves", "7 leaves", "9 leaves", "6 leaves"], "correct": 1, "why": "Leaves 7 cm or longer: 5 leaves at 7 cm plus 2 leaves at 8 cm. 5 + 2 = 7 leaves."}, {"n": 11, "std": "2.MD.2", "type": "mc", "section": 1, "text": "Ana measures a board in feet. She gets 3 feet. Then she measures the same board in inches. What number will she get?", "options": ["3 inches", "12 inches", "36 inches", "30 inches"], "correct": 2, "why": "1 foot = 12 inches, so 3 feet = 3 × 12 = 36 inches."}, {"n": 12, "std": "2.NBT.9", "type": "mc", "section": 1, "text": "Sam adds 78 + 15. First he adds 78 + 10 = 88. Then he adds 88 + 5. What is 78 + 15?", "options": ["83", "90", "95", "93"], "correct": 3, "why": "88 + 5 = 93, so 78 + 15 = 93."}, {"n": 13, "std": "2.MD.8", "type": "mc", "section": 1, "text": "Tom has 1 quarter and 2 pennies. How much money does Tom have?", "options": ["27 cents", "25 cents", "30 cents", "12 cents"], "correct": 0, "why": "1 quarter = 25 cents, and 2 pennies = 2 cents. 25 + 2 = 27 cents."}, {"n": 14, "std": "2.MD.6", "type": "mc", "section": 1, "text": "On a number line, you start at 63 and jump forward 20. Where do you land?", "options": ["73", "83", "80", "93"], "correct": 1, "why": "63 + 20 = 83, so you land on 83."}, {"n": 15, "std": "2.MD.2", "type": "mc", "section": 1, "text": "A hose is 5 meters long. Sam measures the same hose in centimeters. What will the number of centimeters be like?", "options": ["the same, just 5", "a little less, 4", "much bigger than 5", "much smaller than 5"], "correct": 2, "why": "A centimeter is much smaller than a meter, so the same hose needs many more of them. The number will be much bigger than 5."}, {"n": 16, "std": "2.NBT.9", "type": "mc", "section": 1, "text": "To add 46 + 47, Jo first adds the tens and then the ones. Why does this help?", "options": ["It makes the numbers big.", "It skips all the ones.", "It changes the answer.", "It splits tens and ones."], "correct": 3, "why": "Adding tens first and ones next splits the numbers into tens and ones, which makes the adding easier. The answer stays the same."}, {"n": 17, "std": "2.NBT.3", "type": "written", "section": 1, "text": "Write 683 in words. Then write 683 in expanded form.", "sample": "683 in words is six hundred eighty-three. 683 in expanded form is 600 + 80 + 3."}, {"n": 18, "std": "2.OA.1", "type": "written", "section": 1, "text": "Lily has 45 beads. She buys 28 more beads. Then she gives 13 beads to Kim. How many beads does Lily have now? Show your work and write the answer.", "sample": "45 + 28 = 73 beads at first. 73 − 13 = 60, so Lily has 60 beads now."}, {"n": 19, "std": "2.MD.9", "type": "written", "section": 1, "text": "A chart shows stick lengths. 3 sticks are 4 cm long, 5 sticks are 5 cm long, 4 sticks are 6 cm long, and 2 sticks are 7 cm long. How many sticks are 6 cm or longer? How many sticks are there in all? Write both answers and tell how you know.", "sample": "4 + 2 = 6 sticks are 6 cm or longer. 3 + 5 + 4 + 2 = 14, so there are 14 sticks in all."}, {"n": 20, "std": "2.G.3", "type": "written", "section": 1, "text": "A circle is cut into 2 equal parts. What is each part called? How many equal parts are there? Write both answers.", "sample": "Each part is a half. The circle is cut into 2 equal parts."}]}];
-var GRADE_KEYS = {"17": [{"found": "six hundred eighty-three", "missing": "683 in words — six hundred eighty-three", "alt": [["six hundred eighty-three"], ["six hundred", "eighty-three"]]}, {"found": "600 + 80 + 3", "missing": "683 in expanded form — 600 + 80 + 3", "alt": [["600 + 80 + 3"], ["600", "80", "3"]]}], "18": [{"found": "45 + 28 = 73 beads at first", "missing": "the first step — 45 + 28 = 73 beads at first", "alt": [["45", "28", "73"], ["73 beads"]]}, {"found": "73 − 13 = 60 beads now", "missing": "the last step — 73 − 13 = 60 beads now", "alt": [["73", "13", "60"], ["60 beads"]]}], "19": [{"found": "6 sticks are 6 cm or longer", "missing": "6 sticks are 6 cm or longer — 4 sticks at 6 cm plus 2 sticks at 7 cm", "alt": [["6", "longer"], ["6 sticks"]]}, {"found": "14 sticks in all", "missing": "14 sticks in all — 3 + 5 + 4 + 2 = 14", "alt": [["14", "in all"], ["14 sticks"]]}], "20": [{"found": "a half", "missing": "each part is a half — the circle is cut into 2 equal parts", "alt": [["half"]]}, {"found": "2 equal parts", "missing": "2 equal parts in all", "alt": [["2", "parts"], ["2 equal"]]}]};
+var SECTIONS = [{"id": 1, "tag": "Review", "tagClass": "tag-1", "title": "20 Math Questions", "subtitle": "Grade 2 Math Review · 20 questions · solve each problem and check your work", "texts": [], "questions": [{"n": 1, "std": "2.MD.5", "type": "mc", "section": 1, "text": "A ribbon is 64 cm long. Ana cuts off 27 cm. How long is the ribbon now?", "options": ["47 cm", "36 cm", "37 cm", "41 cm"], "correct": 2, "why": "64 − 27 = 37, so the ribbon is 37 cm long now."}, {"n": 2, "std": "2.NBT.4", "type": "mc", "section": 1, "text": "Which sign makes this true? 456 ___ 465", "options": ["456 > 465", "456 < 465", "456 = 465", "465 < 456"], "correct": 1, "why": "Both numbers have 4 hundreds. 456 has 5 tens and 465 has 6 tens, so 456 < 465."}, {"n": 3, "std": "2.MD.6", "type": "mc", "section": 1, "text": "A number line goes 70, 80, 90, __, 110. What number is missing?", "options": ["95", "105", "115", "100"], "correct": 3, "why": "The numbers go up by 10 each time: 70, 80, 90, 100, 110."}, {"n": 4, "std": "2.NBT.3", "type": "mc", "section": 1, "text": "How do you write 429 in words?", "options": ["four hundred twenty-nine", "four hundred ninety-two", "four hundred twenty-six", "four hundred twenty-eight"], "correct": 0, "why": "429 is 4 hundreds, 2 tens, and 9 ones: four hundred twenty-nine."}, {"n": 5, "std": "2.MD.5", "type": "mc", "section": 1, "text": "Sam puts a 38 cm string and a 45 cm string end to end. How long are they in all?", "options": ["73 cm", "83 cm", "78 cm", "93 cm"], "correct": 1, "why": "38 + 45 = 83, so the strings are 83 cm long in all."}, {"n": 6, "std": "2.G.3", "type": "mc", "section": 1, "text": "A square paper is folded into 4 equal parts. Ana colors 1 part. How much of the paper did Ana color?", "options": ["1 out of 2 parts", "3 out of 4 parts", "1 out of 4 parts", "4 out of 4 parts"], "correct": 2, "why": "The paper has 4 equal parts and Ana colored 1 of them: 1 out of 4 parts."}, {"n": 7, "std": "2.OA.1", "type": "mc", "section": 1, "text": "Ben has 52 marbles. He buys 19 more marbles. How many marbles does Ben have now?", "options": ["71 marbles", "61 marbles", "73 marbles", "81 marbles"], "correct": 0, "why": "52 + 19 = 71, so Ben has 71 marbles now."}, {"n": 8, "std": "2.MD.9", "type": "mc", "section": 1, "text": "A chart shows shell lengths. 3 shells are 4 cm long, 6 shells are 5 cm long, 2 shells are 6 cm long, and 4 shells are 7 cm long. How many shells are 6 cm or longer?", "options": ["4 shells", "8 shells", "5 shells", "6 shells"], "correct": 3, "why": "Shells 6 cm or longer: 2 shells at 6 cm plus 4 shells at 7 cm. 2 + 4 = 6 shells."}, {"n": 9, "std": "2.MD.2", "type": "mc", "section": 1, "text": "A table is 120 cm long. Mia measures the same table in meters. The number of meters will be:", "options": ["more than 120 m", "the same as 120 m", "less than 120 m", "just 1,200 m"], "correct": 2, "why": "A meter is longer than a cm, so the same table needs fewer meters. The number will be less than 120."}, {"n": 10, "std": "2.NBT.4", "type": "mc", "section": 1, "text": "Which number is the greatest?", "options": ["720", "702", "270", "207"], "correct": 0, "why": "720 and 702 both have 7 hundreds, but 720 has 2 tens and 702 has 0 tens, so 720 is the greatest."}, {"n": 11, "std": "2.MD.5", "type": "mc", "section": 1, "text": "A plant is 47 cm tall. It grows 28 cm more. How tall is the plant now?", "options": ["65 cm", "85 cm", "73 cm", "75 cm"], "correct": 3, "why": "47 + 28 = 75, so the plant is 75 cm tall now."}, {"n": 12, "std": "2.MD.6", "type": "mc", "section": 1, "text": "On a number line, you start at 56 and jump back 20. Where do you land?", "options": ["76", "36", "46", "34"], "correct": 1, "why": "56 − 20 = 36, so you land on 36."}, {"n": 13, "std": "2.MD.2", "type": "mc", "section": 1, "text": "A ribbon is 2 meters long. Tom measures the same ribbon in centimeters. What number will he get?", "options": ["200 cm", "20 cm", "2 cm", "2000 cm"], "correct": 0, "why": "1 meter = 100 cm, so 2 meters = 2 × 100 = 200 cm."}, {"n": 14, "std": "2.NBT.4", "type": "mc", "section": 1, "text": "Which number is the smallest?", "options": ["391", "319", "913", "139"], "correct": 3, "why": "139 has only 1 hundred. The others have 3 or 9 hundreds, so 139 is the smallest."}, {"n": 15, "std": "2.MD.5", "type": "mc", "section": 1, "text": "One board is 56 cm long. Another board is 39 cm long. How much longer is the first board?", "options": ["27 cm", "17 cm", "23 cm", "95 cm"], "correct": 1, "why": "56 − 39 = 17, so the first board is 17 cm longer."}, {"n": 16, "std": "2.MD.6", "type": "mc", "section": 1, "text": "On a number line, you start at 34 and jump forward 50. Where do you land?", "options": ["74", "94", "84", "80"], "correct": 2, "why": "34 + 50 = 84, so you land on 84."}, {"n": 17, "std": "2.NBT.3", "type": "written", "section": 1, "text": "Write 746 in words. Then write 746 in expanded form.", "sample": "746 in words is seven hundred forty-six. 746 in expanded form is 700 + 40 + 6."}, {"n": 18, "std": "2.OA.1", "type": "written", "section": 1, "text": "Mia has 63 stickers. She gives 25 stickers to Ben. Then she buys 18 more stickers. How many stickers does Mia have now? Show your work and write the answer.", "sample": "63 − 25 = 38 stickers at first. 38 + 18 = 56, so Mia has 56 stickers now."}, {"n": 19, "std": "2.MD.9", "type": "written", "section": 1, "text": "A chart shows crayon lengths. 2 crayons are 5 cm long, 3 crayons are 6 cm long, 6 crayons are 7 cm long, and 4 crayons are 8 cm long. How many crayons are 7 cm or longer? How many crayons are there in all? Write both answers and tell how you know.", "sample": "6 + 4 = 10 crayons are 7 cm or longer. 2 + 3 + 6 + 4 = 15, so there are 15 crayons in all."}, {"n": 20, "std": "2.G.3", "type": "written", "section": 1, "text": "A rectangle is cut into 3 equal parts. What is each part called? How many equal parts are there? Write both answers.", "sample": "Each part is a third. The rectangle is cut into 3 equal parts."}]}];
+var GRADE_KEYS = {"17": [{"found": "seven hundred forty-six", "missing": "746 in words — seven hundred forty-six", "alt": [["seven", "hundred", "forty", "six"], ["seven hundred", "forty-six"], ["seven hundred", "forty six"]]}, {"found": "700 + 40 + 6", "missing": "746 in expanded form — 700 + 40 + 6", "alt": [["700", "40", "6"], ["700+40+6"]]}], "18": [{"found": "63 − 25 = 38 stickers at first", "missing": "the first step — 63 − 25 = 38 stickers at first", "alt": [["63", "25", "38"], ["38", "stickers"], ["38", "left"]]}, {"found": "38 + 18 = 56 stickers now", "missing": "the last step — 38 + 18 = 56 stickers now", "alt": [["38", "18", "56"], ["56", "stickers"], ["56", "now"]]}], "19": [{"found": "10 crayons are 7 cm or longer", "missing": "10 crayons are 7 cm or longer — 6 crayons at 7 cm plus 4 crayons at 8 cm", "alt": [["10", "longer"], ["10", "crayons"], ["6", "4", "10"]]}, {"found": "15 crayons in all", "missing": "15 crayons in all — 2 + 3 + 6 + 4 = 15", "alt": [["15", "all"], ["15", "crayons"], ["15", "total"]]}], "20": [{"found": "a third", "missing": "each part is a third — the rectangle is cut into 3 equal parts", "alt": [["third"], ["one third"], ["1 third"]]}, {"found": "3 equal parts", "missing": "3 equal parts in all", "alt": [["3", "parts"], ["3", "equal"], ["three", "parts"]]}]};
 var WL_DICT = {};
 
 var ALL_MC = [], ALL_WRITTEN = [];
@@ -807,7 +812,7 @@ SECTIONS.forEach(function(s){ s.questions.forEach(function(q){
 }); });
 var LETTERS = ["A","B","C","D"];
 
-var LS_KEY = "reviewEdenMath1.v1" + (TEST_MODE ? ":TEST" : "");
+var LS_KEY = "reviewEdenMath2.v1" + (TEST_MODE ? ":TEST" : "");
 var S = { started:false, startedAt:0, answers:{}, evidence:{}, written:{}, taps:[],
           submitted:false, auto:false, elapsed:0, pendingId:null, sentAt:null, pendingPayload:null, result:null };
 try { var raw = localStorage.getItem(LS_KEY); if(raw){ var p = JSON.parse(raw); if(p && typeof p === "object") S = Object.assign(S, p); } } catch(e) {}
@@ -1110,15 +1115,75 @@ function normalizeAnswer(str){
       .replace(/\s+/g, " ")
       .trim();
   }
-function altMatches(norm, alt){
+/* Written grading, loosened Dec 12, 2026 (Ellis): word-level STEMMED
+   matching + spelling tolerance, replacing exact substring matching.
+   A key point is found when every word of one alt group is present in
+   the answer (anywhere), comparing word stems (pull/pulls/pulled/
+   pulling all match), with edit-distance tolerance for longer words
+   (child misspellings). Both key points + >=3 words still required. */
+function dedoubleStem(s){
+    if(s.length >= 3 && s[s.length-1] === s[s.length-2] &&
+       "bdgmnprt".indexOf(s[s.length-1]) !== -1) return s.slice(0, -1);
+    return s;
+  }
+function stemWord(w){
+    var s = w, prev = "", guard = 0;
+    while(s !== prev && guard++ < 4){
+      prev = s;
+      if(s.length > 4 && /ies$/.test(s)) s = s.slice(0, -3) + "y";
+      else if(s.length > 4 && /ied$/.test(s)) s = s.slice(0, -3) + "y";
+      else if(/ing$/.test(s) && s.length - 3 >= 2 &&
+              !/^(sing|king|ring|wing|thing|string|spring|bring|sting|swing)$/.test(s))
+        s = dedoubleStem(s.slice(0, -3));
+      else if(/ed$/.test(s) && s.length - 2 >= 2) s = dedoubleStem(s.slice(0, -2));
+      else if(/est$/.test(s) && s.length - 3 >= 4) s = dedoubleStem(s.slice(0, -3));
+      else if(/er$/.test(s) && s.length - 2 >= 4) s = dedoubleStem(s.slice(0, -2));
+      else if(/ly$/.test(s) && s.length - 2 >= 3) s = s.slice(0, -2);
+      else if(/es$/.test(s) && s.length - 2 >= 2) s = s.slice(0, -2);
+      else if(/s$/.test(s) && !/ss$/.test(s) && s.length - 1 >= 3) s = s.slice(0, -1);
+      if(s.length >= 3 && /e$/.test(s)) s = s.slice(0, -1);
+    }
+    return s;
+  }
+function editDist(a, b, cap){
+    if(Math.abs(a.length - b.length) > cap) return cap + 1;
+    var prev = [], cur = [], i, j;
+    for(j = 0; j <= b.length; j++) prev[j] = j;
+    for(i = 1; i <= a.length; i++){
+      cur[0] = i;
+      var rowMin = cur[0];
+      for(j = 1; j <= b.length; j++){
+        cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1,
+                          prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+        if(cur[j] < rowMin) rowMin = cur[j];
+      }
+      if(rowMin > cap) return cap + 1;
+      var t = prev; prev = cur; cur = t;
+    }
+    return prev[b.length];
+  }
+function altWordMatches(altWord, answerStems){
+    var stem = stemWord(altWord);
+    var tol = altWord.length >= 7 ? 2 : (altWord.length >= 4 ? 1 : 0);
+    for(var i = 0; i < answerStems.length; i++){
+      if(answerStems[i] === stem) return true;
+      if(tol > 0 && editDist(stem, answerStems[i], tol) <= tol) return true;
+    }
+    return false;
+  }
+function altMatches(answerStems, alt){
     for(var i = 0; i < alt.length; i++){
-      if(norm.indexOf(normalizeAnswer(alt[i])) === -1) return false;
+      var words = normalizeAnswer(alt[i]).split(" ");
+      for(var j = 0; j < words.length; j++){
+        if(words[j] && !altWordMatches(words[j], answerStems)) return false;
+      }
     }
     return true;
   }
 function pointFound(norm, alternatives){
+    var stems = norm ? norm.split(" ").filter(function(w){ return !!w; }).map(stemWord) : [];
     for(var i = 0; i < alternatives.length; i++){
-      if(altMatches(norm, alternatives[i])) return true;
+      if(altMatches(stems, alternatives[i])) return true;
     }
     return false;
   }
@@ -1427,19 +1492,19 @@ $("warn-submit").addEventListener("click", function(){ $("warn-modal").classList
 $("again-btn").addEventListener("click", function(){ show("view-start"); });
 
 var GROWTH = [
-    { date:"11/21/26", type:"Daily Quiz", lexile:340, delta:"+10Q", kind:"up" },
-    { date:"11/22/26", type:"Daily Quiz", lexile:340, delta:"same", same:true, kind:"same" },
-    { date:"11/23/26", type:"Daily Quiz", lexile:340, delta:"same", same:true, kind:"same" },
-    { date:"11/24/26", type:"Daily Quiz", lexile:340, delta:"same", same:true, kind:"same" },
-    { date:"11/25/26", type:"Daily Quiz", lexile:340, delta:"same", same:true, kind:"same" },
-    { date:"11/27/26", type:"Daily Quiz", lexile:350, delta:"+10Q", kind:"best" }
+    { date:"12/09/26", type:"Daily Quiz", lexile:370, delta:"same", same:true, kind:"same" },
+    { date:"12/10/26", type:"Daily Quiz", lexile:370, delta:"same", same:true, kind:"same" },
+    { date:"12/11/26", type:"Daily Quiz", lexile:370, delta:"same", same:true, kind:"same" },
+    { date:"12/12/26", type:"Daily Quiz", lexile:370, delta:"same", same:true, kind:"same" },
+    { date:"12/13/26", type:"Daily Quiz", lexile:370, delta:"same", same:true, kind:"same" },
+    { date:"12/14/26", type:"Daily Quiz", lexile:370, delta:"same", same:true, kind:"same" }
   ];
 function renderGrowthCharts(){
     var PLOT_L = 56, PLOT_R = 554, BASE = 260, TOP = 30, MAXL = 1270;
     var n = GROWTH.length;
     var slotW = (PLOT_R - PLOT_L) / n;
     var barW = Math.min(134, slotW * 0.7);
-    var fills = { base:"#5b8db8", up:"#27a24b", down:"#d64541", best:"#f2b705", same:"#7f97a8" };
+    var fills = { base:"#6f9fd8", up:"#2563eb", down:"#d64541", best:"#f2b705", same:"#7f97a8" };
     var out = ['<svg viewBox="0 -6 560 328" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">',
       '<g font-family="Nunito, system-ui, sans-serif">'];
     [1000, 750, 500, 250].forEach(function(v){
