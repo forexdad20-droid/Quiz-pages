@@ -100,6 +100,13 @@
     font-size:26px;line-height:1.25;color:var(--ink);letter-spacing:.01em;
   }
   @media (max-width:560px){ .lexile-banner{font-size:23px} }
+  .paper-date{
+    display:block;margin:12px auto 0;max-width:520px;text-align:center;
+    background:var(--sun-soft);border:2.5px solid var(--sun);border-radius:16px;
+    padding:10px 20px;font-family:"Fredoka","Nunito",sans-serif;font-weight:700;
+    font-size:22px;line-height:1.25;color:var(--ink);letter-spacing:.01em;
+  }
+  .paper-date-quiz{margin:0 auto 14px}
 
    
   .top-dash{
@@ -632,7 +639,8 @@
     <div class="start-stack">
     <div class="top-dash">
 
-      <span class="lexile-banner" role="note">⭐ My Quantile Level: 610Q</span>
+      <span class="lexile-banner" role="note">⭐ My Quantile Level: 810Q</span>
+      <span class="paper-date" role="note">📅 Paper date: December 14, 2026</span>
       <form id="start-form">
         <div class="go-zone">
           <div class="go-checker" aria-hidden="true"></div>
@@ -658,6 +666,7 @@
   </section>
 
 <section id="view-quiz" class="hidden">
+    <span class="paper-date paper-date-quiz" role="note">📅 Paper date: December 14, 2026</span>
     <div id="quiz-body"></div>
 
     <div class="submit-zone">
@@ -686,7 +695,7 @@
     <div class="results-head">
       <span class="badge">Your Result</span>
       <h2 style="margin-top:12px">Great work, <span id="r-name">Amber</span>!</h2>
-      <span class="lexile-banner" role="note">⭐ My Quantile Level: 610Q</span>
+      <span class="lexile-banner" role="note">⭐ My Quantile Level: 810Q</span>
       <div class="stars" id="r-stars"></div>
       <div class="score-big"><span id="r-score">0</span><small> / 20</small></div>
       <div class="score-pct" id="r-pct">0%</div>
@@ -716,9 +725,9 @@
 
     <div class="results-actions">
       <div class="merged-tests">
-      <div class="growth-chart" role="img" aria-label="Bar chart showing Quantile growth, last 6 tests: 11/20/26 Daily Quiz 610Q (stayed the same), 11/21/26 Daily Quiz 610Q (stayed the same), 11/22/26 Daily Quiz 610Q (stayed the same), 11/23/26 Daily Quiz 610Q (stayed the same), 11/24/26 Daily Quiz 610Q (stayed the same), 11/25/26 Daily Quiz 610Q (stayed the same)">
+      <div class="growth-chart" role="img" aria-label="Bar chart showing Quantile growth, last 6 tests: 12/09/26 Daily Quiz 700Q (up 30Q), 12/10/26 Daily Quiz 720Q (up 20Q), 12/11/26 Daily Quiz 750Q (up 30Q), 12/12/26 Daily Quiz 780Q (up 30Q), 12/13/26 Daily Quiz 810Q (up 30Q, gold bar with a crown — your best ever), 12/14/26 Daily Quiz 810Q (stayed the same)">
         <h3 class="growth-title"><span class="gt-line">📈 My Math Growth</span><span class="gt-line gt-line-2">My Last 6 Tests</span></h3>
-        <div class="growth-celebration"><p class="celebration-label">🎉 Great job — look how far you've come!</p><p class="growth-note">Your Quantile is <strong>610Q</strong> — still your best ever! Keep going!</p></div>
+        <div class="growth-celebration"><p class="celebration-label">🎉 Great job — look how far you've come!</p><p class="growth-note">You grew from <strong>610Q to 810Q</strong> — that's <strong>+200Q</strong>! Keep going!</p></div>
         <p class="growth-sub">Each bar is one test you finished.</p>
         <div data-growth-chart></div>
       </div>
@@ -728,17 +737,17 @@
         <div class="history-table-wrap">
         <div class="history-grid" role="table" aria-label="My last 12 tests, newest first">
           <div class="hg-row hg-head" role="row"><span role="columnheader">Date</span><span role="columnheader">Type</span><span role="columnheader" class="c">Score</span><span role="columnheader" class="c">Quantile</span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/28/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">1/12</span><span class="c lex" role="cell">610Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/27/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">6/12</span><span class="c lex" role="cell">610Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/25/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">8/12</span><span class="c lex" role="cell">610Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/24/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">6/12</span><span class="c lex" role="cell">610Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/23/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">8/12</span><span class="c lex" role="cell">610Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/22/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">610Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/21/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">6/12</span><span class="c lex" role="cell">610Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/20/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">610Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row best" role="row"><span class="date" role="cell">11/19/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">9/12</span><span class="c lex up" role="cell"><span class="lex-line"><span class="crown" aria-hidden="true">👑</span>610Q</span><span class="delta">▲ +10Q</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/18/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">8/12</span><span class="c lex" role="cell">600Q<span class="delta">→ same</span></span></div>
-          <div class="hg-row" role="row"><span class="date" role="cell">11/18/26</span><span role="cell">Level Test</span><span class="c score" role="cell">27/38</span><span class="c lex" role="cell">600Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/14/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">5/12</span><span class="c lex" role="cell">810Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row best" role="row"><span class="date" role="cell">12/13/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">11/12</span><span class="c lex up" role="cell"><span class="lex-line"><span class="crown" aria-hidden="true">👑</span>810Q</span><span class="delta">▲ +30Q</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/12/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">11/12</span><span class="c lex up" role="cell">780Q<span class="delta">▲ +30Q</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/11/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">11/12</span><span class="c lex up" role="cell">750Q<span class="delta">▲ +30Q</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/10/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">10/12</span><span class="c lex up" role="cell">720Q<span class="delta">▲ +20Q</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/09/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">11/12</span><span class="c lex up" role="cell">700Q<span class="delta">▲ +30Q</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/08/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">10/12</span><span class="c lex up" role="cell">670Q<span class="delta">▲ +20Q</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/07/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">10/12</span><span class="c lex up" role="cell">650Q<span class="delta">▲ +20Q</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/06/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">10/12</span><span class="c lex up" role="cell">630Q<span class="delta">▲ +20Q</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/05/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">610Q<span class="delta">→ same</span></span></div>
+          <div class="hg-row" role="row"><span class="date" role="cell">12/04/26</span><span role="cell">Daily Quiz</span><span class="c score" role="cell">7/12</span><span class="c lex" role="cell">610Q<span class="delta">→ same</span></span></div>
           
         </div>
         </div>
@@ -766,31 +775,22 @@
 <script>
 
 "use strict";
-/* PRODUCTION math review paper #1 (built 2026-11-28, staged -- not yet
-   launched): Amber Grade 4 math review, 20 questions, 40 minutes.
-   Composition (parent-set from the cleaned standards rotation ledger):
-   weakest 5 points x2 (4.MD.1, 4.MD.4, 4.NBT.6, 4.NF.6, 4.OA.3) + fill
-   4.NBT.2 x4, 4.OA.1 x3, 4.G.1 x3; written questions exactly Q17-Q20,
-   all inside the weakest 5 (Q17 4.NBT.6, Q18 4.MD.1, Q19 4.OA.3,
-   Q20 4.MD.4; each of those points also has 1 MC question, 4.NF.6 has
-   2 MC). Same shell as r4d2 (start page = Quantile banner + Ready Set
-   Go only; quiz view; bottom Timer/Done bar; results page) with the
-   reading mechanisms removed: no passages, no evidence choice, no
-   Words Look Up. Written answers are graded by GRADE_KEYS -- both key
-   points required -- exactly as the math daily papers.
-   Transport: the SAME confirmed-send mechanism as r4d2 (POST {ok,id}
-   + verify read-back; unconfirmed -> waiting page, retry every 3s and
-   on 'online'; the pending payload is stored in the draft at send
-   time and resumed after a reopen).
-   Scoring rule (Ellis, 2026-11-27, carried from the reading reviews):
-   the review IS scored and the score shows on the results page, but
-   the result does NOT enter the knowledge records, does NOT feed the
-   "last 5" mastery sequence, does NOT change the Quantile level and
-   does NOT punch -- only regular papers do those. The submission log
-   carries the REVIEW marker (quiz identity "review-amber-math-1" + a
-   "Review: yes" line) and is filed to Amber's math folder; the
-   watcher reports the score only. */
-var QUIZ_ID = "review-amber-math-1";
+/* PRODUCTION math review paper #2 (built 2026-12-14): Amber Grade 4
+   math review, 20 questions (16 MC + 4 written Q17-Q20), 40 minutes,
+   identity review-amber-math-2, paper date December 14, 2026.
+   Composition (Gate A derivation from grade-4-math-standards-rotation.md,
+   counts through 2026-12-14; rank correct/given asc, ties more given
+   first, then table order): weakest 5 x2 (4.MD.4 1/27, 4.MD.1 10/28,
+   4.OA.1 3/8, 4.NBT.6 11/29, 4.OA.3 10/26) + fill 4.MD.3 x4,
+   4.G.1 x3, 4.NBT.2 x3; written Q17 4.NBT.6, Q18 4.MD.1, Q19 4.OA.3,
+   Q20 4.MD.4 (each also 1 MC; 4.OA.1 has 2 MC). Level ~810Q.
+   Written grading: loosened engine (Ellis, 2026-12-12) -- word-level
+   stemmed matching + spelling tolerance + numeric equivalence
+   (1,437 = 1437, 4 1/2 = 4.5); both key points required.
+   Scoring rule: scored and shown, but does NOT enter knowledge
+   records, Quantile, or punches; log carries "Review: yes" and is
+   filed to Amber's math folder; the watcher reports the score only. */
+var QUIZ_ID = "review-amber-math-2";
 var STUDENT = "Amber";
 var TOTAL_Q = 20;
 
@@ -798,8 +798,8 @@ var qs = new URLSearchParams(location.search);
 var TEST_MODE = qs.get("test") === "1";
 var TOTAL = qs.get("testSeconds") ? parseInt(qs.get("testSeconds"), 10) : 2400; // 40 minutes
 
-var SECTIONS = [{"id": 1, "tag": "Review", "tagClass": "tag-1", "title": "20 Math Questions", "subtitle": "Grade 4 Math Review · 20 questions · solve each problem and check your work", "texts": [], "questions": [{"n": 1, "std": "4.NBT.2", "type": "mc", "section": 1, "text": "What is 47,382 in expanded form?", "options": ["40,000 + 700 + 300 + 80 + 2", "40,000 + 7,000 + 300 + 80 + 2", "4,000 + 7,000 + 300 + 80 + 2", "40,000 + 7,000 + 300 + 20 + 8"], "correct": 1, "why": "47,382 has 4 ten thousands, 7 thousands, 3 hundreds, 8 tens, and 2 ones."}, {"n": 2, "std": "4.OA.1", "type": "mc", "section": 1, "text": "A red ribbon is 6 cm long. A blue ribbon is 4 times as long as the red ribbon. How long is the blue ribbon?", "options": ["24 cm", "10 cm", "18 cm", "30 cm"], "correct": 0, "why": "4 times as long means multiply: 6 × 4 = 24 cm."}, {"n": 3, "std": "4.NBT.2", "type": "mc", "section": 1, "text": "Which number is greater than 58,409?", "options": ["58,904", "58,049", "57,999", "58,390"], "correct": 0, "why": "58,904 has 9 hundreds, more than the 4 hundreds in 58,409. The others are all smaller."}, {"n": 4, "std": "4.G.1", "type": "mc", "section": 1, "text": "How many right angles does a rectangle have?", "options": ["2 right angles", "3 right angles", "4 right angles", "0 right angles"], "correct": 2, "why": "Every corner of a rectangle is a right angle, and a rectangle has 4 corners."}, {"n": 5, "std": "4.NF.6", "type": "mc", "section": 1, "text": "Which decimal is the same as 45/100?", "options": ["0.54", "4.50", "0.45", "0.405"], "correct": 2, "why": "45/100 means 45 hundredths, which is written 0.45."}, {"n": 6, "std": "4.MD.1", "type": "mc", "section": 1, "text": "A rope is 4 meters long. How many centimeters long is the rope?", "options": ["40 centimeters", "400 centimeters", "4,000 centimeters", "4000 centimeters"], "correct": 1, "why": "1 meter = 100 centimeters, so 4 meters = 4 × 100 = 400 centimeters."}, {"n": 7, "std": "4.NBT.6", "type": "mc", "section": 1, "text": "What is 4,816 ÷ 4?", "options": ["1,240", "1,024", "1,402", "1,204"], "correct": 3, "why": "4,816 ÷ 4 = 1,204. Check: 1,204 × 4 = 4,816."}, {"n": 8, "std": "4.OA.1", "type": "mc", "section": 1, "text": "Tom has 5 times as many marbles as Ben. Ben has 7 marbles. How many marbles does Tom have?", "options": ["12 marbles", "30 marbles", "40 marbles", "35 marbles"], "correct": 3, "why": "5 times as many as 7 means multiply: 5 × 7 = 35 marbles."}, {"n": 9, "std": "4.NBT.2", "type": "mc", "section": 1, "text": "How do you write 12,340 in words?", "options": ["twelve thousand, three hundred forty", "twelve thousand, three hundred fourteen", "twelve thousand, four hundred thirty", "twenty-one thousand, three hundred forty"], "correct": 0, "why": "12,340 is twelve thousand, and the last part 340 is three hundred forty."}, {"n": 10, "std": "4.MD.4", "type": "mc", "section": 1, "text": "Mia put her pencil lengths on a line plot. 3 pencils are 4 inches long, 5 pencils are 5 inches long, and 2 pencils are 6 inches long. How many pencils did Mia measure in all?", "options": ["8 pencils", "11 pencils", "9 pencils", "10 pencils"], "correct": 3, "why": "Add all the pencils on the line plot: 3 + 5 + 2 = 10 pencils."}, {"n": 11, "std": "4.OA.3", "type": "mc", "section": 1, "text": "Sam had 24 stickers. He bought 3 packs with 6 stickers in each pack. Then he gave 5 stickers to his friend. How many stickers does Sam have now?", "options": ["42 stickers", "35 stickers", "37 stickers", "47 stickers"], "correct": 2, "why": "3 × 6 = 18 new stickers. 24 + 18 = 42, and 42 − 5 = 37 stickers."}, {"n": 12, "std": "4.NF.6", "type": "mc", "section": 1, "text": "What is 0.8 written as a fraction?", "options": ["8/100", "1/8", "8/10", "8/1000"], "correct": 2, "why": "0.8 means 8 tenths, which is written 8/10."}, {"n": 13, "std": "4.G.1", "type": "mc", "section": 1, "text": "Which sentence tells the truth about a ray?", "options": ["It has two endpoints and stops at both ends.", "It has one endpoint and goes on forever.", "It has no endpoints and goes on forever.", "It has one endpoint and stops at that end."], "correct": 1, "why": "A ray starts at one endpoint and goes on forever in one direction."}, {"n": 14, "std": "4.NBT.2", "type": "mc", "section": 1, "text": "In the number 639,472, what is the value of the digit 3?", "options": ["3,000", "300,000", "30", "30,000"], "correct": 3, "why": "The digit 3 is in the ten thousands place, so its value is 30,000."}, {"n": 15, "std": "4.OA.1", "type": "mc", "section": 1, "text": "Which sentence means the same as 8 × 4 = 32?", "options": ["8 is 4 times as many as 32", "4 is 8 times as many as 32", "32 is 8 times as many as 8", "32 is 4 times as many as 8"], "correct": 3, "why": "8 × 4 = 32 means 32 is 4 times as many as 8 (and also 8 times as many as 4)."}, {"n": 16, "std": "4.G.1", "type": "mc", "section": 1, "text": "Two lines that never meet and stay the same distance apart are called what?", "options": ["crossing lines", "meeting lines", "parallel lines", "curved lines"], "correct": 2, "why": "Parallel lines never meet and stay the same distance apart."}, {"n": 17, "std": "4.NBT.6", "type": "written", "section": 1, "text": "There are 746 apples. Each box holds 6 apples. How many full boxes are there, and how many apples are left over? Show your work and write the answer.", "sample": "746 ÷ 6 = 124 remainder 2. There are 124 full boxes, and 2 apples are left over."}, {"n": 18, "std": "4.MD.1", "type": "written", "section": 1, "text": "A big jug holds 3 liters of water. How many milliliters of water does the jug hold? Write your answer and tell how you know.", "sample": "1 liter is 1000 milliliters. 3 × 1000 = 3000, so the jug holds 3000 milliliters."}, {"n": 19, "std": "4.OA.3", "type": "written", "section": 1, "text": "Nina bought 4 packs of pencils with 8 pencils in each pack. Then she gave 7 pencils to her brother. How many pencils does Nina have now? Show your work and write the answer.", "sample": "4 × 8 = 32 pencils at first. 32 − 7 = 25, so Nina has 25 pencils now."}, {"n": 20, "std": "4.MD.4", "type": "written", "section": 1, "text": "A line plot shows the heights of some plants. 2 plants are 3 inches tall, 4 plants are 4 inches tall, and 3 plants are 5 inches tall. How many plants are 4 inches or taller? How many plants are there in all? Write both answers and tell how you know.", "sample": "4 + 3 = 7 plants are 4 inches or taller. 2 + 4 + 3 = 9, so there are 9 plants in all."}]}];
-var GRADE_KEYS = {"17": [{"found": "124 full boxes", "missing": "124 full boxes — 746 ÷ 6 = 124, so 124 boxes are filled", "alt": [["124", "full boxes"], ["124 full"], ["124 boxes"]]}, {"found": "2 apples are left over", "missing": "2 apples left over — 746 ÷ 6 has remainder 2", "alt": [["2", "left over"], ["remainder 2"], ["2 apples"]]}], "18": [{"found": "3000 milliliters", "missing": "3000 milliliters — that is the size in milliliters", "alt": [["3000 milliliters"], ["3000 ml"]]}, {"found": "1 liter is 1000 milliliters, so multiply by 1000", "missing": "how you know — 1 liter is 1000 milliliters, so 3 liters is 3 × 1000", "alt": [["1 liter", "1000"], ["multiply", "1000"], ["times 1000"]]}], "19": [{"found": "4 × 8 = 32 pencils at first", "missing": "the first step — 4 packs × 8 pencils = 32 pencils at first", "alt": [["4", "8", "32"], ["32 pencils"]]}, {"found": "32 − 7 = 25 pencils now", "missing": "the last step — 32 − 7 = 25 pencils now", "alt": [["32", "7", "25"], ["25 pencils"]]}], "20": [{"found": "7 plants are 4 inches or taller", "missing": "7 plants are 4 inches or taller — 4 plants at 4 inches plus 3 plants at 5 inches", "alt": [["7", "taller"], ["7 plants"]]}, {"found": "9 plants in all", "missing": "9 plants in all — 2 + 4 + 3 = 9", "alt": [["9", "in all"], ["9 plants"], ["total", "9"]]}]};
+var SECTIONS = [{"id": 1, "tag": "Review", "tagClass": "tag-1", "title": "20 Math Questions", "subtitle": "Grade 4 Math Review · 20 questions · solve each problem and check your work", "texts": [], "questions": [{"n": 1, "std": "4.NBT.2", "type": "mc", "section": 1, "text": "What is 305,618 in expanded form?", "options": ["300,000 + 5,000 + 600 + 10 + 8", "300,000 + 50,000 + 600 + 10 + 8", "30,000 + 5,000 + 600 + 100 + 8", "300,000 + 5,000 + 60 + 10 + 80"], "correct": 0, "why": "305,618 has 3 hundred thousands, 5 thousands, 6 hundreds, 1 ten, and 8 ones."}, {"n": 2, "std": "4.OA.1", "type": "mc", "section": 1, "text": "Which sentence means the same as 9 × 6 = 54?", "options": ["9 is 6 times as many as 54", "54 is 9 times as many as 6", "6 is 9 times as many as 54", "54 is 9 times as many as 9"], "correct": 1, "why": "9 × 6 = 54 means 54 is 9 times as many as 6."}, {"n": 3, "std": "4.MD.3", "type": "mc", "section": 1, "text": "A rectangular garden is 14 meters long and 9 meters wide. What is the area of the garden?", "options": ["126 square meters", "112 square meters", "46 square meters", "124 square meters"], "correct": 0, "why": "Area = length × width = 14 × 9 = 126 square meters."}, {"n": 4, "std": "4.G.1", "type": "mc", "section": 1, "text": "An angle that is wider than a right angle is called what?", "options": ["an acute angle", "a right angle", "an obtuse angle", "a straight line"], "correct": 2, "why": "An obtuse angle is wider than a right angle. An acute angle is narrower."}, {"n": 5, "std": "4.MD.1", "type": "mc", "section": 1, "text": "A bag of rice weighs 7 kilograms. How many grams does the bag weigh?", "options": ["700 grams", "7,000 grams", "70,000 grams", "7 grams"], "correct": 1, "why": "1 kilogram = 1,000 grams, so 7 kilograms = 7 × 1,000 = 7,000 grams."}, {"n": 6, "std": "4.NBT.2", "type": "mc", "section": 1, "text": "Which number is less than 720,385?", "options": ["720,853", "702,385", "720,538", "721,385"], "correct": 1, "why": "702,385 has 0 ten thousands, fewer than the 2 ten thousands in 720,385. The others are greater."}, {"n": 7, "std": "4.MD.4", "type": "mc", "section": 1, "text": "A line plot shows the lengths of some ribbons in inches. 3 ribbons are 1/2 inch long, 5 ribbons are 1 inch long, and 2 ribbons are 1 1/2 inches long. How many ribbons are 1 inch or longer?", "options": ["5 ribbons", "7 ribbons", "8 ribbons", "10 ribbons"], "correct": 1, "why": "The ribbons that are 1 inch or longer are 5 + 2 = 7 ribbons."}, {"n": 8, "std": "4.OA.1", "type": "mc", "section": 1, "text": "Which sentence means the same as 48 = 6 × 8?", "options": ["48 is 6 times as many as 8", "6 is 8 times as many as 48", "8 is 6 times as many as 48", "48 is 6 times as many as 6"], "correct": 0, "why": "48 = 6 × 8 means 48 is 6 times as many as 8."}, {"n": 9, "std": "4.MD.3", "type": "mc", "section": 1, "text": "A rectangle has a perimeter of 46 centimeters. Its length is 15 centimeters. What is its width?", "options": ["8 centimeters", "16 centimeters", "23 centimeters", "7 centimeters"], "correct": 0, "why": "Two lengths make 15 + 15 = 30. 46 − 30 = 16 is left for two widths, so one width is 16 ÷ 2 = 8 centimeters."}, {"n": 10, "std": "4.NBT.6", "type": "mc", "section": 1, "text": "What is 5,372 ÷ 8?", "options": ["671 remainder 4", "670 remainder 4", "671 remainder 6", "672 remainder 4"], "correct": 0, "why": "8 × 671 = 5,368, and 5,372 − 5,368 = 4, so 5,372 ÷ 8 = 671 remainder 4."}, {"n": 11, "std": "4.OA.3", "type": "mc", "section": 1, "text": "Mia had $85. She bought 4 books that cost $13 each. Then she earned $20 helping a neighbor. How much money does Mia have now?", "options": ["$53", "$33", "$73", "$52"], "correct": 0, "why": "4 × $13 = $52 spent. $85 − $52 = $33, and $33 + $20 = $53."}, {"n": 12, "std": "4.G.1", "type": "mc", "section": 1, "text": "A part of a line with two endpoints is called what?", "options": ["a ray", "a line segment", "a straight angle", "a parallel line"], "correct": 1, "why": "A line segment is part of a line and has two endpoints. A ray has one endpoint."}, {"n": 13, "std": "4.MD.3", "type": "mc", "section": 1, "text": "A rectangle has an area of 96 square centimeters. Its width is 8 centimeters. What is its length?", "options": ["12 cm", "14 cm", "11 cm", "13 cm"], "correct": 0, "why": "Area = length × width, so length = 96 ÷ 8 = 12 cm."}, {"n": 14, "std": "4.NBT.2", "type": "mc", "section": 1, "text": "How do you write 408,205 in words?", "options": ["four hundred eight thousand, two hundred five", "four hundred eighty thousand, two hundred five", "four hundred eight thousand, two hundred fifty", "forty-eight thousand, two hundred five"], "correct": 0, "why": "408,205 is 408 thousands and 205 ones: four hundred eight thousand, two hundred five."}, {"n": 15, "std": "4.MD.3", "type": "mc", "section": 1, "text": "A rectangular yard is 18 meters long and 11 meters wide. How many meters of fence go all the way around the yard?", "options": ["58 meters", "29 meters", "198 meters", "56 meters"], "correct": 0, "why": "All the way around is the perimeter: 18 + 11 + 18 + 11 = 58 meters."}, {"n": 16, "std": "4.G.1", "type": "mc", "section": 1, "text": "At 3 o'clock, the hands of a clock make what kind of angle?", "options": ["an acute angle", "a right angle", "an obtuse angle", "a flat angle"], "correct": 1, "why": "At 3 o'clock the clock hands form a square corner, which is a right angle."}, {"n": 17, "std": "4.NBT.6", "type": "written", "section": 1, "text": "A factory packs 8,625 bottles into crates. Each crate holds 6 bottles. How many full crates are there, and how many bottles are left over? Show your work and write the answer.", "sample": "8,625 ÷ 6 = 1,437 remainder 3. There are 1,437 full crates, and 3 bottles are left over."}, {"n": 18, "std": "4.MD.1", "type": "written", "section": 1, "text": "A ribbon is 2 meters 35 centimeters long. How many centimeters long is the ribbon in all? Write your answer and tell how you know.", "sample": "1 meter is 100 centimeters, so 2 meters is 200 centimeters. 200 + 35 = 235, so the ribbon is 235 centimeters long in all."}, {"n": 19, "std": "4.OA.3", "type": "written", "section": 1, "text": "Leo had 150 trading cards. He bought 5 packs with 12 cards in each pack. Then he gave 18 cards to his sister. How many cards does Leo have now? Show your work and write the answer.", "sample": "5 × 12 = 60 new cards. 150 + 60 = 210, and 210 − 18 = 192, so Leo has 192 cards now."}, {"n": 20, "std": "4.MD.4", "type": "written", "section": 1, "text": "A line plot shows the lengths of some pencils in inches. 4 pencils are 3 1/2 inches long, 6 pencils are 4 inches long, and 5 pencils are 4 1/2 inches long. How many pencils are longer than 4 inches? How many pencils are there in all? Write both answers and tell how you know.", "sample": "5 pencils are 4 1/2 inches, so 5 pencils are longer than 4 inches. 4 + 6 + 5 = 15, so there are 15 pencils in all."}]}];
+var GRADE_KEYS = {"17": [{"found": "1,437 full crates", "missing": "1,437 full crates — 8,625 ÷ 6 = 1,437, so 1,437 crates are filled", "alt": [["1437", "full"], ["1437", "crates"], ["1437"]]}, {"found": "3 bottles are left over", "missing": "3 bottles left over — 8,625 ÷ 6 has remainder 3", "alt": [["3", "left"], ["remainder", "3"], ["3", "bottles"], ["left over", "3"]]}], "18": [{"found": "235 centimeters in all", "missing": "235 centimeters in all — that is the whole length in centimeters", "alt": [["235", "centimeters"], ["235", "cm"], ["235"]]}, {"found": "2 meters is 200 centimeters, then add 35", "missing": "how you know — 1 meter is 100 centimeters, so 2 meters is 200 centimeters, and 200 + 35 = 235", "alt": [["200", "35"], ["2", "100"], ["meters", "100"], ["100", "centimeters"]]}], "19": [{"found": "5 × 12 = 60 new cards, 150 + 60 = 210", "missing": "the first steps — 5 packs × 12 cards = 60 new cards, so 150 + 60 = 210", "alt": [["5", "12", "60"], ["150", "60", "210"], ["210"], ["60", "cards"]]}, {"found": "210 − 18 = 192 cards now", "missing": "the last step — 210 − 18 = 192 cards now", "alt": [["192", "cards"], ["192"], ["210", "18", "192"]]}], "20": [{"found": "5 pencils are longer than 4 inches", "missing": "5 pencils are longer than 4 inches — the 5 pencils at 4 1/2 inches", "alt": [["5", "longer"], ["five", "longer"], ["5", "more than 4"]]}, {"found": "15 pencils in all", "missing": "15 pencils in all — 4 + 6 + 5 = 15", "alt": [["15", "all"], ["15", "total"], ["15", "pencils"], ["fifteen"]]}]};
 var WL_DICT = {};
 
 var ALL_MC = [], ALL_WRITTEN = [];
@@ -808,7 +808,7 @@ SECTIONS.forEach(function(s){ s.questions.forEach(function(q){
 }); });
 var LETTERS = ["A","B","C","D"];
 
-var LS_KEY = "reviewAmberMath1.v1" + (TEST_MODE ? ":TEST" : "");
+var LS_KEY = "reviewAmberMath2.v1" + (TEST_MODE ? ":TEST" : "");
 var S = { started:false, startedAt:0, answers:{}, evidence:{}, written:{}, taps:[],
           submitted:false, auto:false, elapsed:0, pendingId:null, sentAt:null, pendingPayload:null, result:null };
 try { var raw = localStorage.getItem(LS_KEY); if(raw){ var p = JSON.parse(raw); if(p && typeof p === "object") S = Object.assign(S, p); } } catch(e) {}
@@ -1105,37 +1105,93 @@ function mcCorrect(q){ return answers[q.n] === q.correct; }
 function normalizeAnswer(str){
     return String(str == null ? "" : str)
       .toLowerCase()
-      .replace(/[’‘]/g, "'")
+      .replace(/[\u2019\u2018]/g, "'")
       .replace(/'/g, "")
       .replace(/[^a-z0-9\s]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
-function altMatches(norm, alt){
-    for(var i = 0; i < alt.length; i++){
-      if(norm.indexOf(normalizeAnswer(alt[i])) === -1) return false;
+function tokenizeAnswer(str){
+    var s = String(str == null ? "" : str).toLowerCase().replace(/[\u2019\u2018]/g, "'");
+    var toks = [];
+    var re = /(\d[\d,]*)\s+(\d+)\/(\d+)|(\d[\d,]*)\/(\d+)|(\d[\d,]*(?:\.\d+)?)|([a-z]+(?:'[a-z]+)?)/g;
+    var m;
+    while((m = re.exec(s)) !== null){
+      if(m[1] !== undefined) toks.push({ num: parseFloat(m[1].replace(/,/g, "")) + (+m[2]) / (+m[3]) });
+      else if(m[4] !== undefined) toks.push({ num: parseFloat(m[4].replace(/,/g, "")) / (+m[5]) });
+      else if(m[6] !== undefined) toks.push({ num: parseFloat(m[6].replace(/,/g, "")) });
+      else if(m[7]) toks.push({ word: m[7].replace(/'/g, "") });
     }
-    return true;
+    return toks;
   }
-function pointFound(norm, alternatives){
+function stemWord(w){
+    if(w.length <= 3) return w;
+    var s = w;
+    if(/ies$/.test(s) && s.length > 4) s = s.slice(0, -3) + "y";
+    else if(/ied$/.test(s) && s.length > 4) s = s.slice(0, -3) + "y";
+    else if(/ing$/.test(s) && s.length > 5) s = s.slice(0, -3);
+    else if(/est$/.test(s) && s.length > 6) s = s.slice(0, -3);
+    else if(/ed$/.test(s) && s.length > 4) s = s.slice(0, -2);
+    else if(/es$/.test(s) && s.length > 4) s = s.slice(0, -2);
+    else if(/er$/.test(s) && s.length > 5) s = s.slice(0, -2);
+    else if(/ly$/.test(s) && s.length > 5) s = s.slice(0, -2);
+    else if(/s$/.test(s) && s.length > 3) s = s.slice(0, -1);
+    if(/(.)\1$/.test(s) && s.length > 3 && "aeiou".indexOf(s[s.length - 1]) === -1) s = s.slice(0, -1);
+    if(/e$/.test(s) && s.length > 4) s = s.slice(0, -1);
+    return s;
+  }
+function editDist(a, b){
+    var dp = [], i, j;
+    for(i = 0; i <= a.length; i++) dp.push([i]);
+    for(j = 0; j <= b.length; j++) dp[0][j] = j;
+    for(i = 1; i <= a.length; i++) for(j = 1; j <= b.length; j++){
+      dp[i][j] = Math.min(dp[i-1][j] + 1, dp[i][j-1] + 1,
+                          dp[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    }
+    return dp[a.length][b.length];
+  }
+function wordMatches(altWord, ansWord){
+    var sa = stemWord(altWord), sb = stemWord(ansWord);
+    if(sa === sb) return true;
+    if(altWord.length >= 4 && altWord[0] === ansWord[0]){
+      return editDist(sa, sb) <= (altWord.length >= 7 ? 2 : 1);
+    }
+    return false;
+  }
+function tokenMatches(altTok, ansToks){
+    for(var i = 0; i < ansToks.length; i++){
+      var t = ansToks[i];
+      if(altTok.num !== undefined && t.num !== undefined &&
+         Math.abs(altTok.num - t.num) < 1e-9) return true;
+      if(altTok.word && t.word && wordMatches(altTok.word, t.word)) return true;
+    }
+    return false;
+  }
+function pointFound(rawText, alternatives){
+    var ansToks = tokenizeAnswer(rawText);
     for(var i = 0; i < alternatives.length; i++){
-      if(altMatches(norm, alternatives[i])) return true;
+      var group = alternatives[i], ok = true;
+      for(var j = 0; j < group.length && ok; j++){
+        var altToks = tokenizeAnswer(group[j]);
+        for(var k = 0; k < altToks.length && ok; k++){
+          if(!tokenMatches(altToks[k], ansToks)) ok = false;
+        }
+      }
+      if(ok) return true;
     }
     return false;
   }
 function gradeWrittenAnswer(qn, rawText){
     var keys = GRADE_KEYS[qn];
-    var norm = normalizeAnswer(rawText);
-    var words = norm ? norm.split(" ").length : 0;
-    var points = keys.map(function(k){ return pointFound(norm, k.alt); });
+    var words = tokenizeAnswer(rawText).length;
+    var points = keys.map(function(k){ return pointFound(rawText, k.alt); });
     var earned = words >= 3 && points.length === 2 && points[0] && points[1];
     return { earned: earned, points: points };
   }
 function gradeWrittenParts(qn){
     var keys = GRADE_KEYS[qn] || [];
     var points = keys.map(function(k, i){
-      var norm = normalizeAnswer(getWrittenPart(qn, i) || "");
-      return pointFound(norm, k.alt);
+      return pointFound(getWrittenPart(qn, i) || "", k.alt);
     });
     var earned = points.length === 2 && points[0] && points[1];
     return { earned: earned, points: points };
@@ -1428,12 +1484,12 @@ $("warn-submit").addEventListener("click", function(){ $("warn-modal").classList
 $("again-btn").addEventListener("click", function(){ show("view-start"); });
 
 var GROWTH = [
-    { date:"11/20/26", type:"Daily Quiz", lexile:610, delta:"same", same:true, kind:"same" },
-    { date:"11/21/26", type:"Daily Quiz", lexile:610, delta:"same", same:true, kind:"same" },
-    { date:"11/22/26", type:"Daily Quiz", lexile:610, delta:"same", same:true, kind:"same" },
-    { date:"11/23/26", type:"Daily Quiz", lexile:610, delta:"same", same:true, kind:"same" },
-    { date:"11/24/26", type:"Daily Quiz", lexile:610, delta:"same", same:true, kind:"same" },
-    { date:"11/25/26", type:"Daily Quiz", lexile:610, delta:"same", same:true, kind:"same" }
+    { date:"12/09/26", type:"Daily Quiz", lexile:700, delta:"+30Q", same:false, kind:"up" },
+    { date:"12/10/26", type:"Daily Quiz", lexile:720, delta:"+20Q", same:false, kind:"up" },
+    { date:"12/11/26", type:"Daily Quiz", lexile:750, delta:"+30Q", same:false, kind:"up" },
+    { date:"12/12/26", type:"Daily Quiz", lexile:780, delta:"+30Q", same:false, kind:"up" },
+    { date:"12/13/26", type:"Daily Quiz", lexile:810, delta:"+30Q", same:false, kind:"best" },
+    { date:"12/14/26", type:"Daily Quiz", lexile:810, delta:"same", same:true, kind:"same" }
   ];
 function renderGrowthCharts(){
     var PLOT_L = 56, PLOT_R = 554, BASE = 260, TOP = 30, MAXL = 1270;
