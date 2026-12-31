@@ -97,6 +97,7 @@ function nextPaper(){
 }
 var phase = 0, items = [], paper = null, startTime = 0, submitted = false;
 function fmt(s){ var m=Math.floor(s/60), r=s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+function stars(total){ var pct = total/20*100; return pct>=90?5:pct>=75?4:pct>=50?3:pct>=25?2:1; }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
@@ -104,7 +105,7 @@ function renderStart(){
   var recs = getRecs(), today = laToday(), done = 0, html = "";
   PACK.forEach(function(p, i){
     var n = i + 1, cls = "", right = "";
-    if (recs[n]){ done++; cls = "done"; right = "✓ Done " + recs[n].date + " · " + recs[n].total + " / 20"; }
+    if (recs[n]){ done++; cls = "done"; right = "✓ Done " + recs[n].date + " · " + recs[n].total + " / 20 · ⭐️ " + stars(recs[n].total) + "/5"; }
     else if (p.date > today){ right = "🔒 " + p.label; }
     else { cls = "next"; right = "▶ Next"; }
     html += '<div class="portion-row ' + cls + '"><span>Paper ' + n + ' · ' + p.label + ' · ' + p.date + '</span><span>' + right + '</span></div>';
@@ -220,7 +221,7 @@ function doSubmit(auto){
   document.getElementById('paperwrap').classList.add('hidden');
   document.getElementById('bottombar').classList.add('hidden');
   var res = document.getElementById('results');
-  var html = '<p class="score">' + (TEST_MODE ? "TEST · " : "") + "Score: " + built.total + " / 20</p>";
+  var html = '<p class="score">' + (TEST_MODE ? "TEST · " : "") + "Score: " + built.total + " / 20 · ⭐️ " + stars(built.total) + "/5</p>";
   html += '<p id="saveLine">Saving your answers… 正在存檔…</p><ol>';
   built.review.forEach(function(r){
     html += "<li><b>" + esc(r.word) + "</b> — " + esc(r.clue) + " · " +
