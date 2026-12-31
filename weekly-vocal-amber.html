@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ms. Tuesday Weekly Vocal Study — Amber</title>
+<style>
+ body{font-family:Georgia,'Times New Roman',serif;background:#fdf3f8;color:#222;margin:0;padding:24px 24px 110px}
+ .wrap{max-width:760px;margin:0 auto}
+ h1{font-size:26px;margin-bottom:4px;color:#c2187a}
+ .sub{color:#555;margin-bottom:18px;font-size:16px;line-height:1.5}
+ .card{background:#fff;border:2px solid #f2c4dc;border-radius:14px;padding:20px;margin-bottom:16px}
+ .portion-row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1.5px solid #f2c4dc;border-radius:10px;margin:8px 0;font-size:17px;background:#fff}
+ .portion-row.done{background:#f2fbf2;border-color:#9ccc9c}
+ .portion-row.next{border-color:#ff8c1a;background:#fffaf0;font-weight:bold}
+ .bigbtn{display:block;margin:24px auto;font-size:20px;padding:14px 30px;background:#c2187a;color:#fff;border:none;border-radius:10px;cursor:pointer;font-weight:bold}
+ .bigbtn:disabled{opacity:.45;cursor:default}
+ .hidden{display:none}
+ .q{background:#fff;border:1px solid #f2c4dc;border-radius:10px;padding:16px 20px;margin:14px 0}
+ .passage{font-size:19px;line-height:1.55;margin:6px 0 10px}
+ .stem{font-size:18px;font-weight:bold;margin:8px 0}
+ .opt{display:block;font-size:18px;padding:7px 10px;margin:4px 0;border-radius:6px;cursor:pointer}
+ .opt:hover{background:#f6efe2}
+ .opt input{margin-right:10px;transform:scale(1.2)}
+ .idk{color:#555;font-style:italic}
+ .bottombar{position:fixed;left:0;right:0;bottom:0;background:#7b1e5e;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center;align-items:center;font-size:17px;z-index:999;box-shadow:0 -2px 8px rgba(0,0,0,.25)}
+ .bottombar b{font-variant-numeric:tabular-nums}
+ #results{background:#fff;border:2px solid #f2c4dc;border-radius:12px;padding:20px 24px;margin-top:24px}
+ #results li{font-size:17px;margin:5px 0;line-height:1.45}
+ .good{color:#1e7d32;font-weight:bold}.bad{color:#c0392b;font-weight:bold}
+ .score{font-size:22px;font-weight:bold}
+</style></head><body>
+<div class="wrap">
+ <h1>Ms. Tuesday Weekly Vocal Study</h1>
+ <div class="sub">Student 學生: Amber · 每週生字練習<br>
+ 20 words, one paper a day. You have 25 minutes. When the time is up, the paper is handed in by itself.<br>
+ 每天一份，20 個生字，25 分鐘。時間到了，卷子會自動交卷。</div>
+
+ <section id="startPage">
+  <div class="card">
+   <p id="packProgress" style="font-size:18px;font-weight:bold;margin:0 0 10px"></p>
+   <div id="portionList"></div>
+   <p id="packNote" style="font-size:17px;line-height:1.5"></p>
+   <button class="bigbtn" id="startBtn" type="button">Ready, set, go! 預備，開始！</button>
+  </div>
+ </section>
+
+ <section id="paperwrap" class="hidden">
+  <h2 id="paperTitle" style="font-size:22px"></h2>
+  <div id="paper"></div>
+  <button class="bigbtn" id="submitBtn" type="button">Submit 交卷</button>
+ </section>
+
+ <section id="results" class="hidden"></section>
+</div>
+<div class="bottombar hidden" id="bottombar">
+ <span>⏱ Time left 剩餘時間: <b id="timeLeft">25:00</b> <span id="timeUpMsg"></span></span>
+ <span>Questions 題目: <b id="progCur">0 / 20</b></span>
+</div>
+<script type="application/json" id="packData">[{"n": 1, "date": "2026-12-31", "label": "Thursday", "quizId": "amber-vocal-practice-20261231-p1", "items": [{"clue": "to help her lift the heavy gate into place", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["borrow", "build", "assist", "hide"], "passage": "Mia stacked stone blocks beside the half-built wall and waved Leo over to ______ her: to help her lift the heavy gate into place. Together they pushed until it clicked, then cheered at their finished tower.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "assist"}, {"clue": "okay and fine", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["okay and fine", "very loud and bright", "broken into pieces", "ready to leave soon"], "passage": "When the rain stopped, Grandma smiled and said the picnic would be <b>alright</b>: okay and fine after all. We spread the blanket under the tree and shared warm corn and strawberries.", "sec": 1, "stem": "What does the word \"alright\" mean here?", "type": "meaning", "word": "alright"}, {"clue": "water covering land that is usually dry", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["storm", "river", "puddle", "flood"], "passage": "After three days of heavy rain, the low road near the marsh disappeared under a ______: water covering land that is usually dry. The clan cats moved their nests to higher rocks until the water went down.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "flood"}, {"clue": "fairly good, warm, and filling", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["too small to use at all", "fairly good and filling", "made only of shiny metal", "ready before sunrise today"], "passage": "Soup at the inn was not fancy, but it was <b>decent</b>: fairly good, warm, and filling after our long walk. Dad asked for a second bowl and thanked the cook with a smile.", "sec": 1, "stem": "What does the word \"decent\" mean here?", "type": "meaning", "word": "decent"}, {"clue": "the science of substances and how they change or combine", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["biology", "chemistry", "geography", "history"], "passage": "In the lab, Nora mixed blue liquid with clear powder and watched bubbles rise during ______: the science of substances and how they change or combine. Her teacher reminded everyone to wear safety glasses and write down each change.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "chemistry"}, {"clue": "for this reason", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["at the same time as before", "in a quiet and gentle way", "near the edge of the lake", "for this reason; therefore"], "passage": "Bridge planks were slippery, and <b>hence</b> — for this reason — we walked slowly in a single line. Nobody rushed, and everyone reached the tree house safely before dark.", "sec": 1, "stem": "What does the word \"hence\" mean here?", "type": "meaning", "word": "hence"}, {"clue": "a game played with sticks and a puck, often on ice", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["hockey", "tennis", "soccer", "baseball"], "passage": "On the frozen pond, Sam slid across the ice with a stick, chasing the puck in a game of ______: a game played with sticks and a puck, often on ice. His sister guarded the goal and blocked his first shot.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "hockey"}, {"clue": "to make it late getting to the village", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["to carry something heavy", "to paint a bright picture", "to make something late", "to open a locked door"], "passage": "A fallen tree blocked the path, so it would <b>delay</b> the wagon: to make it late getting to the village. The driver sent a bird message ahead so nobody would worry.", "sec": 1, "stem": "What does the word \"delay\" mean here?", "type": "meaning", "word": "delay"}, {"clue": "one part or feature of it", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["chapter", "corner", "aspect", "window"], "passage": "Maya liked every ______ of the dragon-training lesson: one part or feature of it, especially learning how to read a dragon's ears. She wrote that part in her notebook with a small drawing.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "aspect"}, {"clue": "a dishonest trick to get people's money", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["a dishonest trick to get money", "a friendly game for two players", "a tool for digging deep holes", "a song sung at bedtime"], "passage": "One poster promised free gems for one coin, but it was a <b>fraud</b>: a dishonest trick to get people's money. Coach Lee tore it down and told the team to check with a grown-up first.", "sec": 1, "stem": "What does the word \"fraud\" mean here?", "type": "meaning", "word": "fraud"}, {"clue": "they try to win races and jumping contests fairly", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["practice", "wander", "collect", "compete"], "passage": "At the clan games, young cats ______ against each other: they try to win races and jumping contests fairly. Bramble cheered for his friend even when she finished one step ahead of him.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "compete"}, {"clue": "relating to genes, the instructions passed from parents to children", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["learned from a school book", "passed from parents to children", "painted on a wooden sign", "found under a river stone"], "passage": "A puppy had her mother's curly ears because of a <b>genetic</b> trait: one relating to genes, the instructions passed from parents to children. Her brother had straight ears like their father.", "sec": 1, "stem": "What does the word \"genetic\" mean here?", "type": "meaning", "word": "genetic"}, {"clue": "farming, growing crops and raising animals for food", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["agriculture", "architecture", "adventure", "astronomy"], "passage": "In the valley village, families depended on ______: farming, growing crops and raising animals for food. Children helped water the bean rows while goats nibbled grass near the fence.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "agriculture"}, {"clue": "a test to find out which wing shape flew farther", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["a story told around a fire", "a box for keeping tools safe", "a test to find out something", "a path through tall pine trees"], "passage": "Leo did an <b>experiment</b> with two paper planes: a test to find out which wing shape flew farther. He threw each plane three times and measured every landing spot.", "sec": 1, "stem": "What does the word \"experiment\" mean here?", "type": "meaning", "word": "experiment"}, {"clue": "a narrow line where it had broken partly", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["shadow", "crack", "ribbon", "button"], "passage": "Across the clay pot ran a thin ______: a narrow line where it had broken partly. Ana filled it with gold-colored glue, and the pot held flowers again.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "crack"}, {"clue": "for all of us, in our place", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["beside a tall stone wall", "before the sun comes up", "between two quiet villages", "for someone, in their place"], "passage": "Our class captain thanked the librarian on <b>behalf</b> of everyone: for all of us, in our place. The librarian smiled and showed us the new reading corner.", "sec": 1, "stem": "What does the word \"behalf\" mean here?", "type": "meaning", "word": "behalf"}, {"clue": "slow change over a very long time as living things develop", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["weather", "memory", "journey", "evolution"], "passage": "Over millions of years, small sea animals slowly changed through ______: slow change over a very long time as living things develop. Fossils in the cliff showed shells that looked a little different in each layer.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "evolution"}, {"clue": "an illness caused by germs getting into the body", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["a cut that needs a bandage", "an illness caused by germs", "a meal that tastes too salty", "a noise that hurts your ears"], "passage": "After the scrape got red and sore, the nurse said it might be an <b>infection</b>: an illness caused by germs getting into the body. She cleaned it gently and told Ben to rest.", "sec": 1, "stem": "What does the word \"infection\" mean here?", "type": "meaning", "word": "infection"}, {"clue": "the spirit of a dead person who loved books", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["ghost", "knight", "farmer", "sailor"], "passage": "During the bedtime story, a friendly ______ floated through the old library: the spirit of a dead person who loved books. It pointed to a hidden shelf, then waved and faded away.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "ghost"}, {"clue": "forward and out into the sunny yard", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["in a circle again and again", "under the ground very deep", "forward or out into view", "quietly without any sound"], "passage": "When the gate opened, the baby dragons stepped <b>forth</b>: forward and out into the sunny yard. Their trainer counted each one as it blinked at the light.", "sec": 1, "stem": "What does the word \"forth\" mean here?", "type": "meaning", "word": "forth"}]}, {"n": 2, "date": "2027-01-01", "label": "Friday", "quizId": "amber-vocal-practice-20270101-p2", "items": [{"clue": "okay, fine, and good enough to eat", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["broken", "alright", "empty", "noisy"], "passage": "Mina dropped her lunchbox, but the sandwich inside was still ______: okay, fine, and good enough to eat. She brushed off the lid and sat beside her friends under the oak.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "alright"}, {"clue": "to help him push it free", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["to watch from far away", "to hide something quickly", "to draw a careful picture", "to help someone with a task"], "passage": "When the cart wheel stuck in mud, Tom stopped to <b>assist</b> the farmer: to help him push it free. Soon the cart rolled on, and the farmer shared a basket of apples.", "sec": 1, "stem": "What does the word \"assist\" mean here?", "type": "meaning", "word": "assist"}, {"clue": "kind, proper, and acceptable behavior", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["decent", "wooden", "narrow", "purple"], "passage": "It was ______ of the older students to hold the door and wait: kind, proper, and acceptable behavior for everyone. The younger children hurried through with their arms full of books.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "decent"}, {"clue": "water covering land that is usually dry", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["a strong wind in winter", "a deep hole in the road", "water covering usually dry land", "a fire burning in a forest"], "passage": "Rain filled the creek until a <b>flood</b> spread over the meadow: water covering land that is usually dry. Ducks paddled where the picnic blankets had been yesterday.", "sec": 1, "stem": "What does the word \"flood\" mean here?", "type": "meaning", "word": "flood"}, {"clue": "for this reason", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["meanwhile", "otherwise", "hence", "instead"], "passage": "Rain was dripping through the library roof; ______, for this reason, we moved the books to dry shelves. By lunch, every storybook was safe and the floor was mopped.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "hence"}, {"clue": "the science of substances and how they change or combine", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["the science of substances changing", "the study of stars and planets", "the art of drawing maps well", "the history of kings and queens"], "passage": "Mixing vinegar and baking soda made fizzing bubbles, a small bit of <b>chemistry</b>: the science of substances and how they change or combine. We watched from behind the safety line and recorded the foam.", "sec": 1, "stem": "What does the word \"chemistry\" mean here?", "type": "meaning", "word": "chemistry"}, {"clue": "make it late leaving the harbor", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["carry", "paint", "open", "delay"], "passage": "Thick fog may ______ our boat trip: make it late leaving the harbor this morning. Captain Rosa gave everyone hot cocoa while we waited for the sky to clear.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "delay"}, {"clue": "a game played with sticks and a puck, often on ice", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["a race across a sandy beach", "a game with sticks and a puck", "a dance performed on a stage", "a puzzle made of wooden pieces"], "passage": "Wearing helmets and skates, the team played <b>hockey</b> on the rink: a game played with sticks and a puck, often on ice. The goalie stopped the puck just before the buzzer.", "sec": 1, "stem": "What does the word \"hockey\" mean here?", "type": "meaning", "word": "hockey"}, {"clue": "cheating, a dishonest trick to get money", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["fraud", "puzzle", "ticket", "market"], "passage": "A stranger offered a magic coin doubler, but the trick was a ______: cheating, a dishonest trick to get money. Zoe walked away and told her teacher right away.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "fraud"}, {"clue": "one part or feature of the trip", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["the whole of a big building", "a loud sound in the morning", "one part or feature of something", "a tool used for measuring rain"], "passage": "One <b>aspect</b> of camping is cooking outdoors: one part or feature of the trip that I love most. Another part is sleeping under stars and listening to owls.", "sec": 1, "stem": "What does the word \"aspect\" mean here?", "type": "meaning", "word": "aspect"}, {"clue": "relating to genes, the instructions passed from parents to children", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["musical", "wooden", "weekly", "genetic"], "passage": "Eye color is a ______ trait: relating to genes, the instructions passed from parents to children. Sam has brown eyes like his mother, while his sister's eyes are green like their dad's.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "genetic"}, {"clue": "they try to win against others", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["to rest after a long journey", "to try to win against others", "to build something with blocks", "to share food with a friend"], "passage": "In the spelling bee, students <b>compete</b> fairly: they try to win against others by spelling words correctly. Everyone clapped for each speller, even after a hard word.", "sec": 1, "stem": "What does the word \"compete\" mean here?", "type": "meaning", "word": "compete"}, {"clue": "a test done to find out something", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["story", "experiment", "blanket", "ladder"], "passage": "To test which soil helped beans grow best, we set up an ______: a test done to find out something. Each cup sat in the same sunlight, and we watered them equally.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "experiment"}, {"clue": "farming, growing crops and raising animals", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["building tall towers in cities", "sailing ships across wide oceans", "painting pictures of mountain lakes", "farming crops and raising animals"], "passage": "The valley's <b>agriculture</b> fed many towns: farming, growing crops and raising animals on the flat green land. Trucks carried corn, milk, and eggs to markets every morning.", "sec": 1, "stem": "What does the word \"agriculture\" mean here?", "type": "meaning", "word": "agriculture"}, {"clue": "for everyone and in their place", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["homework", "weather", "behalf", "music"], "passage": "Speaking on ______ of the whole team, for everyone and in their place, June thanked the coach for the season. The coach laughed and said the team had done the hard work.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "behalf"}, {"clue": "a narrow line where it had broken partly", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["a narrow line where something broke", "a bright light in the dark sky", "a soft cloth for wiping tables", "a loud cheer from the crowd"], "passage": "Ice on the pond showed a <b>crack</b> near the reeds: a narrow line where it had broken partly. We stayed on the shore and watched ducks slide around it.", "sec": 1, "stem": "What does the word \"crack\" mean here?", "type": "meaning", "word": "crack"}, {"clue": "an illness caused by germs getting into the body", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["infection", "bandage", "blanket", "sandwich"], "passage": "A sore throat from germs can be an ______: an illness caused by germs getting into the body. Rest, water, and a checkup help the body get better.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "infection"}, {"clue": "slow change over a very long time as living things develop", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["a sudden storm over the ocean", "a journey to a faraway island", "slow change over a very long time", "a story about brave young heroes"], "passage": "Fossils help scientists study <b>evolution</b>: slow change over a very long time as living things develop. Layer by layer, the bones show small differences across millions of years.", "sec": 1, "stem": "What does the word \"evolution\" mean here?", "type": "meaning", "word": "evolution"}, {"clue": "forward and out from behind the curtain", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["backward", "sideways", "indoors", "forth"], "passage": "The storyteller called the brave cat ______, forward and out from behind the curtain. Paws held high, the cat bowed while the kittens cheered from their nests.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "forth"}, {"clue": "the spirit of a dead person in the story", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["a sailor who crosses the sea", "the spirit of a dead person", "a farmer who grows tall corn", "a knight who guards a castle"], "passage": "In the play, a kind <b>ghost</b> visited the lighthouse: the spirit of a dead person in the story. It lit the lamp one last time so the boats could find home.", "sec": 1, "stem": "What does the word \"ghost\" mean here?", "type": "meaning", "word": "ghost"}]}, {"n": 3, "date": "2027-01-02", "label": "Saturday", "quizId": "amber-vocal-practice-20270102-p3", "items": [{"clue": "the science of substances and how they change or combine", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["geography", "history", "biology", "chemistry"], "passage": "At science club, we tested which powder dissolved fastest, a question for ______: the science of substances and how they change or combine. We stirred each cup the same number of times to be fair.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "chemistry"}, {"clue": "an illness caused by germs getting into the body", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["a bruise from bumping a table", "an illness caused by germs", "a headache after loud music", "a sneeze from dusty air"], "passage": "Doctor Park said the red, warm cut showed an <b>infection</b>: an illness caused by germs getting into the body. She cleaned it, covered it, and asked us to come back in two days.", "sec": 1, "stem": "What does the word \"infection\" mean here?", "type": "meaning", "word": "infection"}, {"clue": "they try to win against others", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["wander", "collect", "compete", "practice"], "passage": "Dragon riders ______ in a friendly sky race: they try to win against others without bumping wings. The youngest rider finished last but grinned at her dragon's steady flying.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "compete"}, {"clue": "okay and fine, with nobody hurt", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["okay, fine, or good enough", "very tall and very strong", "ready to run very fast", "covered with bright spots"], "passage": "After the bumpy landing, the pilot asked if everyone was <b>alright</b>: okay and fine, with nobody hurt. We all nodded, unbuckled, and stepped onto the grassy field.", "sec": 1, "stem": "What does the word \"alright\" mean here?", "type": "meaning", "word": "alright"}, {"clue": "the spirit of a dead person who once wound the clock", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["ghost", "farmer", "sailor", "knight"], "passage": "An old tale told of a gentle ______ in the clock tower: the spirit of a dead person who once wound the clock. Each midnight in the story, the bells chimed softly by themselves.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "ghost"}, {"clue": "make it late arriving at our station", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["to carry a heavy backpack", "to fix a broken wooden chair", "to make something happen late", "to wash dishes after dinner"], "passage": "Snow on the tracks would <b>delay</b> the morning train: make it late arriving at our station. We built a tiny snow cat while we waited on the platform.", "sec": 1, "stem": "What does the word \"delay\" mean here?", "type": "meaning", "word": "delay"}, {"clue": "farming, growing crops and raising animals on steep land", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["astronomy", "agriculture", "architecture", "adventure"], "passage": "Terraced hills showed how ______ shaped the village: farming, growing crops and raising animals on steep land. Rice seedlings stood in neat green rows above the river.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "agriculture"}, {"clue": "for this reason", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["at the same time as before", "in a quiet and gentle way", "near the edge of the forest", "for this reason; therefore"], "passage": "Our well was dry, and <b>hence</b> — for this reason — the clan carried water from the stream. Every cat took a turn, even the smallest apprentice.", "sec": 1, "stem": "What does the word \"hence\" mean here?", "type": "meaning", "word": "hence"}, {"clue": "a narrow line where the wall had broken partly", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["ribbon", "crack", "shadow", "button"], "passage": "Sunlight slipped through a ______ in the stone wall: a narrow line where the wall had broken partly. A tiny lizard warmed itself in the bright stripe.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "crack"}, {"clue": "kind, proper, and acceptable", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["too small to use at all", "made only of shiny metal", "ready before sunrise today", "fairly good, proper, or kind"], "passage": "It was <b>decent</b> of the bus driver to wait: kind, proper, and acceptable, so the running student could catch up. She climbed aboard, breathless, and thanked him twice.", "sec": 1, "stem": "What does the word \"decent\" mean here?", "type": "meaning", "word": "decent"}, {"clue": "a game played with sticks and a puck, often on ice", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["tennis", "soccer", "hockey", "baseball"], "passage": "With sticks tapping the ice, both teams chased the puck in ______: a game played with sticks and a puck, often on ice. A quick pass sent the puck sliding toward the open goal.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "hockey"}, {"clue": "for them, in their place", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["for someone, in their place", "beside a tall stone wall", "before the sun comes up", "between two quiet villages"], "passage": "On <b>behalf</b> of our neighbors — for them, in their place — we delivered soup while they were away. They left a thank-you note with a drawing of a sunflower.", "sec": 1, "stem": "What does the word \"behalf\" mean here?", "type": "meaning", "word": "behalf"}, {"clue": "one part or feature of it", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["chapter", "corner", "window", "aspect"], "passage": "The best ______ of the tree-house trip was the view: one part or feature of it that we talked about all week. From the platform, we could see the river bend like a silver ribbon.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "aspect"}, {"clue": "relating to genes, the instructions passed from parents to children", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["learned from a school book", "relating to genes from parents", "painted on a wooden sign", "found under a river stone"], "passage": "A <b>genetic</b> trait can run in families: relating to genes, the instructions passed from parents to children. In our family, many of us have the same small dimple.", "sec": 1, "stem": "What does the word \"genetic\" mean here?", "type": "meaning", "word": "genetic"}, {"clue": "water covering land that is usually dry", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["flood", "storm", "river", "puddle"], "passage": "When the dam gate opened too far, a ______ rushed over the low fields: water covering land that is usually dry. Workers closed the gate, and the water slowly drained away.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "flood"}, {"clue": "a test done to find out something", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["a story told around a fire", "a box for keeping tools safe", "a test to find out something", "a path through tall pine trees"], "passage": "Our <b>experiment</b> asked whether plants grow toward light: a test done to find out something. We turned one pot each day and drew what changed.", "sec": 1, "stem": "What does the word \"experiment\" mean here?", "type": "meaning", "word": "experiment"}, {"clue": "help me carry the heavy stack to the cart", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["borrow", "hide", "assist", "build"], "passage": "Please ______ me with these library books: help me carry the heavy stack to the cart. With two of us, the job took only one trip.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "assist"}, {"clue": "cheating, a dishonest trick to get people's money", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["a dishonest trick to get money", "a friendly game for two players", "a tool for digging deep holes", "a song sung at bedtime"], "passage": "A fake ticket seller was stopped for <b>fraud</b>: cheating, a dishonest trick to get people's money. Real tickets were sold only at the school office window.", "sec": 1, "stem": "What does the word \"fraud\" mean here?", "type": "meaning", "word": "fraud"}, {"clue": "slow change over a very long time as living things develop", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["weather", "evolution", "memory", "journey"], "passage": "Whale fossils with tiny leg bones tell a story of ______, slow change over a very long time as living things develop. Scientists compare the bones to understand how whales changed.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "evolution"}, {"clue": "forward and out into the morning meadow", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["in a circle again and again", "under the ground very deep", "quietly without any sound", "forward or out into view"], "passage": "From the burrow, the rabbits ventured <b>forth</b>: forward and out into the morning meadow. They nibbled clover while a lookout watched for shadows.", "sec": 1, "stem": "What does the word \"forth\" mean here?", "type": "meaning", "word": "forth"}]}]</script>
+<script>
+(function(){
+"use strict";
+var STUDENT_NAME = "Amber";
+var RECEIVER_URL = "https://script.google.com/macros/s/AKfycby_oP6WAr2li0QavyQr3yijQhJW1GCC9XNqMPkmnoPx4oybSsoBrCnShZ2-TkmKcb46/exec";
+var TOTAL_SECONDS = 25 * 60;
+var PACK = JSON.parse(document.getElementById('packData').textContent);
+var TEST_MODE = false, TEST_PORTION = 0;
+try { var qs = new URLSearchParams(window.location.search);
+  TEST_MODE = qs.get("test") === "1"; TEST_PORTION = parseInt(qs.get("portion") || "0", 10) || 0;
+} catch(e) {}
+var STUDENT = TEST_MODE ? "TEST" : STUDENT_NAME;
+var KEYP = "weekly-vocal-practice-20261231-" + STUDENT_NAME.toLowerCase() + "-";
+function storeGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
+function storeSet(k,v){ try { window.localStorage.setItem(k,v); } catch(e){} }
+function storeDel(k){ try { window.localStorage.removeItem(k); } catch(e){} }
+function laToday(){
+  try { var p = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var m={}; p.forEach(function(x){m[x.type]=x.value;}); return m.year+"-"+m.month+"-"+m.day;
+  } catch(e){ return null; }
+}
+function getRecs(){ try { return JSON.parse(storeGet(KEYP+"done") || "{}"); } catch(e){ return {}; } }
+function saveRec(n,total){
+  if (TEST_MODE) return;
+  var r = getRecs(); r[n] = {date: laToday(), total: total, denom: 20};
+  storeSet(KEYP+"done", JSON.stringify(r));
+}
+function nextPaper(){
+  if (TEST_MODE && TEST_PORTION >= 1 && TEST_PORTION <= 3) return TEST_PORTION;
+  var recs = getRecs(), today = laToday();
+  for (var n = 1; n <= 3; n++){
+    if (recs[n]) continue;
+    if (PACK[n-1].date > today) return 0;          // not unlocked yet
+    // one paper a day: if another paper was finished today, wait
+    for (var k = 1; k <= 3; k++){ if (recs[k] && recs[k].date === today) return -n; }
+    return n;
+  }
+  return 0;
+}
+var phase = 0, items = [], paper = null, startTime = 0, submitted = false;
+function fmt(s){ var m=Math.floor(s/60), r=s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function renderStart(){
+  var recs = getRecs(), today = laToday(), done = 0, html = "";
+  PACK.forEach(function(p, i){
+    var n = i + 1, cls = "", right = "";
+    if (recs[n]){ done++; cls = "done"; right = "✓ Done " + recs[n].date + " · " + recs[n].total + " / 20"; }
+    else if (p.date > today){ right = "🔒 " + p.label; }
+    else { cls = "next"; right = "▶ Next"; }
+    html += '<div class="portion-row ' + cls + '"><span>Paper ' + n + ' · ' + p.label + ' · ' + p.date + '</span><span>' + right + '</span></div>';
+  });
+  document.getElementById('portionList').innerHTML = html;
+  document.getElementById('packProgress').textContent = "⭐ Finished " + done + " of 3 papers";
+  var nxt = nextPaper(), btn = document.getElementById('startBtn'), note = document.getElementById('packNote');
+  if (done === 3){ note.textContent = "🎉 You finished all 3 papers this week. Great job, " + STUDENT_NAME + "! 這週三份都做完了！"; btn.disabled = true; }
+  else if (nxt > 0){ note.textContent = "Today's paper is Paper " + nxt + " (" + PACK[nxt-1].label + "). 今天做第 " + nxt + " 份。"; btn.disabled = false; }
+  else if (nxt < 0){ note.textContent = "You already did a paper today. The next one opens tomorrow. 今天已經做了一份，明天再來下一份。"; btn.disabled = true; }
+  else { note.textContent = "The next paper is not open yet. 下一份還沒到時間。"; btn.disabled = true; }
+  if (TEST_MODE){ btn.disabled = false; }
+}
+function saveState(){
+  if (phase !== 1 || TEST_MODE) return;
+  var ans = {};
+  items.forEach(function(it, idx){ var el = document.querySelector('input[name="q'+idx+'"]:checked'); if (el) ans[idx] = el.value; });
+  storeSet(KEYP+"state", JSON.stringify({paper: paper.n, start: startTime, ans: ans}));
+}
+function clearState(){ storeDel(KEYP+"state"); }
+function renderPaper(){
+  var box = document.getElementById('paper'); box.innerHTML = "";
+  items.forEach(function(it, idx){
+    var div = document.createElement('div'); div.className = "q";
+    var html = '<div class="passage">' + it.passage + '</div>';
+    html += '<div class="stem">' + (idx+1) + '. ' + esc(it.stem) + '</div>';
+    shuffle(it.options.map(function(_,i){return i;})).forEach(function(oi){
+      html += '<label class="opt"><input type="radio" name="q'+idx+'" value="'+oi+'"> ' + esc(it.options[oi]) + '</label>';
+    });
+    html += '<label class="opt idk"><input type="radio" name="q'+idx+'" value="idk"> I don\'t know</label>';
+    div.innerHTML = html; box.appendChild(div);
+  });
+  box.addEventListener('change', function(){ updateProgress(); saveState(); });
+}
+function answered(){ var n=0; items.forEach(function(_,idx){ if(document.querySelector('input[name="q'+idx+'"]:checked')) n++; }); return n; }
+function updateProgress(){ document.getElementById('progCur').textContent = answered() + " / 20"; }
+function tick(){
+  if (phase !== 1) return;
+  var left = TOTAL_SECONDS - Math.floor((Date.now()-startTime)/1000);
+  if (left < 0) left = 0;
+  document.getElementById('timeLeft').textContent = fmt(left);
+  if (left === 0){ document.getElementById('timeUpMsg').textContent = "— time is up 時間到了"; doSubmit(true); }
+}
+setInterval(tick, 1000);
+function startPaper(n, resume){
+  paper = PACK[n-1]; items = paper.items; phase = 1; submitted = false;
+  startTime = resume && resume.start ? resume.start : Date.now();
+  document.getElementById('startPage').classList.add('hidden');
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('paperwrap').classList.remove('hidden');
+  document.getElementById('bottombar').classList.remove('hidden');
+  document.getElementById('paperTitle').textContent = "Paper " + n + " · " + paper.label + " · " + paper.date;
+  document.getElementById('timeUpMsg').textContent = "";
+  renderPaper();
+  if (resume && resume.ans){
+    Object.keys(resume.ans).forEach(function(idx){
+      var el = document.querySelector('input[name="q'+idx+'"][value="'+resume.ans[idx]+'"]');
+      if (el) el.checked = true;
+    });
+  }
+  updateProgress(); saveState(); tick(); window.scrollTo(0,0);
+  if (Math.floor((Date.now()-startTime)/1000) >= TOTAL_SECONDS) doSubmit(true);
+}
+function chosen(idx){ var el = document.querySelector('input[name="q'+idx+'"]:checked'); return el ? el.value : null; }
+function makeId(){
+  var r = ""; try { r = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
+  catch(e){ r = String(Date.now()); }
+  return STUDENT_NAME.toLowerCase() + ":" + paper.quizId + ":a1:" + r;
+}
+function buildPayload(auto){
+  var total = 0, lines = [], review = [];
+  items.forEach(function(it, idx){
+    var v = chosen(idx), oc, picked;
+    if (v === null){ oc = "NO ANSWER"; picked = "-"; }
+    else if (v === "idk"){ oc = "IDK"; picked = "I don't know"; }
+    else { picked = it.options[parseInt(v,10)]; oc = (parseInt(v,10) === it.key) ? "CORRECT" : "WRONG"; }
+    if (oc === "CORRECT") total++;
+    lines.push("Q" + (idx+1) + " " + it.word + " | picked: " + picked + " | " + oc);
+    review.push({word: it.word, clue: it.clue, picked: picked, oc: oc});
+  });
+  var used = Math.floor((Date.now()-startTime)/1000);
+  var title = "Ms. Tuesday Weekly Vocal Study — Practice Paper " + paper.n + " (" + paper.label + ", " + paper.date + ")";
+  var sid = makeId();
+  var log = STUDENT + " — " + title + "\nPractice: yes\nScore: " + total + "/20 · Time used: " + used + "s" +
+    (auto ? " (auto-submit)" : "") + "\nSubmission-Id: " + sid + "\n" + lines.join("\n");
+  return { total: total, review: review, payload: {
+    folder: STUDENT_NAME, subfolder: "每週生字練習", student: STUDENT,
+    test: title, date: laToday(), attempt: 1, score: total + "/20",
+    submissionId: sid, sentAt: new Date().toISOString(), log: log } };
+}
+function fetchJson(url, opts, cb){
+  var done = false, timer = setTimeout(function(){ finish(null); }, 12000);
+  function finish(j){ if (done) return; done = true; clearTimeout(timer); cb(j); }
+  try { opts.mode = "cors";
+    fetch(url, opts).then(function(r){ return r.text(); }).then(function(t){
+      var j = null; try { j = JSON.parse(t); } catch(e){} finish(j);
+    }).catch(function(){ finish(null); });
+  } catch(e){ finish(null); }
+}
+function deliver(payload, cb){
+  fetchJson(RECEIVER_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify(payload)}, function(){
+    fetchJson(RECEIVER_URL + "?action=verify&id=" + encodeURIComponent(payload.submissionId),
+      {method:"GET"}, function(j){ cb(!!(j && j.ok && j.exists)); });
+  });
+}
+function doSubmit(auto){
+  if (phase !== 1 || submitted) return;
+  submitted = true; phase = 3;
+  var built = buildPayload(auto);
+  clearState();
+  document.getElementById('paperwrap').classList.add('hidden');
+  document.getElementById('bottombar').classList.add('hidden');
+  var res = document.getElementById('results');
+  var html = '<p class="score">' + (TEST_MODE ? "TEST · " : "") + "Score: " + built.total + " / 20</p>";
+  html += '<p id="saveLine">Saving your answers… 正在存檔…</p><ol>';
+  built.review.forEach(function(r){
+    html += "<li><b>" + esc(r.word) + "</b> — " + esc(r.clue) + " · " +
+      (r.oc === "CORRECT" ? '<span class="good">✓ correct</span>'
+        : '<span class="bad">✗ you picked: ' + esc(r.picked) + "</span>") + "</li>";
+  });
+  html += "</ol>";
+  res.innerHTML = html; res.classList.remove('hidden'); window.scrollTo(0,0);
+  var tries = 0;
+  (function attempt(){
+    tries++;
+    deliver(built.payload, function(ok){
+      var line = document.getElementById('saveLine');
+      if (ok){ saveRec(paper.n, built.total); if (line) line.textContent = "✓ Answers saved. 答案存好了。"; }
+      else if (tries < 6){ if (line) line.textContent = "Saving… please keep this page open. 正在存檔，請不要關掉這一頁。"; setTimeout(attempt, 5000); }
+      else if (line){ line.textContent = "⚠ Could not save yet — please tell Ms. Tuesday. 還沒存好，請告訴老師。"; }
+    });
+  })();
+}
+document.getElementById('startBtn').addEventListener('click', function(){
+  var nxt = nextPaper(); if (nxt > 0) startPaper(nxt, null);
+});
+document.getElementById('submitBtn').addEventListener('click', function(){ doSubmit(false); });
+// resume an unfinished paper after refresh
+(function init(){
+  renderStart();
+  if (!TEST_MODE){
+    try { var st = JSON.parse(storeGet(KEYP+"state") || "null");
+      if (st && st.paper >= 1 && st.paper <= 3 && !getRecs()[st.paper]) startPaper(st.paper, st);
+    } catch(e){}
+  }
+})();
+window.__weeklyVocal = { nextPaper: nextPaper, startPaper: startPaper };
+})();
+</script>
+</body></html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ms. Tuesday Weekly Vocal Study — Eden</title>
+<style>
+ body{font-family:Georgia,'Times New Roman',serif;background:#f4f7fd;color:#222;margin:0;padding:24px 24px 110px}
+ .wrap{max-width:760px;margin:0 auto}
+ h1{font-size:26px;margin-bottom:4px;color:#1450b4}
+ .sub{color:#555;margin-bottom:18px;font-size:16px;line-height:1.5}
+ .card{background:#fff;border:2px solid #c3d4f2;border-radius:14px;padding:20px;margin-bottom:16px}
+ .portion-row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1.5px solid #c3d4f2;border-radius:10px;margin:8px 0;font-size:17px;background:#fff}
+ .portion-row.done{background:#f2fbf2;border-color:#9ccc9c}
+ .portion-row.next{border-color:#d4a017;background:#fffaf0;font-weight:bold}
+ .bigbtn{display:block;margin:24px auto;font-size:20px;padding:14px 30px;background:#1450b4;color:#fff;border:none;border-radius:10px;cursor:pointer;font-weight:bold}
+ .bigbtn:disabled{opacity:.45;cursor:default}
+ .hidden{display:none}
+ .q{background:#fff;border:1px solid #c3d4f2;border-radius:10px;padding:16px 20px;margin:14px 0}
+ .passage{font-size:19px;line-height:1.55;margin:6px 0 10px}
+ .stem{font-size:18px;font-weight:bold;margin:8px 0}
+ .opt{display:block;font-size:18px;padding:7px 10px;margin:4px 0;border-radius:6px;cursor:pointer}
+ .opt:hover{background:#f6efe2}
+ .opt input{margin-right:10px;transform:scale(1.2)}
+ .idk{color:#555;font-style:italic}
+ .bottombar{position:fixed;left:0;right:0;bottom:0;background:#111827;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center;align-items:center;font-size:17px;z-index:999;box-shadow:0 -2px 8px rgba(0,0,0,.25)}
+ .bottombar b{font-variant-numeric:tabular-nums}
+ #results{background:#fff;border:2px solid #c3d4f2;border-radius:12px;padding:20px 24px;margin-top:24px}
+ #results li{font-size:17px;margin:5px 0;line-height:1.45}
+ .good{color:#1e7d32;font-weight:bold}.bad{color:#c0392b;font-weight:bold}
+ .score{font-size:22px;font-weight:bold}
+</style></head><body>
+<div class="wrap">
+ <h1>Ms. Tuesday Weekly Vocal Study</h1>
+ <div class="sub">Student 學生: Eden · 每週生字練習<br>
+ 20 words, one paper a day. You have 25 minutes. When the time is up, the paper is handed in by itself.<br>
+ 每天一份，20 個生字，25 分鐘。時間到了，卷子會自動交卷。</div>
+
+ <section id="startPage">
+  <div class="card">
+   <p id="packProgress" style="font-size:18px;font-weight:bold;margin:0 0 10px"></p>
+   <div id="portionList"></div>
+   <p id="packNote" style="font-size:17px;line-height:1.5"></p>
+   <button class="bigbtn" id="startBtn" type="button">Ready, set, go! 預備，開始！</button>
+  </div>
+ </section>
+
+ <section id="paperwrap" class="hidden">
+  <h2 id="paperTitle" style="font-size:22px"></h2>
+  <div id="paper"></div>
+  <button class="bigbtn" id="submitBtn" type="button">Submit 交卷</button>
+ </section>
+
+ <section id="results" class="hidden"></section>
+</div>
+<div class="bottombar hidden" id="bottombar">
+ <span>⏱ Time left 剩餘時間: <b id="timeLeft">25:00</b> <span id="timeUpMsg"></span></span>
+ <span>Questions 題目: <b id="progCur">0 / 20</b></span>
+</div>
+<script type="application/json" id="packData">[{"n": 1, "date": "2026-12-31", "label": "Thursday", "quizId": "eden-vocal-practice-20261231-p1", "items": [{"clue": "something you do for fun or work", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["story", "lunch", "activity", "picture"], "passage": "At camp, Mia chose painting as her afternoon ______: something you do for fun or work. She painted a blue dragon on a big stone.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "activity"}, {"clue": "something built over a river so people can cross", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["something built over a river so people can cross", "a tall tree with wide green leaves on top", "a small boat that sails across deep water", "a road sign that tells cars where to go"], "passage": "The kittens crossed the <b>bridge</b>: something built over a river so people can cross. Below them, silver fish jumped in the cold water.", "sec": 1, "stem": "What does the word \"bridge\" mean here?", "type": "meaning", "word": "bridge"}, {"clue": "move his body to the music", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["sing", "read", "sleep", "dance"], "passage": "Music played in the tree house, so Leo began to ______: move his body to the music. He spun in a circle and clapped with the beat.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "dance"}, {"clue": "a grown-up person, not a child", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["a baby who is learning to walk", "a grown-up person, not a child", "a child in the second grade", "a teacher who works at school"], "passage": "A tall <b>adult</b>: a grown-up person, not a child, helped us lift the heavy box. Then she showed us where to put the tools.", "sec": 1, "stem": "What does the word \"adult\" mean here?", "type": "meaning", "word": "adult"}, {"clue": "press it with the mouse", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["open", "click", "carry", "draw"], "passage": "To start the building game, Sam had to ______ the green button: press it with the mouse. A tiny castle popped up on the screen.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "click"}, {"clue": "the land next to the sea", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["the top of a tall snowy mountain", "a forest far away from water", "the bottom of a deep blue lake", "the land next to the sea"], "passage": "We built sand towers on the <b>coast</b>: the land next to the sea. Waves rolled in and tickled our toes.", "sec": 1, "stem": "What does the word \"coast\" mean here?", "type": "meaning", "word": "coast"}, {"clue": "a plan for how to spend money", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["budget", "basket", "ticket", "garden"], "passage": "Before buying seeds, Grandma made a ______: a plan for how to spend money. She wrote small numbers beside each kind of seed.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "budget"}, {"clue": "a prize for doing something well", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["a game played after school", "a story told at bedtime", "a prize for doing something well", "a snack shared with a friend"], "passage": "Nora won an <b>award</b>: a prize for doing something well. She held the shiny medal up for her class to see.", "sec": 1, "stem": "What does the word \"award\" mean here?", "type": "meaning", "word": "award"}, {"clue": "throw it out over the water", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["catch", "carry", "hide", "cast"], "passage": "By the pond, Ben learned to ______ his fishing line: throw it out over the water. A tiny fish swam near the red bobber.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "cast"}, {"clue": "happening once every year", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["happening every single morning", "lasting for one short hour", "happening once every year", "starting late in the evening"], "passage": "Our school holds an <b>annual</b> book fair: happening once every year. Families come each spring to find new stories.", "sec": 1, "stem": "What does the word \"annual\" mean here?", "type": "meaning", "word": "annual"}, {"clue": "say that something is true", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["forget", "claim", "carry", "paint"], "passage": "The warrior cat began to ______ that the mouse was hers: say that something is true. The other cats listened beside the fallen log.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "claim"}, {"clue": "on the other side of", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["on the other side of", "right next to the side of", "hidden below the bottom of", "in front of the view of"], "passage": "A dragon nest sat <b>beyond</b> the hill: on the other side of the hill. We walked past the pine trees to reach it.", "sec": 1, "stem": "What does the word \"beyond\" mean here?", "type": "meaning", "word": "beyond"}, {"clue": "find how many there are", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["count", "wash", "build", "chase"], "passage": "Mia had to ______ the eggs in the basket: find how many there are. She touched each egg and said the numbers out loud.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "count"}, {"clue": "planned actions to reach a goal", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["a single game played for fun", "planned actions to reach a goal", "a quiet nap after a long day", "a picture drawn with bright colors"], "passage": "Our class started a <b>campaign</b>: planned actions to reach a goal. We made posters asking everyone to save water at school.", "sec": 1, "stem": "What does the word \"campaign\" mean here?", "type": "meaning", "word": "campaign"}, {"clue": "praise or thanks for work he did", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["gift", "letter", "credit", "ticket"], "passage": "Leo wanted ______ for fixing the gate: praise or thanks for work he did. The farmer smiled and said his name to everyone.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "credit"}, {"clue": "an idea in someone's mind", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["a heavy stone by the river", "a loud sound in the forest", "a warm coat for cold days", "an idea in someone's mind"], "passage": "Sam had a new <b>concept</b>: an idea in someone's mind. He drew a tree house with a slide for books.", "sec": 1, "stem": "What does the word \"concept\" mean here?", "type": "meaning", "word": "concept"}, {"clue": "an action that breaks the law", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["game", "song", "crime", "joke"], "passage": "Taking a bike that is not yours is a ______: an action that breaks the law. The officer helped return the bike to its owner.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "crime"}, {"clue": "a written agreement people sign", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["a story about a brave dragon", "a list of foods for lunch", "a map showing roads and rivers", "a written agreement people sign"], "passage": "Builders signed a <b>contract</b>: a written agreement people sign. It said they would finish the bridge by spring.", "sec": 1, "stem": "What does the word \"contract\" mean here?", "type": "meaning", "word": "contract"}, {"clue": "any longer, now", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["anymore", "always", "often", "soon"], "passage": "With strong wings, the baby bird cannot stay in the nest ______: any longer, now that it can fly. It flapped once and flew to a branch.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "anymore"}, {"clue": "a unit for measuring temperature", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["a kind of warm winter coat", "a unit for measuring temperature", "a cup used for drinking water", "a mark made with a pencil"], "passage": "Today the thermometer showed one <b>degree</b> warmer: a unit for measuring temperature. We left our heavy coats at home.", "sec": 1, "stem": "What does the word \"degree\" mean here?", "type": "meaning", "word": "degree"}]}, {"n": 2, "date": "2027-01-01", "label": "Friday", "quizId": "eden-vocal-practice-20270101-p2", "items": [{"clue": "move their bodies to music", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["to sing a song very loudly", "to move your body to music", "to run quickly down a path", "to sit quietly and read books"], "passage": "At the clan party, kits love to <b>dance</b>: move their bodies to music. They hop and spin when the drums begin.", "sec": 1, "stem": "What does the word \"dance\" mean here?", "type": "meaning", "word": "dance"}, {"clue": "the land next to the sea", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["forest", "desert", "mountain", "coast"], "passage": "Seagulls flew over the sandy ______: the land next to the sea. Small waves washed shells onto the wet sand.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "coast"}, {"clue": "a grown-up person, not a child", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["adult", "baby", "puppy", "child"], "passage": "Only one ______: a grown-up person, not a child, could reach the high shelf. She took down the box of maps for us.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "adult"}, {"clue": "press a button on the screen", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["to carry a box upstairs", "to draw a picture slowly", "to press a button on a screen", "to open a door with a key"], "passage": "Please <b>click</b> the blue star: press a button on the screen. Then the story game will open for you.", "sec": 1, "stem": "What does the word \"click\" mean here?", "type": "meaning", "word": "click"}, {"clue": "something built so people can cross the water", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["tunnel", "tower", "bridge", "fence"], "passage": "Builders placed a wooden ______ over the stream: something built so people can cross the water. Now the goats can reach the green field.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "bridge"}, {"clue": "a plan for how to spend money", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["a plan for how to spend money", "a bag for carrying school books", "a list of songs to sing together", "a box for keeping winter clothes"], "passage": "Dad made a <b>budget</b>: a plan for how to spend money. He saved some coins for seeds and some for bread.", "sec": 1, "stem": "What does the word \"budget\" mean here?", "type": "meaning", "word": "budget"}, {"clue": "a prize for doing something well", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["letter", "picture", "snack", "award"], "passage": "After the reading race, Ana received one ______: a prize for doing something well. Her name was written on the gold ribbon.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "award"}, {"clue": "throw them out over the water", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["to catch something with hands", "to throw something far away", "to hide something under leaves", "to carry something home slowly"], "passage": "Fishing cats <b>cast</b> their lines: throw them out over the water. They wait quietly for a fish to bite.", "sec": 1, "stem": "What does the word \"cast\" mean here?", "type": "meaning", "word": "cast"}, {"clue": "happening once every year", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["daily", "weekly", "monthly", "annual"], "passage": "Each spring, the village holds its ______ parade: happening once every year, with drums and flags. Children wave from the side of the road.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "annual"}, {"clue": "say that something is true", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["to forget a story completely", "to say that something is true", "to ask a question very softly", "to write a name on paper"], "passage": "A little dragon began to <b>claim</b> the cave was safe: say that something is true. Its mother checked every corner before they rested.", "sec": 1, "stem": "What does the word \"claim\" mean here?", "type": "meaning", "word": "claim"}, {"clue": "on the other side of the water", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["beside", "under", "beyond", "inside"], "passage": "On the treasure map, a tree stood ______ the river: on the other side of the water. We crossed carefully on flat, dry stones.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "beyond"}, {"clue": "find how many there are", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["to find how many there are", "to put toys into a box", "to draw numbers on paper", "to read a story out loud"], "passage": "Let's <b>count</b> the dragon eggs: find how many there are. Touch each warm egg as you say the numbers.", "sec": 1, "stem": "What does the word \"count\" mean here?", "type": "meaning", "word": "count"}, {"clue": "planned actions to reach a goal", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["campaign", "picnic", "concert", "birthday"], "passage": "Our park ______ has planned actions to reach a goal: clean every path by Saturday. We brought bags, gloves, and a big water bottle.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "campaign"}, {"clue": "praise and thanks for work she did", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["a coin found on the ground", "a ticket for a train ride", "praise or thanks for work done", "a note about tomorrow's weather"], "passage": "Mia got <b>credit</b> for planting the tree: praise and thanks for work she did. Her teacher wrote her name on the garden sign.", "sec": 1, "stem": "What does the word \"credit\" mean here?", "type": "meaning", "word": "credit"}, {"clue": "an idea in his mind", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["picture", "concept", "present", "blanket"], "passage": "Ben shared his ______ for a flying library: an idea in his mind. He drew wings on a bus full of books.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "concept"}, {"clue": "an action that breaks the law", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["a game with simple rules", "a song sung by many people", "a joke that makes friends laugh", "an action that breaks the law"], "passage": "Stealing apples from a shop is a <b>crime</b>: an action that breaks the law. The shopkeeper asked the boy to say sorry.", "sec": 1, "stem": "What does the word \"crime\" mean here?", "type": "meaning", "word": "crime"}, {"clue": "a written agreement about the new barn", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["map", "contract", "poster", "song"], "passage": "Farmer Ana and the builder signed a ______: a written agreement about the new barn. Both names were at the bottom of the page.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "contract"}, {"clue": "any longer, from now on", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["any longer, from now on", "very often, every single day", "right away, without waiting long", "once more, one extra time"], "passage": "This old boat does not float <b>anymore</b>: any longer, from now on. We turned it into a planter for flowers.", "sec": 1, "stem": "What does the word \"anymore\" mean here?", "type": "meaning", "word": "anymore"}, {"clue": "one unit for measuring temperature", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["minute", "cup", "coat", "degree"], "passage": "It is one ______ colder today: one unit for measuring temperature. Put on a scarf before we walk to school.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "degree"}, {"clue": "something that you do", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["a place where you sleep", "a snack you eat later", "something that you do", "a tool you use daily"], "passage": "Swimming is my favorite <b>activity</b>: something that you do. I practice kicking, floating, and blowing bubbles in the pool every Saturday morning.", "sec": 1, "stem": "What does the word \"activity\" mean here?", "type": "meaning", "word": "activity"}]}, {"n": 3, "date": "2027-01-02", "label": "Saturday", "quizId": "eden-vocal-practice-20270102-p3", "items": [{"clue": "one unit for measuring temperature", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["a long rope for climbing", "a warm hat for snowy days", "a small cup for hot tea", "a unit for measuring temperature"], "passage": "The thermometer rose one <b>degree</b>: one unit for measuring temperature. Warm sunlight melted the ice on the steps.", "sec": 1, "stem": "What does the word \"degree\" mean here?", "type": "meaning", "word": "degree"}, {"clue": "any longer, now", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["always", "anymore", "often", "soon"], "passage": "Our puppy is not tiny ______: any longer, now that he has grown. He can jump onto the low garden wall.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "anymore"}, {"clue": "a written agreement people sign", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["a drawing of a tall castle", "a song about the blue sea", "a written agreement people sign", "a list of names for a game"], "passage": "Before building the tree house, we signed a <b>contract</b>: a written agreement people sign. It promised that everyone would help clean up.", "sec": 1, "stem": "What does the word \"contract\" mean here?", "type": "meaning", "word": "contract"}, {"clue": "an action that breaks the law", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["crime", "game", "story", "song"], "passage": "Breaking a shop window on purpose is a ______: an action that breaks the law. A grown-up called for help to fix it.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "crime"}, {"clue": "an idea in someone's mind", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["an idea in someone's mind", "a stone found near water", "a coat worn on cold days", "a sound made by drums"], "passage": "Lily shared a <b>concept</b>: an idea in someone's mind. She imagined a library inside a giant pumpkin.", "sec": 1, "stem": "What does the word \"concept\" mean here?", "type": "meaning", "word": "concept"}, {"clue": "praise or thanks for work he did", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["present", "ticket", "credit", "letter"], "passage": "Sam deserved ______ for sharing his tools: praise or thanks for work he did. His friends clapped when the bridge was finished.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "credit"}, {"clue": "planned actions to reach a goal", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["a party with cake and games", "planned actions to reach a goal", "a trip to visit grandparents", "a story about brave animals"], "passage": "We began a reading <b>campaign</b>: planned actions to reach a goal. Every class tried to finish ten books this month.", "sec": 1, "stem": "What does the word \"campaign\" mean here?", "type": "meaning", "word": "campaign"}, {"clue": "find how many there are", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["wash", "chase", "build", "count"], "passage": "Please ______ the parachutes before practice: find how many there are. Each teammate needs one safe pack for landing.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "count"}, {"clue": "on the other side of them", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["touching the side of something", "on the other side of something", "hidden under something heavy", "standing in front of something"], "passage": "A waterfall sparkled <b>beyond</b> the rocks: on the other side of them. We followed the path around to see it.", "sec": 1, "stem": "What does the word \"beyond\" mean here?", "type": "meaning", "word": "beyond"}, {"clue": "throw it out over the water", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["catch", "hide", "cast", "carry"], "passage": "At the lake, Rosa learned to ______ a net: throw it out over the water. Small silver fish flashed under the boat.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "cast"}, {"clue": "happening once every year", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["happening once every year", "happening twice every week", "lasting only one short day", "starting early every morning"], "passage": "Our <b>annual</b> kite day: happening once every year, brings families to the park each spring. Colorful kites fill the sky above the grass.", "sec": 1, "stem": "What does the word \"annual\" mean here?", "type": "meaning", "word": "annual"}, {"clue": "say that something is true", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["forget", "paint", "carry", "claim"], "passage": "The cat seemed to ______ the sunny spot was hers: say that something is true. She curled up there and closed her eyes.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "claim"}, {"clue": "a prize for doing something well", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["a snack for a hungry friend", "a game played in the yard", "a prize for doing something well", "a book read before bedtime"], "passage": "Tom earned an <b>award</b>: a prize for doing something well. He had helped every teammate finish the obstacle course.", "sec": 1, "stem": "What does the word \"award\" mean here?", "type": "meaning", "word": "award"}, {"clue": "something you do with your hands and mind", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["activity", "picture", "story", "lunch"], "passage": "Building with blocks is a fun ______: something you do with your hands and mind. Today we made a tower taller than the chair.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "activity"}, {"clue": "the land next to the sea", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["the top of a snowy mountain", "a forest far from the water", "the bottom of a deep lake", "the land next to the sea"], "passage": "Crabs walked sideways along the <b>coast</b>: the land next to the sea. We watched them from a safe, dry rock.", "sec": 1, "stem": "What does the word \"coast\" mean here?", "type": "meaning", "word": "coast"}, {"clue": "press it to choose the red block", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["draw", "click", "carry", "open"], "passage": "______ the mouse button once: press it to choose the red block. Then place the block on top of your castle.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "click"}, {"clue": "a grown-up person, not a child", "dtypes": ["plausible", "plausible", "plausible", "KEY"], "key": 3, "options": ["a baby learning to walk", "a child in second grade", "a kitten playing with yarn", "a grown-up person, not a child"], "passage": "An <b>adult</b>: a grown-up person, not a child, must sign the form. Then our class can visit the fire station.", "sec": 1, "stem": "What does the word \"adult\" mean here?", "type": "meaning", "word": "adult"}, {"clue": "move their bodies to the music", "dtypes": ["plausible", "plausible", "KEY", "plausible"], "key": 2, "options": ["sing", "read", "dance", "sleep"], "passage": "When the fiddle played, the goats began to ______: move their bodies to the music. Their hooves tapped on the wooden barn floor.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "dance"}, {"clue": "something built over a river to cross", "dtypes": ["plausible", "KEY", "plausible", "plausible"], "key": 1, "options": ["a boat that crosses deep water", "something built over a river to cross", "a sign that points down a road", "a tree with branches over a path"], "passage": "We walked across the <b>bridge</b>: something built over a river to cross. Ducks swam under us in a neat line.", "sec": 1, "stem": "What does the word \"bridge\" mean here?", "type": "meaning", "word": "bridge"}, {"clue": "a plan for how to spend money", "dtypes": ["KEY", "plausible", "plausible", "plausible"], "key": 0, "options": ["budget", "basket", "garden", "ticket"], "passage": "For our lemonade stand, we made a ______: a plan for how to spend money. We saved enough for lemons, cups, and sugar.", "sec": 1, "stem": "Which word fits best in the blank?", "type": "blank", "word": "budget"}]}]</script>
+<script>
+(function(){
+"use strict";
+var STUDENT_NAME = "Eden";
+var RECEIVER_URL = "https://script.google.com/macros/s/AKfycby_oP6WAr2li0QavyQr3yijQhJW1GCC9XNqMPkmnoPx4oybSsoBrCnShZ2-TkmKcb46/exec";
+var TOTAL_SECONDS = 25 * 60;
+var PACK = JSON.parse(document.getElementById('packData').textContent);
+var TEST_MODE = false, TEST_PORTION = 0;
+try { var qs = new URLSearchParams(window.location.search);
+  TEST_MODE = qs.get("test") === "1"; TEST_PORTION = parseInt(qs.get("portion") || "0", 10) || 0;
+} catch(e) {}
+var STUDENT = TEST_MODE ? "TEST" : STUDENT_NAME;
+var KEYP = "weekly-vocal-practice-20261231-" + STUDENT_NAME.toLowerCase() + "-";
+function storeGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
+function storeSet(k,v){ try { window.localStorage.setItem(k,v); } catch(e){} }
+function storeDel(k){ try { window.localStorage.removeItem(k); } catch(e){} }
+function laToday(){
+  try { var p = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var m={}; p.forEach(function(x){m[x.type]=x.value;}); return m.year+"-"+m.month+"-"+m.day;
+  } catch(e){ return null; }
+}
+function getRecs(){ try { return JSON.parse(storeGet(KEYP+"done") || "{}"); } catch(e){ return {}; } }
+function saveRec(n,total){
+  if (TEST_MODE) return;
+  var r = getRecs(); r[n] = {date: laToday(), total: total, denom: 20};
+  storeSet(KEYP+"done", JSON.stringify(r));
+}
+function nextPaper(){
+  if (TEST_MODE && TEST_PORTION >= 1 && TEST_PORTION <= 3) return TEST_PORTION;
+  var recs = getRecs(), today = laToday();
+  for (var n = 1; n <= 3; n++){
+    if (recs[n]) continue;
+    if (PACK[n-1].date > today) return 0;          // not unlocked yet
+    // one paper a day: if another paper was finished today, wait
+    for (var k = 1; k <= 3; k++){ if (recs[k] && recs[k].date === today) return -n; }
+    return n;
+  }
+  return 0;
+}
+var phase = 0, items = [], paper = null, startTime = 0, submitted = false;
+function fmt(s){ var m=Math.floor(s/60), r=s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function renderStart(){
+  var recs = getRecs(), today = laToday(), done = 0, html = "";
+  PACK.forEach(function(p, i){
+    var n = i + 1, cls = "", right = "";
+    if (recs[n]){ done++; cls = "done"; right = "✓ Done " + recs[n].date + " · " + recs[n].total + " / 20"; }
+    else if (p.date > today){ right = "🔒 " + p.label; }
+    else { cls = "next"; right = "▶ Next"; }
+    html += '<div class="portion-row ' + cls + '"><span>Paper ' + n + ' · ' + p.label + ' · ' + p.date + '</span><span>' + right + '</span></div>';
+  });
+  document.getElementById('portionList').innerHTML = html;
+  document.getElementById('packProgress').textContent = "⭐ Finished " + done + " of 3 papers";
+  var nxt = nextPaper(), btn = document.getElementById('startBtn'), note = document.getElementById('packNote');
+  if (done === 3){ note.textContent = "🎉 You finished all 3 papers this week. Great job, " + STUDENT_NAME + "! 這週三份都做完了！"; btn.disabled = true; }
+  else if (nxt > 0){ note.textContent = "Today's paper is Paper " + nxt + " (" + PACK[nxt-1].label + "). 今天做第 " + nxt + " 份。"; btn.disabled = false; }
+  else if (nxt < 0){ note.textContent = "You already did a paper today. The next one opens tomorrow. 今天已經做了一份，明天再來下一份。"; btn.disabled = true; }
+  else { note.textContent = "The next paper is not open yet. 下一份還沒到時間。"; btn.disabled = true; }
+  if (TEST_MODE){ btn.disabled = false; }
+}
+function saveState(){
+  if (phase !== 1 || TEST_MODE) return;
+  var ans = {};
+  items.forEach(function(it, idx){ var el = document.querySelector('input[name="q'+idx+'"]:checked'); if (el) ans[idx] = el.value; });
+  storeSet(KEYP+"state", JSON.stringify({paper: paper.n, start: startTime, ans: ans}));
+}
+function clearState(){ storeDel(KEYP+"state"); }
+function renderPaper(){
+  var box = document.getElementById('paper'); box.innerHTML = "";
+  items.forEach(function(it, idx){
+    var div = document.createElement('div'); div.className = "q";
+    var html = '<div class="passage">' + it.passage + '</div>';
+    html += '<div class="stem">' + (idx+1) + '. ' + esc(it.stem) + '</div>';
+    shuffle(it.options.map(function(_,i){return i;})).forEach(function(oi){
+      html += '<label class="opt"><input type="radio" name="q'+idx+'" value="'+oi+'"> ' + esc(it.options[oi]) + '</label>';
+    });
+    html += '<label class="opt idk"><input type="radio" name="q'+idx+'" value="idk"> I don\'t know</label>';
+    div.innerHTML = html; box.appendChild(div);
+  });
+  box.addEventListener('change', function(){ updateProgress(); saveState(); });
+}
+function answered(){ var n=0; items.forEach(function(_,idx){ if(document.querySelector('input[name="q'+idx+'"]:checked')) n++; }); return n; }
+function updateProgress(){ document.getElementById('progCur').textContent = answered() + " / 20"; }
+function tick(){
+  if (phase !== 1) return;
+  var left = TOTAL_SECONDS - Math.floor((Date.now()-startTime)/1000);
+  if (left < 0) left = 0;
+  document.getElementById('timeLeft').textContent = fmt(left);
+  if (left === 0){ document.getElementById('timeUpMsg').textContent = "— time is up 時間到了"; doSubmit(true); }
+}
+setInterval(tick, 1000);
+function startPaper(n, resume){
+  paper = PACK[n-1]; items = paper.items; phase = 1; submitted = false;
+  startTime = resume && resume.start ? resume.start : Date.now();
+  document.getElementById('startPage').classList.add('hidden');
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('paperwrap').classList.remove('hidden');
+  document.getElementById('bottombar').classList.remove('hidden');
+  document.getElementById('paperTitle').textContent = "Paper " + n + " · " + paper.label + " · " + paper.date;
+  document.getElementById('timeUpMsg').textContent = "";
+  renderPaper();
+  if (resume && resume.ans){
+    Object.keys(resume.ans).forEach(function(idx){
+      var el = document.querySelector('input[name="q'+idx+'"][value="'+resume.ans[idx]+'"]');
+      if (el) el.checked = true;
+    });
+  }
+  updateProgress(); saveState(); tick(); window.scrollTo(0,0);
+  if (Math.floor((Date.now()-startTime)/1000) >= TOTAL_SECONDS) doSubmit(true);
+}
+function chosen(idx){ var el = document.querySelector('input[name="q'+idx+'"]:checked'); return el ? el.value : null; }
+function makeId(){
+  var r = ""; try { r = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
+  catch(e){ r = String(Date.now()); }
+  return STUDENT_NAME.toLowerCase() + ":" + paper.quizId + ":a1:" + r;
+}
+function buildPayload(auto){
+  var total = 0, lines = [], review = [];
+  items.forEach(function(it, idx){
+    var v = chosen(idx), oc, picked;
+    if (v === null){ oc = "NO ANSWER"; picked = "-"; }
+    else if (v === "idk"){ oc = "IDK"; picked = "I don't know"; }
+    else { picked = it.options[parseInt(v,10)]; oc = (parseInt(v,10) === it.key) ? "CORRECT" : "WRONG"; }
+    if (oc === "CORRECT") total++;
+    lines.push("Q" + (idx+1) + " " + it.word + " | picked: " + picked + " | " + oc);
+    review.push({word: it.word, clue: it.clue, picked: picked, oc: oc});
+  });
+  var used = Math.floor((Date.now()-startTime)/1000);
+  var title = "Ms. Tuesday Weekly Vocal Study — Practice Paper " + paper.n + " (" + paper.label + ", " + paper.date + ")";
+  var sid = makeId();
+  var log = STUDENT + " — " + title + "\nPractice: yes\nScore: " + total + "/20 · Time used: " + used + "s" +
+    (auto ? " (auto-submit)" : "") + "\nSubmission-Id: " + sid + "\n" + lines.join("\n");
+  return { total: total, review: review, payload: {
+    folder: STUDENT_NAME, subfolder: "每週生字練習", student: STUDENT,
+    test: title, date: laToday(), attempt: 1, score: total + "/20",
+    submissionId: sid, sentAt: new Date().toISOString(), log: log } };
+}
+function fetchJson(url, opts, cb){
+  var done = false, timer = setTimeout(function(){ finish(null); }, 12000);
+  function finish(j){ if (done) return; done = true; clearTimeout(timer); cb(j); }
+  try { opts.mode = "cors";
+    fetch(url, opts).then(function(r){ return r.text(); }).then(function(t){
+      var j = null; try { j = JSON.parse(t); } catch(e){} finish(j);
+    }).catch(function(){ finish(null); });
+  } catch(e){ finish(null); }
+}
+function deliver(payload, cb){
+  fetchJson(RECEIVER_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify(payload)}, function(){
+    fetchJson(RECEIVER_URL + "?action=verify&id=" + encodeURIComponent(payload.submissionId),
+      {method:"GET"}, function(j){ cb(!!(j && j.ok && j.exists)); });
+  });
+}
+function doSubmit(auto){
+  if (phase !== 1 || submitted) return;
+  submitted = true; phase = 3;
+  var built = buildPayload(auto);
+  clearState();
+  document.getElementById('paperwrap').classList.add('hidden');
+  document.getElementById('bottombar').classList.add('hidden');
+  var res = document.getElementById('results');
+  var html = '<p class="score">' + (TEST_MODE ? "TEST · " : "") + "Score: " + built.total + " / 20</p>";
+  html += '<p id="saveLine">Saving your answers… 正在存檔…</p><ol>';
+  built.review.forEach(function(r){
+    html += "<li><b>" + esc(r.word) + "</b> — " + esc(r.clue) + " · " +
+      (r.oc === "CORRECT" ? '<span class="good">✓ correct</span>'
+        : '<span class="bad">✗ you picked: ' + esc(r.picked) + "</span>") + "</li>";
+  });
+  html += "</ol>";
+  res.innerHTML = html; res.classList.remove('hidden'); window.scrollTo(0,0);
+  var tries = 0;
+  (function attempt(){
+    tries++;
+    deliver(built.payload, function(ok){
+      var line = document.getElementById('saveLine');
+      if (ok){ saveRec(paper.n, built.total); if (line) line.textContent = "✓ Answers saved. 答案存好了。"; }
+      else if (tries < 6){ if (line) line.textContent = "Saving… please keep this page open. 正在存檔，請不要關掉這一頁。"; setTimeout(attempt, 5000); }
+      else if (line){ line.textContent = "⚠ Could not save yet — please tell Ms. Tuesday. 還沒存好，請告訴老師。"; }
+    });
+  })();
+}
+document.getElementById('startBtn').addEventListener('click', function(){
+  var nxt = nextPaper(); if (nxt > 0) startPaper(nxt, null);
+});
+document.getElementById('submitBtn').addEventListener('click', function(){ doSubmit(false); });
+// resume an unfinished paper after refresh
+(function init(){
+  renderStart();
+  if (!TEST_MODE){
+    try { var st = JSON.parse(storeGet(KEYP+"state") || "null");
+      if (st && st.paper >= 1 && st.paper <= 3 && !getRecs()[st.paper]) startPaper(st.paper, st);
+    } catch(e){}
+  }
+})();
+window.__weeklyVocal = { nextPaper: nextPaper, startPaper: startPaper };
+})();
+</script>
+</body></html>
