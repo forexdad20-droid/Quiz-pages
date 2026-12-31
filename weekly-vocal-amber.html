@@ -206,8 +206,9 @@ function fetchJson(url, opts, cb){
 }
 function deliver(payload, cb){
   fetchJson(RECEIVER_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body: JSON.stringify(payload)}, function(){
-    fetchJson(RECEIVER_URL + "?action=verify&id=" + encodeURIComponent(payload.submissionId),
+    body: JSON.stringify(payload)}, function(res){
+    if (!res || !res.ok || !res.id){ cb(false); return; }
+    fetchJson(RECEIVER_URL + "?action=verify&id=" + encodeURIComponent(res.id),
       {method:"GET"}, function(j){ cb(!!(j && j.ok && j.exists)); });
   });
 }
